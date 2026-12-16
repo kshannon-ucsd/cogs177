@@ -6,7 +6,7 @@ import pytest
 
 from conftest import elements
 
-NAV = {"home": "", "syllabus": "syllabus/", "lab": "student-lab/"}
+NAV = {"home": "", "syllabus": "syllabus/", "lab": "student-lab/", "staff": "staff/"}
 COURSE_LINKS = ["canvas", "gradescope", "piazza", "podcast"]
 
 
