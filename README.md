@@ -1,6 +1,11 @@
 # COGS 177: Space and Time in the Brain
 
-Course website for UCSD COGS 177, built with [Hugo](https://gohugo.io) and Tailwind CSS and published on GitHub Pages: https://kshannon-ucsd.github.io/cogs177/
+[![CI](https://github.com/kshannon-ucsd/cogs177/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kshannon-ucsd/cogs177/actions/workflows/ci.yml)
+[![Deploy site](https://github.com/kshannon-ucsd/cogs177/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/kshannon-ucsd/cogs177/actions/workflows/pages.yml)
+
+**Website: [kshannon-ucsd.github.io/cogs177](https://kshannon-ucsd.github.io/cogs177/)**
+
+Course website for UCSD COGS 177, built with [Hugo](https://gohugo.io) and Tailwind CSS and published on GitHub Pages.
 
 - **Home page:** the whole course, week by week, with a "Jump to this week" button.
 - **Demos:** one page per in-class demo, with presets, a run sheet and presenter mode.
