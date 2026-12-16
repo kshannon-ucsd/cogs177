@@ -12,8 +12,8 @@
   office_hours:
     - { when: "TBD", where: "TBD" }
   description: "Professor of Cognitive Science. Studies how the brain maps space and memory: hippocampus, parietal cortex and premotor cortex."
-  hometown: ""
-  askabout: ""
+  hometown: "Cincinnati, OH"
+  askabout: "Neuroscience, Hockey, Jazz, Surfing"
   food: ""
 
 - name: Kyle Shannon
@@ -24,7 +24,7 @@
   photo: kyle-shannon.jpg
   office_hours:
     - { when: "TBD", where: "TBD" }
-  description: "Neuroscience to Data Science @ UCSD x2 (recursive pain)"
-  hometown: "San Diego, Cali"
-  askabout: "Coffee, Likely to be found on a tennis court 🎾"
-  food: "Regent's Pizza, Charminar, Sochi Sushi, Turmeric Thai, Callie"
+  description: "CogSci BS back to CSE MS back to Neuro PhD @ UCSD x3 (recursive pain)"
+  hometown: "San Diego, California"
+  askabout: "DataSci, ML/AI, Coffee, Likely to be found on a tennis court 🎾"
+  food: "Regent's Pizza, Sochi Sushi, Turmeric Thai, Callie"
