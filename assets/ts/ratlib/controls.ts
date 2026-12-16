@@ -15,7 +15,7 @@ export interface DemoConfig {
   presets: Preset[];
 }
 
-/** The demo's starting params and presets, from the JSON block the layout writes from front matter. */
+/** The demo's starting params (front matter defaults) and presets, from the JSON block in the page. */
 export function readConfig(root: HTMLElement): DemoConfig {
   const el = root.querySelector<HTMLScriptElement>("script[data-demo-config]");
   const raw = el ? JSON.parse(el.textContent || "{}") : {};
