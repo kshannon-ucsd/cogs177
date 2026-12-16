@@ -18,7 +18,7 @@
     {{- range $canvases }}
     <figure>
       <canvas data-canvas="{{ .name }}" aria-label="{{ .label }}"
-              class="mx-auto block aspect-square w-full rounded border border-slate-200 bg-white present:max-w-[calc(100vh-15rem)]"></canvas>
+              class="mx-auto block aspect-square w-full max-w-[calc(100vh-10rem)] rounded border border-slate-200 bg-white present:max-w-[calc(100vh-15rem)]"></canvas>
       <figcaption class="mt-1 text-center text-sm text-slate-600 present:text-lg">{{ .label }}</figcaption>
     </figure>
     {{- end }}
