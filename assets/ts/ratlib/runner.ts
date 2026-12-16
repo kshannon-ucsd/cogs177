@@ -31,7 +31,7 @@ export interface RunOptions {
 }
 
 export function runDemo(make: MakeSim, opts: RunOptions = {}): void {
-  const root = document.querySelector<HTMLElement>("[data-demo]");
+  const root = document.querySelector("script[data-demo-config]")?.closest<HTMLElement>("[data-demo]");
   if (!root) return; // the demo isn't open yet; the page shows a notice instead
 
   if (presenterMode()) root.querySelector("details[data-run-sheet]")?.setAttribute("open", "");
@@ -53,11 +53,19 @@ export function runDemo(make: MakeSim, opts: RunOptions = {}): void {
   let playing = true;
   let dirty = true;
 
+  // Test hooks and the readout. Called every frame, and straight after a rebuild.
+  const publish = () => {
+    root.dataset.simTime = time.toFixed(1);
+    for (const [k, v] of Object.entries(sim.status?.() ?? {})) root.setAttribute(`data-${k}`, String(v));
+    if (readout && sim.readout) readout.textContent = sim.readout(time);
+  };
+
   const rebuild = () => {
     sim = make(params, canvases);
     time = 0;
     carry = 0;
     dirty = true;
+    publish();
   };
 
   const setPlaying = (on: boolean) => {
@@ -76,11 +84,12 @@ export function runDemo(make: MakeSim, opts: RunOptions = {}): void {
   const sliders = bindSliders(root, (name, value) => {
     params = { ...params, [name]: value };
     if (active && name in active.params) setActive(undefined); // no longer what the preset set
-    if (sim.setParam?.(name, value)) dirty = true;
-    else rebuild();
+    if (!sim.setParam?.(name, value)) return rebuild();
+    dirty = true;
+    publish();
   });
 
-  // A preset starts from the front matter params, applies its own on top, and plays.
+  // A preset starts from the front matter defaults, applies its own params on top, and plays.
   const applyPreset = (key: string): boolean => {
     const preset = config.presets.find((p) => p.key === key);
     if (!preset) return false;
@@ -117,9 +126,7 @@ export function runDemo(make: MakeSim, opts: RunOptions = {}): void {
       sim.draw();
       dirty = false;
     }
-    root.dataset.simTime = time.toFixed(1);
-    for (const [k, v] of Object.entries(sim.status?.() ?? {})) root.setAttribute(`data-${k}`, String(v));
-    if (readout && sim.readout) readout.textContent = sim.readout(time);
+    publish();
     document.documentElement.dataset.demoReady = "true";
     requestAnimationFrame(frame);
   };
