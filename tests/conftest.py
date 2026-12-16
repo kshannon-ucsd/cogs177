@@ -7,10 +7,12 @@ Term-specific values are in the block below. Everything else is read from data/<
 so a new term only needs new dates here.
 """
 
+import datetime
 import functools
 import http.server
 import os
 import re
+import shutil
 import subprocess
 import threading
 from dataclasses import dataclass
@@ -23,8 +25,8 @@ import yaml
 from playwright.sync_api import sync_playwright
 
 # --- Winter 2027. Update when hugo.yaml params.term changes. ------------------------------------
-NOW_OPEN = "2027-01-20"     # "today" for the main build: weeks 1–3 open (week 3 has the demo and notebook)
-NOW_CLOSED = "2027-01-10"   # "today" for the second build: weeks 1–2 open, week 3 still closed
+NOW_OPEN = "2027-01-20"     # "today" for the main build: week 3 open (it has the demo and notebook)
+NOW_CLOSED = "2027-01-09"   # "today" for the second build: week 1 open, week 3 still closed (with openWeeksEarly 0 or 1)
 JUMP_CASES = [("2027-02-17", 7), ("2026-12-01", 1), ("2027-04-01", 10)]  # ?today= -> current week
 DEMO = "rat-in-a-box"       # the demo the browser tests drive
 NOTEBOOK = "place-cells"    # the notebook the Student Lab and JupyterLite tests use
@@ -33,6 +35,7 @@ NOTEBOOK = "place-cells"    # the notebook the Student Lab and JupyterLite tests
 ROOT = Path(__file__).resolve().parent.parent
 ARTIFACTS = ROOT / "_test"  # screenshots and PDFs; CI uploads this folder when a test fails
 BASE_PATH = "/cogs177/"
+_PARAMS = yaml.safe_load((ROOT / "hugo.yaml").read_text())["params"]
 
 
 def pytest_configure(config):
@@ -43,17 +46,41 @@ def pytest_configure(config):
 
 @pytest.fixture(scope="session")
 def term():
-    """data/<params.term>/ as {"calendar": ..., "links": ..., "course": ...}."""
-    folder = ROOT / "data" / yaml.safe_load((ROOT / "hugo.yaml").read_text())["params"]["term"]
-    return {name: yaml.safe_load((folder / f"{name}.yaml").read_text()) for name in ("calendar", "links", "course")}
+    """data/<params.term>/ as {"calendar": ..., "links": ..., "course": ..., "staff": ...}."""
+    folder = ROOT / "data" / _PARAMS["term"]
+    return {name: yaml.safe_load((folder / f"{name}.yaml").read_text()) for name in ("calendar", "links", "course", "staff")}
 
 
 def is_open(week, today):
-    """Same rule as layouts/_partials/is-open.html: visible true/false wins, else release date <= today."""
+    """Same rule as layouts/_partials/is-open.html: visible true/false wins, else opening date <= today
+    (release date moved earlier by params.openWeeksEarly weeks)."""
     visible = str(week.get("visible", "auto")).lower()
     if visible in ("true", "false"):
         return visible == "true"
-    return str(week["release"]) <= today
+    early = int(_PARAMS.get("openWeeksEarly") or 0)
+    opens = datetime.date.fromisoformat(str(week["release"])) - datetime.timedelta(weeks=early)
+    return opens.isoformat() <= today
+
+
+def day_links(term, today):
+    """Expected slides/podcast/readings href of every class day, by date. Same rules as
+    layouts/_partials/day-links.html: links.yaml wins; otherwise, once the day has come and the
+    course podcast URL is set, podcast is <course podcast>/<n>, n counting recorded class days.
+    Exam days get no automatic podcast link."""
+    links = term["links"]
+    base = (links["course"].get("podcast") or "").strip().rstrip("/")
+    expected, n = {}, 0
+    for week in term["calendar"]:
+        for d in week["days"]:
+            date = str(d["date"])
+            own = links["days"].get(date) or {}
+            hrefs = {kind: (own.get(kind) or "").strip() or "#" for kind in ("slides", "podcast", "readings")}
+            if d.get("recorded", True) is not False:
+                n += 1
+                if hrefs["podcast"] == "#" and base and d["type"] != "exam" and date <= today:
+                    hrefs["podcast"] = f"{base}/{n}"
+            expected[date] = hrefs
+    return expected
 
 
 # --- Building and serving ------------------------------------------------------------------------
@@ -91,6 +118,34 @@ class _Handler(http.server.SimpleHTTPRequestHandler):
 class _Server(http.server.ThreadingHTTPServer):
     request_queue_size = 128  # JupyterLite fetches dozens of files at once; the default 5 drops connections
 
+
+# --- A copy of the site, for tests that change its data or history -----------------------------
+
+_COPY_SKIP = (".git", ".pixi", "node_modules", "_build", "public", "_test", "resources", ".claude",
+              "notes", "planning", "__pycache__", ".hugo_build.lock", "hugo_stats.json")
+
+
+def copy_site(dest):
+    """Copy the site's source to dest: no git history, build output or tools. node_modules (Tailwind) is
+    linked, not copied; only that one, since Hugo refuses to run Node on files linked from outside."""
+    shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns(*_COPY_SKIP))
+    if (ROOT / "node_modules").exists():
+        (dest / "node_modules").symlink_to(ROOT / "node_modules")
+    return dest
+
+
+def build_copy(src, out, today):
+    """Build a copied site as of today into out, failing on any error or warning. Returns the home page HTML."""
+    env = {**os.environ, "HUGO_PARAMS_NOW": today}
+    env.pop("HUGO_PARAMS_REVEALALL", None)
+    result = subprocess.run(["hugo", "build", "--baseURL", "http://example.test/cogs177/", "--destination", str(out)],
+                            cwd=src, env=env, capture_output=True, text=True)
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "WARN" not in log and "ERROR" not in log, log
+    return (out / "index.html").read_text()
+
+
+# --- Builds served on localhost ------------------------------------------------------------------
 
 @pytest.fixture(scope="session")
 def lab_build():

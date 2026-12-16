@@ -35,6 +35,7 @@ Draft for review, 2026-12-16.
 ```text
 Home /                         ← the whole course, week by week
  ├─ Syllabus /syllabus/        ← policies, grading, staff, office hours
+ ├─ Staff /staff/              ← photo, office hours and a short bio for each person
  ├─ Student Lab /student-lab/  ← the notebooks, by week, with "Open" buttons
  │     └─ Open ──────────────► JupyterLite /lab/  (one notebook, runs in the browser)
  └─ Demo pages /demos/<name>/  ← linked from the class day that uses them
@@ -97,8 +98,9 @@ cogs177/
 ├─ pixi.toml, pixi.lock       all tools, pinned
 ├─ package.json               Tailwind CLI only
 ├─ data/wi27/                 THE ONLY THING THAT CHANGES EACH YEAR
-│  ├─ links.yaml              EVERY URL in one place: Canvas, Gradescope, Piazza, Podcast, per-day slides/podcast/readings. Empty = "#"
-│  ├─ course.yaml             times, room, staff, office hours, exam dates, announcement
+│  ├─ links.yaml              every class link: Canvas, Gradescope, Piazza, Podcast, per-day slides/podcast/readings. Empty = "#"
+│  ├─ course.yaml             times, room, welcome line, exam dates, announcement
+│  ├─ staff.yaml              staff: role, email, website, office hours, photo, bio
 │  ├─ calendar.yaml           weeks → class days, release date, demos, notebook
 │  └─ readings.csv            one row per reading, keyed by class date
 ├─ content/
@@ -130,7 +132,7 @@ cogs177/
     - { date: "2027-01-21", type: lecture, title: "Head direction cells" }
 ```
 
-**`data/wi27/links.yaml`**: EVERY URL on the site, the file you edit during the quarter. Empty means `#`.
+**`data/wi27/links.yaml`**: every class link, the file you edit during the quarter. Empty means `#`. Once `course.podcast` is set, each class day links to `<podcast>/<n>` (n = its place in the calendar, skipping `recorded: false` days) from the day of the class; a day's own `podcast:` wins.
 
 ```yaml
 course: { canvas: "", gradescope: "", piazza: "", podcast: "" }
@@ -144,7 +146,11 @@ days:
 - The file is built from `planning/readings/syllabus_readings.csv`.
 
 **`data/wi27/course.yaml`**
-- Meeting time, room, staff names, office hours ("see Canvas" for Zoom), exam dates, and the announcement. No URLs (those are in `links.yaml`).
+- Meeting time, room, the home page's welcome line, exam dates, and the announcement. No URLs (those are in `links.yaml`).
+
+**`data/wi27/staff.yaml`**
+- One entry per person: name, role, pronouns, email, website, photo (a file in `assets/images/staff/`), office hours, and the COGS 9-style bio lines (description, hometown, askabout, food). Empty fields are hidden.
+- Office hours give day, time and room. Zoom links stay on Canvas.
 - Zoom links and passwords never go in this repo.
 
 **Demo front matter** (`content/demos/rat-in-a-box/index.md`)
@@ -278,7 +284,7 @@ Extras if there's time: "Number neurons" (week 6) and "Decode the rat" (capstone
 | Meeting | Tue/Thu; time and room TODO |
 | Grading text | Midterm 50%, final 50% (from 2018, to confirm); Student Lab as extra credit, points TBD |
 | Links | Empty, so hidden, except Podcast |
-| Colors | UCSD navy `#182B49` and gold `#FFCD00`; no dark mode in v1 |
+| Colors | Tailwind's stock blue, through a `brand` palette in `assets/css/main.css` (swap one word to try another); Inter font, self-hosted; no dark mode in v1 |
 | Past terms | Not kept on the site |
 | Nitz syllabus PDFs in the repo root | Added to `.gitignore`; never committed |
 

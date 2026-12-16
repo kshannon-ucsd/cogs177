@@ -4,8 +4,7 @@
 import type { Arena } from "./arena";
 
 export const colors = {
-  navy: "#182b49",
-  gold: "#ffcd00",
+  brand: "#1c398e", // Tailwind blue-900, to match the site (assets/css/main.css)
   path: "#94a3b8",
   spike: "#dc2626",
   wall: "#334155",
@@ -94,20 +93,20 @@ export function drawDots(v: View, xs: ArrayLike<number>, ys: ArrayLike<number>, 
 export function drawRat(v: View, x: number, y: number, heading: number): void {
   const { ctx } = v;
   const r = 2 * dotSize(v);
-  ctx.strokeStyle = colors.navy;
+  ctx.strokeStyle = colors.brand;
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(v.px(x), v.py(y));
   ctx.lineTo(v.px(x) + 2.2 * r * Math.cos(heading), v.py(y) - 2.2 * r * Math.sin(heading));
   ctx.stroke();
-  ctx.fillStyle = colors.navy;
+  ctx.fillStyle = colors.brand;
   ctx.beginPath();
   ctx.arc(v.px(x), v.py(y), r, 0, 2 * Math.PI);
   ctx.fill();
 }
 
 /** A dashed circle, e.g. a place field's centre and width. */
-export function drawCircle(v: View, x: number, y: number, radius: number, color = colors.navy): void {
+export function drawCircle(v: View, x: number, y: number, radius: number, color = colors.brand): void {
   const { ctx } = v;
   ctx.save();
   ctx.setLineDash([4, 4]);

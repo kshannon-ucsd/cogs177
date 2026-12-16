@@ -9,17 +9,17 @@
 <div id="nb-{{ $slug }}" data-notebook-card="{{ $slug }}" data-open="{{ $open }}"
      class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 p-4 {{ if not $open }}bg-slate-50{{ end }}">
   <div>
-    <h3 class="text-lg font-semibold {{ if $open }}text-navy{{ else }}text-slate-500{{ end }}">{{ replaceRE `^\d+-` "" $slug | humanize }}</h3>
+    <h3 class="text-lg font-semibold {{ if $open }}text-brand-950{{ else }}text-slate-500{{ end }}">{{ replaceRE `^\d+-` "" $slug | humanize }}</h3>
     <p class="text-sm text-slate-600">Week {{ $w.week }}</p>
   </div>
   {{- if not $open }}
-  <p class="text-sm text-slate-500">Opens {{ (time.AsTime $w.release).Format "Mon Jan 2" }}</p>
+  <p class="text-sm text-slate-500">Opens {{ (partial "opens.html" $w).Format "Mon Jan 2" }}</p>
   {{- else if not $ready }}
   <p class="text-sm text-slate-500">Coming soon</p>
   {{- else }}
   <div class="flex flex-wrap gap-2">
     <a data-action="open" data-notebook="{{ $slug }}" href="{{ "lab/notebooks/index.html" | relURL }}?path={{ $file }}" target="_blank" rel="noopener"
-       class="rounded bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-blue-900">Open</a>
+       class="rounded bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800">Open</a>
     <a data-action="download" data-notebook="{{ $slug }}" href="{{ printf "lab/files/%s" $file | relURL }}" download
        class="rounded border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">Download .ipynb</a>
   </div>

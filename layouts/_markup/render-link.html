@@ -1,0 +1,6 @@
+{{- /* Markdown links. Links to other sites (http, https) open in a new tab; links within the site and mailto: don't. */ -}}
+{{- $external := in (slice "http" "https") (urls.Parse .Destination).Scheme -}}
+<a href="{{ .Destination | safeURL }}"
+  {{- with .Title }} title="{{ . }}"{{ end }}
+  {{- if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Text }}</a>
+{{- /* no trailing newline */ -}}

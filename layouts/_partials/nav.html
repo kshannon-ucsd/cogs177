@@ -1,9 +1,11 @@
-{{- /* Main navigation, used in the sidebar (desktop) and the menu (phone). Add a page here to put it in the nav. */ -}}
+{{- /* Main navigation, used in the sidebar (desktop) and the menu (phone), both on dark blue.
+       Add a page here to put it in the nav. */ -}}
 {{- $current := .RelPermalink -}}
 {{- $items := slice
   (dict "key" "home" "name" "Home" "page" site.Home)
   (dict "key" "syllabus" "name" "Syllabus" "page" (site.GetPage "/syllabus"))
   (dict "key" "lab" "name" "Student Lab" "page" (site.GetPage "/student-lab"))
+  (dict "key" "staff" "name" "Staff" "page" (site.GetPage "/staff"))
 -}}
 <nav aria-label="Main">
   <ul class="space-y-1">
@@ -14,7 +16,7 @@
         {{- $active := eq $current .RelPermalink }}
     <li>
       <a data-nav="{{ $key }}" href="{{ .RelPermalink }}"
-         class="block rounded px-3 py-1.5 text-sm {{ if $active }}bg-navy font-semibold text-white{{ else }}text-slate-700 hover:bg-slate-200{{ end }}"
+         class="block rounded-lg px-3 py-2 text-sm font-medium {{ if $active }}bg-brand-800 text-white{{ else }}text-brand-100 hover:bg-brand-900 hover:text-white{{ end }}"
          {{- if $active }} aria-current="page"{{ end }}>{{ $name }}</a>
     </li>
       {{- end }}

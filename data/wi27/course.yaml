@@ -1,17 +1,12 @@
-# Winter 2027 course facts. Set once per term. No URLs here: every link lives in links.yaml.
+# Winter 2027 course facts. Set once per term. Staff and office hours are in staff.yaml;
+# class links are in links.yaml.
 code: COGS 177
 title: Space and Time in the Brain
 quarter: Winter 2027
-meets: "Tue/Thu, time TBD"          # TODO
-room: "Room TBD"                     # TODO
-announcement: ""                     # shown as a banner on every page when not empty
-
-staff:
-  - { name: Doug Nitz, role: Instructor }      # TODO: confirm, add email
-  - { name: Kyle Shannon, role: Teaching Assistant }
-
-office_hours:                        # Zoom links go on Canvas, never in this public repo
-  - { who: Kyle Shannon, when: "TBD", where: "See Canvas" }
+welcome: "Welcome to COGS 177, where we examine how the brain handles spatial and temporal relationships in our environment."
+time: "Tue/Thu 11:00 AM – 12:20 PM"
+room: "CSB 001"
+announcement: "" # shown as a banner on every page when not empty
 
 exams:
   - { name: Midterm, date: "2027-02-04", covers: "Weeks 1–4", where: "In class" }

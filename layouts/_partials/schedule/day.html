@@ -1,31 +1,34 @@
 {{- /* One class day. Input: dict "day" <a day from calendar.yaml> "open" <is its week open>.
-       Open weeks get slides, podcast and readings links (from links.yaml, "#" until filled in)
-       and a demo link when the demo page exists. Closed weeks get no links at all. */ -}}
+       Open weeks get slides, podcast and readings links (day-links.html; "#" until filled in)
+       and a demo link when the demo page exists. Exam days show only the links that are filled in.
+       Closed weeks get no links at all. */ -}}
 {{- $d := .day -}}
 {{- $date := time.AsTime $d.date -}}
 {{- $iso := $date.Format "2006-01-02" -}}
-{{- $types := dict
-  "lecture" (dict "label" "LEC" "badge" "bg-slate-200 text-slate-700")
-  "review" (dict "label" "REVIEW" "badge" "bg-gold text-navy")
-  "exam" (dict "label" "EXAM" "badge" "bg-navy text-white")
--}}
 {{- $type := lower (string ($d.type | default "lecture")) -}}
-{{- $t := index $types $type | default (index $types "lecture") -}}
+{{- $badges := dict
+  "review" (dict "label" "Review" "class" "bg-brand-100 text-brand-800")
+  "exam" (dict "label" "Exam" "class" "bg-brand-600 text-white")
+-}}
 <article data-date="{{ $iso }}" data-type="{{ $type }}"
-         class="day grid gap-x-4 gap-y-1 py-3 pr-4 sm:grid-cols-[7rem_1fr] {{ if eq $type "exam" }}border-l-4 border-navy bg-gold/15 pl-3{{ else }}pl-4{{ end }}">
-  <p class="text-sm font-semibold text-slate-600"><time datetime="{{ $iso }}">{{ $date.Format "Mon Jan 2" }}</time></p>
-  <div>
-    <p class="flex items-baseline gap-2">
-      <span class="inline-block w-16 shrink-0 rounded px-1.5 py-0.5 text-center text-xs font-bold tracking-wide {{ $t.badge }}">{{ $t.label }}</span>
-      <span class="min-w-0 {{ if eq $type "exam" }}font-bold text-navy{{ else }}font-medium{{ end }}">{{ $d.title }}</span>
+         class="day grid gap-x-5 gap-y-1 px-5 py-4 sm:grid-cols-[5.5rem_1fr] {{ if eq $type "exam" }}bg-brand-50/50{{ end }}">
+  <p class="text-sm tabular-nums"><time datetime="{{ $iso }}"><span class="font-semibold {{ if .open }}text-slate-900{{ else }}text-slate-500{{ end }}">{{ $date.Format "Mon" }}</span> <span class="text-slate-500">{{ $date.Format "Jan 2" }}</span></time></p>
+  <div class="min-w-0">
+    <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
+      {{- with index $badges $type }}
+      <span class="rounded-md px-2 py-0.5 text-xs font-semibold tracking-wide uppercase {{ .class }}">{{ .label }}</span>
+      {{- end }}
+      <span class="{{ if eq $type "exam" }}font-semibold{{ else }}font-medium{{ end }} {{ if .open }}text-slate-900{{ else }}text-slate-500{{ end }}">{{ $d.title }}</span>
     </p>
     {{- if .open }}
-      {{- $links := partial "day-links.html" $iso }}
-    <p class="day-links mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+      {{- $links := partial "day-links.html" $d }}
+    <p class="day-links mt-2 flex flex-wrap gap-2">
       {{- range slice (dict "key" "slides" "name" "Slides") (dict "key" "podcast" "name" "Podcast") (dict "key" "readings" "name" "Readings") }}
         {{- $url := index $links .key }}
+        {{- if not (and (eq $type "exam") (eq $url "#")) }}
       <a data-link="{{ .key }}" href="{{ $url }}"
          {{- if ne $url "#" }} target="_blank" rel="noopener"{{ else }} title="Not posted yet"{{ end }}>{{ .name }}</a>
+        {{- end }}
       {{- end }}
       {{- with $d.demo }}
         {{- with site.GetPage (printf "/demos/%s" .) }}

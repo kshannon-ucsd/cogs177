@@ -1,5 +1,5 @@
 {{- with (partial "term.html" .).course.announcement }}
-<div role="status" data-announcement class="border-b border-gold bg-gold/20 px-4 py-3 text-sm text-navy md:px-8">
-  {{ . | markdownify }}
+<div role="status" data-announcement class="bg-brand-600 px-4 py-3 text-sm font-medium text-white md:px-8 [&_a]:underline [&_a]:underline-offset-2">
+  <div class="mx-auto max-w-4xl">{{ . | markdownify }}</div>
 </div>
 {{- end }}

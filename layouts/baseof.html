@@ -4,16 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <link rel="preload" href="{{ "fonts/InterVariable.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   {{ partial "css.html" . }}
   {{ block "head" . }}{{ end }}
 </head>
-<body class="min-h-screen bg-white text-slate-800 antialiased">
+<body class="min-h-screen bg-white text-slate-700 antialiased">
   <div class="md:flex">
     {{ partial "sidebar.html" . }}
     <div class="min-w-0 flex-1">
       {{ partial "topbar.html" . }}
       {{ partial "announcement.html" . }}
-      <main id="main" class="mx-auto max-w-4xl px-4 py-6 md:px-8">
+      <main id="main" class="mx-auto max-w-4xl px-4 py-8 md:px-8 md:py-10">
         {{ block "main" . }}{{ end }}
       </main>
       {{ partial "footer.html" . }}
