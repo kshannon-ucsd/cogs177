@@ -1,4 +1,9 @@
 {{- /* Home page: the whole course, week by week. Content comes from data/<term>/ through the partials. */ -}}
 {{ define "main" }}
 {{ partial "schedule/header.html" . }}
+<div data-schedule class="mt-8 space-y-6">
+  {{- range (partial "term.html" .).calendar }}
+  {{ partial "schedule/week.html" . }}
+  {{- end }}
+</div>
 {{ end }}
