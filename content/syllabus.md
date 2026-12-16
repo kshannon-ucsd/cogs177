@@ -17,15 +17,15 @@ Have a question? Email Kyle ([kshannon@ucsd.edu](mailto:kshannon@ucsd.edu)) and/
 
 Attendance is **not** mandatory, but highly encouraged! The concepts covered in class are difficult and while we make every effort to podcast lectures, UCSD's podcasting systems have been known to have technical issues in the past, present, and who are we kidding, the future too!
 
-|                                   | % of Total Grade |
-|:----------------------------------|:-----------------|
-| Midterm exam (weeks 1–4)          | 50               |
-| Final exam (weeks 6–9)            | 50               |
-| Bonus assignment(s)               | 0 (unlocks the curve, see below) |
+|                          | % of Total Grade | Notes                          |
+|:-------------------------|:-----------------|:-------------------------------|
+| Midterm exam (weeks 1–4) | 50               |                                |
+| Final exam (weeks 6–9)   | 50               | The final will be in week 10   |
+| Bonus assignment(s)      | 0                | Unlocks the curve, see below   |
 
-- There is no final exam during finals week, the final will be week 10. There will be a review session each day before the midterm and final.
+- There is no final exam during finals week. There will be a review session each day before the midterm and final.
 - **The curve**: This class is curved. We calculate the curve first, then apply it only to students who completed the bonus assignment(s). If you don't complete the bonus assignment(s), no curve is applied to your grade. Help us 😉 help you.
-- Your letter grade will be determined using the [standard grading scale](https://pages.stolaf.edu/dietz/typical-grading-scale/). Grades are **not** rounded up.
+- Your letter grade will be determined using the standard grading scale. Grades are **not** rounded up.
 - There is no makeup midterm or final exam, beyond extenuating circumstances, which must be communicated to course staff and you must provide proof.
 
 ## Policies and Resources
