@@ -20,3 +20,6 @@
 
 # Claude Code agent worktrees (temporary)
 /.claude/worktrees/
+
+# Python caches
+__pycache__/
