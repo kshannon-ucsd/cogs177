@@ -15,7 +15,8 @@ def _ids(path):
     return {attrs["id"] for _, attrs in elements(path) if "id" in attrs}
 
 
-def test_internal_links_resolve(site):
+def test_internal_links_resolve(any_site):
+    site = any_site
     host = urlsplit(site.url).netloc
     problems = []
     for page in site.html_pages():

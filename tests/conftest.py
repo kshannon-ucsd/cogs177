@@ -94,7 +94,9 @@ class _Handler(http.server.SimpleHTTPRequestHandler):
 
 @pytest.fixture(scope="session")
 def lab_build():
-    subprocess.run(["bash", "scripts/build-lab.sh"], cwd=ROOT, check=True)
+    result = subprocess.run(["bash", "scripts/build-lab.sh"], cwd=ROOT, capture_output=True, text=True)
+    if result.returncode != 0:
+        pytest.fail(f"scripts/build-lab.sh failed:\n{result.stdout}{result.stderr}", pytrace=False)
 
 
 def _serve_build(tmp, today):
@@ -130,6 +132,12 @@ def closed_site(lab_build, tmp_path_factory):
     server, built = _serve_build(tmp_path_factory.mktemp("closed"), NOW_CLOSED)
     yield built
     server.shutdown()
+
+
+@pytest.fixture(params=["site", "closed_site"])
+def any_site(request):
+    """Runs a test once on each build."""
+    return request.getfixturevalue(request.param)
 
 
 # --- Reading built HTML without a browser --------------------------------------------------------
