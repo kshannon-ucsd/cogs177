@@ -1,0 +1,92 @@
+"""An open week with something to open shows when its material last changed, from git.
+
+Copies the site into a new git repository, commits on set dates, runs scripts/updated.py and builds
+the site as of TODAY. Then checks each open week's "Last updated" date (rules: scripts/updated.py).
+"""
+
+import datetime
+import os
+import re
+import subprocess
+import sys
+from zoneinfo import ZoneInfo
+
+import pytest
+import yaml
+
+from conftest import DEMO, NOW_OPEN, build_copy, copy_site, is_open
+
+TODAY = NOW_OPEN
+FIRST = "2026-12-01T12:00:00-08:00"   # everything as it is now
+LINK = "2027-01-11T20:00:00-08:00"    # a slides link (already Jan 12 in UTC: dates must be Pacific)
+OPEN = "2027-01-20T09:00:00-08:00"    # the demo week forced open: opening a week is not new material
+
+
+def _commit(src, when, message):
+    env = {**os.environ, "GIT_AUTHOR_DATE": when, "GIT_COMMITTER_DATE": when}
+    subprocess.run(["git", "add", "-A"], cwd=src, check=True)
+    subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.test", "-c", "commit.gpgsign=false",
+                    "commit", "-q", "--no-verify", "-m", message], cwd=src, env=env, check=True)
+
+
+def _edit(path, old, new):
+    text = path.read_text()
+    assert text.count(old) == 1, f"{path.name}: {old!r}"
+    path.write_text(text.replace(old, new))
+
+
+@pytest.fixture(scope="module")
+def built(tmp_path_factory):
+    """Returns (weeks by role, {week number: data-updated or None} for the open weeks)."""
+    tmp = tmp_path_factory.mktemp("updated")
+    src = copy_site(tmp / "src")
+    folder = src / "data" / yaml.safe_load((src / "hugo.yaml").read_text())["params"]["term"]
+    calendar = yaml.safe_load((folder / "calendar.yaml").read_text())
+    open_weeks = [w for w in calendar if is_open(w, TODAY)]
+    plain = [w for w in open_weeks if not w.get("notebook") and not any(d.get("demo") for d in w["days"])]
+    assert len(plain) >= 3, "needs three open weeks with no demo or notebook"
+    weeks = {"untouched": plain[0], "link": plain[1], "uncommitted": plain[2],
+             "demo": next(w for w in open_weeks if any(d.get("demo") == DEMO for d in w["days"]))}
+
+    subprocess.run(["git", "init", "-q"], cwd=src, check=True)
+    _commit(src, FIRST, "everything")
+    day = weeks["link"]["days"][0]["date"]
+    _edit(folder / "links.yaml", f'"{day}": {{ slides: ""', f'"{day}": {{ slides: "https://example.test/slides"')
+    _commit(src, LINK, "slides link")
+    demo_week = weeks["demo"]
+    _edit(folder / "calendar.yaml", f'release: "{demo_week["release"]}"\n  visible: auto',
+          f'release: "{demo_week["release"]}"\n  visible: true')
+    _commit(src, OPEN, "force the demo week open")
+    day = weeks["uncommitted"]["days"][0]["date"]
+    _edit(folder / "links.yaml", f'"{day}": {{ slides: "", podcast: "", readings: ""',
+          f'"{day}": {{ slides: "", podcast: "", readings: "https://example.test/readings"')
+
+    subprocess.run([sys.executable, "scripts/updated.py"], cwd=src, check=True)
+    html = build_copy(src, tmp / "out", TODAY)
+    found = {}
+    for w in open_weeks:
+        section = re.search(rf'<section id="week-{w["week"]}".*?</section>', html, re.DOTALL).group(0)
+        match = re.search(r'data-updated="([^"]+)"[^>]*>Last updated <time[^>]*>([^<]+)</time>', section)
+        found[w["week"]] = match.groups() if match else None
+    return weeks, found
+
+
+def test_a_week_with_nothing_to_open_shows_no_date(built):
+    weeks, found = built
+    assert found[weeks["untouched"]["week"]] is None
+
+
+def test_a_new_link_dates_its_week_in_pacific_time(built):
+    weeks, found = built
+    assert found[weeks["link"]["week"]] == ("2027-01-11", "Jan 11")
+
+
+def test_opening_a_week_is_not_an_update(built):
+    weeks, found = built
+    assert found[weeks["demo"]["week"]] == ("2026-12-01", "Dec 1")
+
+
+def test_uncommitted_edits_count_as_today(built):
+    weeks, found = built
+    today = datetime.datetime.now(ZoneInfo("America/Los_Angeles")).date()
+    assert found[weeks["uncommitted"]["week"]][0] == today.isoformat()

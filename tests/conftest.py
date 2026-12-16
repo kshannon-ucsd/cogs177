@@ -12,6 +12,7 @@ import functools
 import http.server
 import os
 import re
+import shutil
 import subprocess
 import threading
 from dataclasses import dataclass
@@ -117,6 +118,34 @@ class _Handler(http.server.SimpleHTTPRequestHandler):
 class _Server(http.server.ThreadingHTTPServer):
     request_queue_size = 128  # JupyterLite fetches dozens of files at once; the default 5 drops connections
 
+
+# --- A copy of the site, for tests that change its data or history -----------------------------
+
+_COPY_SKIP = (".git", ".pixi", "node_modules", "_build", "public", "_test", "resources", ".claude",
+              "notes", "planning", "__pycache__", ".hugo_build.lock", "hugo_stats.json")
+
+
+def copy_site(dest):
+    """Copy the site's source to dest: no git history, build output or tools. node_modules (Tailwind) is
+    linked, not copied; only that one, since Hugo refuses to run Node on files linked from outside."""
+    shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns(*_COPY_SKIP))
+    if (ROOT / "node_modules").exists():
+        (dest / "node_modules").symlink_to(ROOT / "node_modules")
+    return dest
+
+
+def build_copy(src, out, today):
+    """Build a copied site as of today into out, failing on any error or warning. Returns the home page HTML."""
+    env = {**os.environ, "HUGO_PARAMS_NOW": today}
+    env.pop("HUGO_PARAMS_REVEALALL", None)
+    result = subprocess.run(["hugo", "build", "--baseURL", "http://example.test/cogs177/", "--destination", str(out)],
+                            cwd=src, env=env, capture_output=True, text=True)
+    log = result.stdout + result.stderr
+    assert result.returncode == 0 and "WARN" not in log and "ERROR" not in log, log
+    return (out / "index.html").read_text()
+
+
+# --- Builds served on localhost ------------------------------------------------------------------
 
 @pytest.fixture(scope="session")
 def lab_build():
