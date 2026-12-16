@@ -10,8 +10,10 @@ export class RateMap {
   readonly occupancy: Float64Array;
   /** Spike counts: cell c, bin b at [c * bins * bins + b]. */
   readonly spikes: Float64Array;
+  private readonly arena: Arena;
 
-  constructor(private arena: Arena, nCells: number, bins = 25) {
+  constructor(arena: Arena, nCells: number, bins = 25) {
+    this.arena = arena;
     this.bins = bins;
     this.occupancy = new Float64Array(bins * bins);
     this.spikes = new Float64Array(nCells * bins * bins);
