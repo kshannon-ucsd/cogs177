@@ -35,7 +35,7 @@ Draft for review, 2026-12-16.
 ```text
 Home /                         ← the whole course, week by week
  ├─ Syllabus /syllabus/        ← policies, grading, staff, office hours
- ├─ Student Lab /lab-notebooks/ ← the notebooks, by week, with "Open" buttons
+ ├─ Student Lab /student-lab/  ← the notebooks, by week, with "Open" buttons
  │     └─ Open ──────────────► JupyterLite /lab/  (one notebook, runs in the browser)
  └─ Demo pages /demos/<name>/  ← linked from the class day that uses them
 Header: Syllabus · Student Lab · Canvas · Gradescope · Podcast (empty links hidden)
@@ -104,7 +104,7 @@ cogs177/
 ├─ content/
 │  ├─ _index.md               home (rendered from calendar.yaml)
 │  ├─ syllabus.md
-│  ├─ lab-notebooks.md        Student Lab page
+│  ├─ student-lab.md          Student Lab page
 │  └─ demos/<name>/           one folder per demo: index.md (text, presets, run sheet) + demo.ts
 ├─ notebooks/<name>.ipynb     one file per notebook, plus _template.ipynb
 ├─ lite/                      JupyterLite settings
@@ -118,21 +118,24 @@ cogs177/
 
 ## 6. Data files
 
-**`data/wi27/calendar.yaml`**: one block per week, the only place the course is wired up
+**`data/wi27/calendar.yaml`**: one block per week, set once per term. No URLs here.
 
 ```yaml
 - week: 3
-  release: 2027-01-17        # opens midnight Pacific
+  release: "2027-01-17"      # opens midnight Pacific
   visible: auto              # auto | true (force open) | false (force closed)
   notebook: place-cells      # Student Lab notebook for this week
   days:
-    - date: 2027-01-19
-      title: Hippocampal place cells
-      slides: ""             # fill in when posted
-      podcast: ""            # podcast.ucsd.edu link for this lecture
-      demo: rat-in-a-box     # folder in content/demos/
-    - date: 2027-01-21
-      title: Head direction cells
+    - { date: "2027-01-19", type: lecture, title: "Place cells", demo: rat-in-a-box }
+    - { date: "2027-01-21", type: lecture, title: "Head direction cells" }
+```
+
+**`data/wi27/links.yaml`**: EVERY URL on the site, the file you edit during the quarter. Empty means `#`.
+
+```yaml
+course: { canvas: "", gradescope: "", piazza: "", podcast: "" }
+days:
+  "2027-01-19": { slides: "", podcast: "", readings: "" }
 ```
 
 **`data/wi27/readings.csv`** columns: `date, role, id, authors, year, title, journal, doi, oa_url, license, local_pdf, notes`.
@@ -141,7 +144,7 @@ cogs177/
 - The file is built from `planning/readings/syllabus_readings.csv`.
 
 **`data/wi27/course.yaml`**
-- Meeting time, room, staff names, office hours ("see Canvas" for Zoom), header links, exam dates, and the announcement.
+- Meeting time, room, staff names, office hours ("see Canvas" for Zoom), exam dates, and the announcement. No URLs (those are in `links.yaml`).
 - Zoom links and passwords never go in this repo.
 
 **Demo front matter** (`content/demos/rat-in-a-box/index.md`)
