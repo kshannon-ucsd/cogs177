@@ -30,5 +30,12 @@ find "$tmp/contents" -type f -exec chmod a-w {} +   # files only: the folder sta
 rm -rf "$out"
 (cd "$tmp" && jupyter lite build --lite-dir "$root/lite" --contents "$tmp/contents" --output-dir "$root/$out")
 chmod -R u+w "$out"   # the read-only flag is already recorded; let Hugo and rm overwrite the files
+
+# Printing: link lite/print.css from the Notebook page so Ctrl+P prints every cell, not just the screen.
+cp lite/print.css "$out/print.css"
+sed 's#</head>#<link rel="stylesheet" href="../print.css"></head>#' "$out/notebooks/index.html" > "$tmp/index.html"
+grep -q 'print.css' "$tmp/index.html" || { echo "build-lab: no </head> in notebooks/index.html to add print.css" >&2; exit 1; }
+cp "$tmp/index.html" "$out/notebooks/index.html"
+
 echo "$hash" > "$out/.build-hash"
 echo "build-lab: built $out"

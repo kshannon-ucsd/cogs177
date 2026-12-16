@@ -1,0 +1,21 @@
+/* Print the whole notebook (Ctrl+P or Cmd+P, then Save as PDF). build-lab.sh links this from the Notebook page.
+   On screen, Jupyter lays the page out in fixed-height boxes that scroll, so the browser would print only what
+   fits on the screen. When printing, let every box grow to fit its content, and hide the menus and toolbars. */
+@media print {
+  html, body { height: auto !important; overflow: visible !important; }
+
+  #main, #main .lm-Widget,
+  .jp-WindowedPanel-outer, .jp-WindowedPanel-inner, .jp-WindowedPanel-viewport {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    contain: none !important;
+  }
+
+  #jp-skiplink, #menu-panel-wrapper, .jp-NotebookPanel-toolbar, .jp-cell-toolbar,
+  #jp-left-stack, #jp-right-stack, #jp-down-stack, .lm-SplitPanel-handle, .jp-Notification-Status {
+    display: none !important;
+  }
+}
