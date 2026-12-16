@@ -1,0 +1,20 @@
+{{- /* Staff, office hours and exams from course.yaml. Use {{< staff >}} in a markdown page. */ -}}
+{{- $c := (partial "term.html" .).course -}}
+<h2>Staff</h2>
+<ul data-staff>
+  {{- range $c.staff }}
+  <li><strong>{{ .name }}</strong>, {{ .role }}{{ with .email }} · <a href="mailto:{{ . }}">{{ . }}</a>{{ end }}</li>
+  {{- end }}
+</ul>
+<h2>Office hours</h2>
+<ul data-office-hours>
+  {{- range $c.office_hours }}
+  <li><strong>{{ .who }}</strong>: {{ .when }} · {{ .where }}</li>
+  {{- end }}
+</ul>
+<h2>Exams</h2>
+<ul data-exams>
+  {{- range $c.exams }}
+  <li><strong>{{ .name }}</strong>: {{ (time.AsTime .date).Format "Monday, January 2" }} · {{ .where }} · covers {{ .covers }}</li>
+  {{- end }}
+</ul>

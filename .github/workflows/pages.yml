@@ -1,0 +1,72 @@
+# Builds the site and publishes it to GitHub Pages.
+# One-time setup: Settings > Pages > Source > GitHub Actions.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  # The nightly rebuild is what opens each week: the site is static, so a week's links only
+  # appear in the first build after midnight Pacific on its release date.
+  # Cron is UTC: 08:10 and 14:10 UTC are 00:10 and 06:10 Pacific in winter (PST); the second
+  # run is a backup in case GitHub skips or delays the first.
+  # GitHub pauses schedules after 60 days without commits; push a commit to restart them.
+  schedule:
+    - cron: "10 8 * * *"
+    - cron: "10 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time, and never cancel one halfway through.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.87.0   # the pixi that wrote pixi.lock
+          environments: default
+          locked: true
+          cache: true
+
+      - name: Install Tailwind
+        run: pixi run setup
+
+      - name: Build checks
+        run: pixi run check
+
+      - id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Build JupyterLite
+        run: pixi run build-lab
+
+      - name: Build the site
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: pixi run hugo build --gc --minify --baseURL "$BASE_URL/"
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

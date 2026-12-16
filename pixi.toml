@@ -1,0 +1,60 @@
+[workspace]
+name = "cogs177"
+version = "0.1.0"
+description = "Course website for UCSD COGS 177: Space and Time in the Brain"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64"]
+
+# --------------------------------------------------------------------------
+# Everything the site needs to build. Pinned by pixi.lock (commit both files).
+# --------------------------------------------------------------------------
+[dependencies]
+hugo = "0.172.*"                     # site generator (compiles TypeScript too)
+nodejs = "26.*"                      # only to run the Tailwind CLI (see package.json)
+python = "3.12.*"
+jupyterlite-core = "0.8.8.*"         # Jupyter in the browser, built into /lab/
+jupyterlite-pyodide-kernel = "0.8.8.*"
+jupyterlab = "4.*"                   # for writing notebooks locally (pixi run lab)
+nbclient = "*"                       # runs notebooks top to bottom in pixi run check
+nbformat = "*"
+pyyaml = "*"                         # read by scripts/check.py and the tests
+ipykernel = "*"
+numpy = "*"
+scipy = "*"
+matplotlib = "*"
+shapely = "*"
+
+[pypi-dependencies]
+ratinabox = "==1.15.3"               # same version the notebooks install in the browser
+
+# --------------------------------------------------------------------------
+# System tests (pixi run -e test test): build the site, serve it, drive a browser
+# --------------------------------------------------------------------------
+[feature.test.dependencies]
+pytest = "*"
+pypdf = "*"
+
+[feature.test.pypi-dependencies]
+playwright = "*"
+
+[environments]
+default = { solve-group = "default" }
+test = { features = ["test"], solve-group = "default" }
+
+# --------------------------------------------------------------------------
+# Tasks
+# --------------------------------------------------------------------------
+[tasks]
+setup = "npm ci"                                          # first-time Tailwind install
+build-lab = "bash scripts/build-lab.sh"                   # JupyterLite into _build/lab (mounted at /lab/)
+dev = { cmd = "hugo server", depends-on = ["build-lab"] } # preview as students see it today
+dev-all = { cmd = "hugo server", depends-on = ["build-lab"], env = { HUGO_PARAMS_REVEALALL = "true" } }  # every week open
+build = { cmd = "hugo build --gc --minify", depends-on = ["build-lab"] }                                  # full site into public/
+lab = "jupyter lab --notebook-dir=notebooks"              # write notebooks locally
+new-demo = { cmd = "hugo new content demos/{{ name }} --kind demos", args = ["name"] }
+new-notebook = { cmd = "python scripts/new_notebook.py {{ name }}", args = ["name"] }
+check = "bash scripts/check.sh"                           # guards + run every notebook
+
+[feature.test.tasks]
+install-browser = "playwright install chromium"
+test = "pytest tests -v"

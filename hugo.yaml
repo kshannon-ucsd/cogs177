@@ -1,0 +1,34 @@
+# Site settings. Set once; the only line that changes each term is params.term.
+baseURL: https://kshannon-ucsd.github.io/cogs177/   # CI overrides this with the real Pages URL
+title: "COGS 177 · Space and Time in the Brain"
+locale: en-US
+timeZone: America/Los_Angeles
+disableKinds: [taxonomy, term, rss]
+
+params:
+  term: wi27          # ← THE ONE PLACE to pick the term: uses data/wi27/
+  revealAll: false    # pixi run dev-all sets HUGO_PARAMS_REVEALALL=true to open every week
+  now: ""             # tests set HUGO_PARAMS_NOW=2027-01-20 to pretend it is another day
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true    # allow plain HTML inside markdown pages
+
+# Tailwind: Hugo records every class it renders in hugo_stats.json, and Tailwind reads it.
+security:
+  exec:
+    allow: ['^((dart-)?sass|git|go|node|postcss|tailwindcss)$']
+build:
+  buildStats:
+    enable: true
+  cachebusters:
+    - source: assets/notwatching/hugo_stats\.json
+      target: css
+
+module:
+  mounts:
+    - { source: assets, target: assets }
+    - { source: hugo_stats.json, target: assets/notwatching/hugo_stats.json, disableWatch: true }
+    - { source: static, target: static }
+    - { source: _build/lab, target: static/lab }   # JupyterLite, built by pixi run build-lab

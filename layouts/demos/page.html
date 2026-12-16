@@ -1,0 +1,44 @@
+{{- /* One demo. The page bundle content/demos/<slug>/ holds everything that changes:
+       index.md (text, defaults, sliders, presets, run sheet) and demo.ts (the simulation). */ -}}
+
+{{ define "head" }}
+{{- /* Presenter mode before first paint, so the site chrome never flashes on the projector. */}}
+<script>if (new URLSearchParams(location.search).get("present") === "1") document.documentElement.dataset.present = "true";</script>
+{{ end }}
+
+{{ define "main" }}
+{{- $s := partial "demo/state.html" . }}
+<article class="space-y-4">
+  <div class="flex flex-wrap items-baseline justify-between gap-3">
+    <h1 class="text-3xl font-bold text-navy present:text-5xl">{{ .Title }}</h1>
+    {{- if $s.open }}
+    <a href="?present=1" data-present-link class="text-sm font-medium text-blue-700 hover:text-navy hover:underline present:hidden">Presenter mode</a>
+    <a href="?" class="hidden text-lg font-medium text-blue-700 hover:text-navy hover:underline present:inline">Exit presenter mode</a>
+    {{- end }}
+  </div>
+  {{- with $s.week }}
+    {{- $w := . }}
+    {{- range .days }}
+      {{- if eq (string .demo) $s.slug }}
+  <p class="text-sm text-slate-500 present:hidden">Week {{ $w.week }} · {{ (time.AsTime .date).Format "Mon Jan 2" }} · {{ .title }}</p>
+      {{- end }}
+    {{- end }}
+  {{- end }}
+
+  {{- if $s.open }}
+  {{- if .RawSummary }}<p class="text-slate-700 present:hidden">{{ .Summary }}</p>{{ end }}
+  <div data-demo="{{ $s.slug }}" data-sim-time="0.0" class="space-y-4">
+    <script type="application/json" data-demo-config>{{ dict "params" (.Params.defaults | default dict) "presets" (.Params.presets | default slice) | jsonify | safeJS }}</script>
+    {{ partial "demo/toolbar.html" . }}
+    {{ partial "demo/stage.html" . }}
+    {{ partial "demo/notes.html" . }}
+  </div>
+  {{- else }}
+  {{ partial "demo/closed.html" $s.week }}
+  {{- end }}
+</article>
+{{ end }}
+
+{{ define "scripts" }}
+{{- if (partial "demo/state.html" .).open }}{{ partial "demo/script.html" . }}{{ end }}
+{{ end }}

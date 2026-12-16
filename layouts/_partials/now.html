@@ -1,0 +1,4 @@
+{{- /* Today, as the build sees it. Tests pretend another day with HUGO_PARAMS_NOW=YYYY-MM-DD. */ -}}
+{{- $now := now -}}
+{{- with site.Params.now }}{{ $now = time.AsTime . }}{{ end -}}
+{{- return $now -}}

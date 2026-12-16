@@ -1,0 +1,50 @@
+# Checks and system tests on every push and pull request. Deploying is pages.yml's job.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch replaces a run that is still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Checks and system tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.87.0   # the pixi that wrote pixi.lock
+          environments: default test
+          locked: true
+          cache: true
+
+      - name: Install Tailwind
+        run: pixi run setup
+
+      - name: Build checks
+        run: pixi run check
+
+      - name: Install the test browser
+        run: pixi run -e test playwright install --with-deps chromium
+
+      - name: System tests (including the slow JupyterLite run)
+        run: pixi run -e test test
+
+      - name: Upload screenshots and PDFs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-artifacts
+          path: _test/
+          if-no-files-found: ignore

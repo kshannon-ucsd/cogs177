@@ -1,52 +1,84 @@
-[![Deploy Jekyll site to Pages](https://github.com/kshannon-ucsd/cogs177/actions/workflows/jekyll.yml/badge.svg)](https://github.com/kshannon-ucsd/cogs177/actions/workflows/jekyll.yml)
+# COGS 177: Space and Time in the Brain
 
-# cogs177
-Class website for UCSD's COGS 177: Space And Time In The Brain
+Course website for UCSD COGS 177, built with [Hugo](https://gohugo.io) and Tailwind CSS and published on GitHub Pages: https://kshannon-ucsd.github.io/cogs177/
 
-## Up and Running
-### Dev Environment initial set up
-#### If building from scratch
-1. Install chruby and ruby-install with Homebrew (install ruby 3.1.2)
-2. cd to project dir and chruby for ruby-3.1.2 #this should be default from the `.ruby-version` file going forward.
-3. `bundle init` to create gemfile
-4. Set up gems to be installed locally in project dir: `bundle config set --local path 'vendor/bundle'` This creates a `.bundle` file
-5. Install Jekyll 4.2: `bundle add jekyll` At this time (9/5/2022) 4.2 auto installs
-6. Create jekyll scaffold: `bundle exec jekyll new --force --skip-bundle .` `bundle install`
-7. `bundle add webrick`
-8. Give it a test run by following the local dev build instructions below!
+- **Home page:** the whole course, week by week, with a "Jump to this week" button.
+- **Demos:** one page per in-class demo, with presets, a run sheet and presenter mode.
+- **Student Lab:** notebooks that run in the browser (JupyterLite). Nothing to install.
 
-#### Using devcontainer
-1. Install the Remote - Containers extension in VSCode
-2. Open the project in VSCode
-3. Click on the green icon in the bottom left corner of the window and select "Reopen in Container"
-4. This will build the container and open the project in a containerized environment with all the necessary dependencies installed.
+The design and reasoning are in [planning/PLAN.md](planning/PLAN.md).
 
-### Building for Local
-All dev builds will be built into a `dev-docs/` dir. This dir is included in `.gitignore` and is only used for development builds. Any specific dev config should bd included in the `_config_dev.yml` file. Your absolute path to `dev-docs` will be different.
-1. `bundle exec jekyll serve --config _config.yml,_config_dev.yml --destination ./dev-docs` #builds and starts local server on localhost
-2. navigate to http://localhost:4000/cogs177/
+## Setup (once per machine)
 
-### Building for Prod
-1. A merge or direct push to main branch will automatically trigger the jekyll workflow which will build and deploy the main branch to production.
-2. Check status in github actions for build results.
-3. Navigate to https://kshannon-ucsd.github.io/cogs177/
+1. Install pixi, the one tool everything else comes from:
 
-### /data/ directory
-This dir is excluded from the jekyll build chain (excluded in the config.yaml file).
-Set this up correctly fopr the next iteration:
-`Change this to choose where to pick data from`
-`data_folder: su24` becomes e.g. wi25
+   ```bash
+   curl -fsSL https://pixi.sh/install.sh | PIXI_NO_PATH_UPDATE=1 bash
+   ```
 
-This folder includes data that changes from quarter to quarter, e.g. course calender. I don't want to recreate these data, so I dump them here to use for later. Eventually I would like to create variables to pull this data, but for now this is a fine solution.
+2. In this folder:
 
-## Course Calendar
-The following tags can be applied within a row for each course activity, set within the `_data/term/course_calendar.csv` file.
-  - LECT --> lecture
-  - DEMO --> in-class demo
-  - CNCL --> no class, or canceled class
-  - ASSG --> assignment due date
-  - EXAM --> exam due date
-  - GRPW --> groupwork
-  - PRAC --> practice problems
+   ```bash
+   pixi install        # Hugo, Node, Python, JupyterLite, RatInABox: all pinned by pixi.lock
+   pixi run setup      # the Tailwind CLI (npm ci)
+   ```
 
- Any other tag used will default to a black colored tag
+## Everyday commands
+
+| Command | What it does |
+|---|---|
+| `pixi run dev` | Preview the site at the local URL Hugo prints, as students would see it today |
+| `pixi run dev-all` | Same, but with every week open |
+| `pixi run build` | Build the full site into `public/` |
+| `pixi run lab` | JupyterLab for writing notebooks |
+| `pixi run new-demo <name>` | Start a new demo in `content/demos/<name>/` |
+| `pixi run new-notebook <name>` | Start a new notebook from the template |
+| `pixi run check` | Fast guards: data consistency, forbidden files, PDF licences, notebooks run |
+| `pixi run -e test test` | System tests: build the site, serve it, check it in a headless browser |
+
+## Where things live, by how often they change
+
+Edit the top of this table weekly, the bottom almost never.
+
+| How often | What | Where |
+|---|---|---|
+| Weekly | Links: Canvas, Gradescope, Piazza, Podcast, and each day's slides, podcast and readings. An empty link shows as `#` | `data/<term>/links.yaml` |
+| Weekly | Opening a week early or late | `visible:` in `data/<term>/calendar.yaml` |
+| Each term | Which term is live | `params.term` in `hugo.yaml` (the one place) |
+| Each term | Schedule, release dates, which demo and notebook go with which day | `data/<term>/calendar.yaml` |
+| Each term | Times, room, staff, office hours, exam dates, announcement | `data/<term>/course.yaml` |
+| When adding one | A demo (its text, presets and run sheet in `index.md`; its code in `demo.ts`) | `content/demos/<name>/` |
+| When adding one | A notebook | `notebooks/<name>.ipynb` |
+| Rarely | Page templates and styles | `layouts/`, `assets/css/` |
+| Rarely | Shared demo engine | `assets/ts/ratlib/` |
+| Rarely | JupyterLite settings and build | `lite/`, `scripts/build-lab.sh` |
+| Yearly | Tool versions | `pixi.toml` + `pixi.lock`, `package.json` + `package-lock.json` |
+
+## How weeks open
+
+- Each week in `calendar.yaml` has a `release` date (the Sunday before) and `visible: auto`. It opens at midnight Pacific on that date.
+- A GitHub Action rebuilds the site every night, which is what opens new weeks.
+- To override a week, set `visible: true` (open now) or `visible: false` (closed), then push.
+- A closed week shows only its dates and titles. Its links aren't in the page at all.
+- **This repo is public.** Anything committed here can be read on GitHub, released or not. Exams, solutions, keys and grades belong in the private `cogs177-instructor` repo.
+
+## Adding things
+
+- **A link:** paste the URL into `data/<term>/links.yaml` and push.
+- **A demo:** run `pixi run new-demo grid-cells`, then edit `content/demos/grid-cells/index.md` and `demo.ts`. Put `demo: grid-cells` on the class day in `calendar.yaml` that uses it.
+- **A notebook:** run `pixi run new-notebook grid-cells`, edit it with `pixi run lab`, and strip its outputs before committing. Put `notebook: grid-cells` on its week in `calendar.yaml`.
+
+## Publishing
+
+- **Every push:** CI runs `pixi run check` and the system tests.
+- **Push to `main`:** builds and deploys to GitHub Pages. The nightly runs do the same.
+- **One-time setup:** in the repo settings, set Pages ▸ Source to **GitHub Actions**.
+
+## New term (e.g. Winter 2028)
+
+1. Copy `data/wi27/` to `data/wi28/`, and set `params.term: wi28` in `hugo.yaml`.
+2. Update `course.yaml`, re-date `calendar.yaml`, and clear `links.yaml`.
+3. On a branch, run `pixi update`, `pixi run check` and `pixi run -e test test`. Fix anything that broke.
+4. Run `pixi run dev-all`, click through, and push. If the repo sat untouched for 60+ days, GitHub paused the nightly schedule, and a new commit restarts it.
+
+Demos and notebooks don't belong to a term. They carry over as they are.

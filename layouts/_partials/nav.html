@@ -1,0 +1,23 @@
+{{- /* Main navigation, used in the sidebar (desktop) and the menu (phone). Add a page here to put it in the nav. */ -}}
+{{- $current := .RelPermalink -}}
+{{- $items := slice
+  (dict "key" "home" "name" "Home" "page" site.Home)
+  (dict "key" "syllabus" "name" "Syllabus" "page" (site.GetPage "/syllabus"))
+  (dict "key" "lab" "name" "Student Lab" "page" (site.GetPage "/student-lab"))
+-}}
+<nav aria-label="Main">
+  <ul class="space-y-1">
+    {{- range $items }}
+      {{- $key := .key }}
+      {{- $name := .name }}
+      {{- with .page }}
+        {{- $active := eq $current .RelPermalink }}
+    <li>
+      <a data-nav="{{ $key }}" href="{{ .RelPermalink }}"
+         class="block rounded px-3 py-1.5 text-sm {{ if $active }}bg-navy font-semibold text-white{{ else }}text-slate-700 hover:bg-slate-200{{ end }}"
+         {{- if $active }} aria-current="page"{{ end }}>{{ $name }}</a>
+    </li>
+      {{- end }}
+    {{- end }}
+  </ul>
+</nav>

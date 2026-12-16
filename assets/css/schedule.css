@@ -1,0 +1,43 @@
+/* Styles for the home page weeks and days. Owned by that part of the site; keep other parts out. */
+/* Layout and colours are Tailwind classes in layouts/_partials/schedule/; this file holds only what */
+/* depends on state: posted vs not-yet-posted links, the current week, and print. */
+@layer components {
+  /* Day and notebook links: blue once posted, grey while links.yaml still has "" (so href="#"). */
+  [data-schedule] a[data-link] {
+    @apply font-medium text-blue-700 underline underline-offset-2 hover:text-navy;
+  }
+  [data-schedule] a[data-link][href="#"] {
+    @apply cursor-default text-slate-400 no-underline hover:text-slate-400;
+  }
+
+  /* The current week, marked data-current="true" by assets/ts/jump.ts. */
+  [data-schedule] section[data-current="true"] {
+    @apply ring-4 ring-gold;
+  }
+}
+
+/* Print: black on white, no highlight, and keep each week on one page when it fits. */
+/* Outside any layer, so these beat the Tailwind classes in the templates. */
+@media print {
+  [data-course-header] {
+    border: 0;
+    background: none;
+    padding: 0;
+  }
+  [data-schedule] section[data-week] {
+    break-inside: avoid;
+    margin-top: 0.75rem;
+    box-shadow: none;
+  }
+  [data-schedule] .week-header {
+    border-bottom: 1px solid var(--color-slate-300);
+    background: none;
+    color: var(--color-navy);
+  }
+  [data-schedule] [data-this-week] {
+    display: none;
+  }
+  [data-schedule] a[data-link] {
+    color: inherit;
+  }
+}

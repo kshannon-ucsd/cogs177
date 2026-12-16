@@ -1,0 +1,3 @@
+{{- /* Every external link goes through here: returns the URL, or "#" when it is empty. */ -}}
+{{- $url := trim (string (. | default "")) " " -}}
+{{- return cond (eq $url "") "#" $url -}}
