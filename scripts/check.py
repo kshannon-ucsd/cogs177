@@ -1,0 +1,147 @@
+"""Build guards for pixi run check (scripts/check.sh runs this).
+
+Each check returns a list of problems (empty means it passed) or a note string when it had
+nothing to check. Every check runs, then the script exits 1 if any of them found a problem.
+"""
+
+import csv
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+CELL_TIMEOUT = 600  # seconds per notebook cell
+
+# Files that must never be in this public repo: LaTeX sources (exams live in cogs177-instructor),
+# and anything named like a solution, answer key or roster. Matched against the whole path.
+FORBIDDEN = re.compile(r"\.tex$|solution|answer[-_ ]?key|roster", re.IGNORECASE)
+
+OPEN_LICENCE = re.compile(r"^(cc|public-domain$)", re.IGNORECASE)
+
+
+def load_yaml(path):
+    return yaml.safe_load(path.read_text()) or {}
+
+
+def term():
+    return load_yaml(ROOT / "hugo.yaml")["params"]["term"]
+
+
+def forbidden_files():
+    """Tracked files plus untracked files that git does not ignore."""
+    out = subprocess.run(
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+        cwd=ROOT, check=True, capture_output=True, text=True,
+    ).stdout
+    hits = sorted({f for f in out.split("\0") if f and FORBIDDEN.search(f)})
+    return [f"{f}: not allowed in this public repo (keep it in cogs177-instructor)" for f in hits]
+
+
+def pdf_licences():
+    pdfs = sorted((ROOT / "static/readings").rglob("*.pdf"))
+    if not pdfs:
+        return "no PDFs in static/readings/"
+    csv_path = ROOT / "data" / term() / "readings.csv"
+    rows = list(csv.DictReader(csv_path.open())) if csv_path.exists() else []
+    licences = {Path(r.get("local_pdf") or "").name: (r.get("license") or "").strip() for r in rows}
+    problems = []
+    for pdf in pdfs:
+        rel = pdf.relative_to(ROOT)
+        licence = licences.get(pdf.name)
+        if licence is None:
+            problems.append(f"{rel}: no row in {csv_path.relative_to(ROOT)} has local_pdf {pdf.name}")
+        elif not OPEN_LICENCE.match(licence):
+            problems.append(f"{rel}: licence is {licence or 'empty'!r}; only cc-* or public-domain PDFs "
+                            "may be in the repo (put the rest on Canvas)")
+    return problems
+
+
+def data_consistency():
+    data = ROOT / "data" / term()
+    calendar = load_yaml(data / "calendar.yaml") or []
+    links_days = load_yaml(data / "links.yaml").get("days") or {}
+    cal, lnk = f"data/{term()}/calendar.yaml", f"data/{term()}/links.yaml"
+    problems = []
+
+    dates = [str(d["date"]) for w in calendar for d in w.get("days") or []]
+    for date in sorted(set(dates)):
+        if dates.count(date) > 1:
+            problems.append(f"{cal}: {date} appears {dates.count(date)} times")
+    link_dates = {str(k) for k in links_days}
+    for date in sorted(set(dates) - link_dates):
+        problems.append(f"{lnk}: no days entry for class day {date} (add a line for it)")
+    for date in sorted(link_dates - set(dates)):
+        problems.append(f"{lnk}: days entry {date} is not a class day in {cal}")
+
+    for w in calendar:
+        week = f"week {w.get('week')}"
+        for d in w.get("days") or []:
+            if slug := d.get("demo"):
+                if not (ROOT / "content/demos" / slug / "index.md").exists():
+                    problems.append(f"{cal}: {week}, {d['date']} uses demo {slug!r}, "
+                                    f"but content/demos/{slug}/index.md does not exist")
+        if slug := w.get("notebook"):
+            if not (ROOT / "notebooks" / f"{slug}.ipynb").exists():
+                problems.append(f"{cal}: {week} uses notebook {slug!r}, "
+                                f"but notebooks/{slug}.ipynb does not exist")
+    return problems
+
+
+def notebooks():
+    paths = sorted(p for p in (ROOT / "notebooks").glob("*.ipynb") if p.name != "_template.ipynb")
+    if not paths:
+        return "no notebooks in notebooks/"
+    import nbformat
+    from nbclient import NotebookClient
+    from nbclient.exceptions import CellExecutionError
+
+    problems = []
+    for path in paths:
+        print(f"    running {path.relative_to(ROOT)} ...", flush=True)
+        nb = nbformat.read(path, as_version=4)
+        client = NotebookClient(nb, kernel_name="python3", timeout=CELL_TIMEOUT,
+                                resources={"metadata": {"path": str(path.parent)}})
+        try:
+            client.execute()  # runs a copy in memory; nothing is written back
+        except CellExecutionError as e:
+            last = [line for line in str(e).strip().splitlines() if line.strip()][-1]
+            problems.append(f"{path.relative_to(ROOT)}: a cell failed: {last}")
+        except Exception as e:  # kernel died, cell timed out, ...
+            problems.append(f"{path.relative_to(ROOT)}: {type(e).__name__}: {e}")
+    return problems
+
+
+CHECKS = [
+    ("forbidden files", forbidden_files),
+    ("PDF licences", pdf_licences),
+    ("data consistency", data_consistency),
+    ("notebooks run", notebooks),
+]
+
+
+def main():
+    failed = 0
+    for name, check in CHECKS:
+        print(f"check: {name} ...", flush=True)
+        result = check()
+        if isinstance(result, str):
+            print(f"  skipped: {result}")
+        elif result:
+            failed += len(result)
+            print(f"  FAIL ({len(result)})")
+            for problem in result:
+                print(f"    - {problem}")
+        else:
+            print("  ok")
+    if failed:
+        print(f"\n{failed} problem(s). Fix them and run pixi run check again.")
+        return 1
+    print("\nAll checks passed.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
