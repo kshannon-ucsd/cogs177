@@ -17,6 +17,7 @@ jupyterlite-pyodide-kernel = "0.8.8.*"
 jupyterlab = "4.*"                   # for writing notebooks locally (pixi run lab)
 nbclient = "*"                       # runs notebooks top to bottom in pixi run check
 nbformat = "*"
+pyyaml = "*"                         # read by scripts/check.py and the tests
 ipykernel = "*"
 numpy = "*"
 scipy = "*"
