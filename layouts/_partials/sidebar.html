@@ -1,11 +1,11 @@
 {{- $c := (partial "term.html" .).course -}}
 <aside class="no-print hidden md:block md:min-h-screen md:w-64 md:shrink-0 md:border-r md:border-slate-200 md:bg-slate-50">
   <div class="sticky top-0 p-5">
-    <a href="{{ site.Home.RelPermalink }}" class="block leading-tight text-navy">
+    <a href="{{ site.Home.RelPermalink }}" class="block leading-tight text-brand-950">
       <span class="block text-lg font-bold">{{ $c.code }}</span>
       <span class="block text-sm text-slate-600">{{ $c.title }}</span>
     </a>
-    <p class="mt-2 inline-block rounded bg-navy px-2 py-0.5 text-xs font-semibold text-white">{{ $c.quarter }}</p>
+    <p class="mt-2 inline-block rounded bg-brand-700 px-2 py-0.5 text-xs font-semibold text-white">{{ $c.quarter }}</p>
     <div class="mt-6">{{ partial "nav.html" . }}</div>
   </div>
 </aside>

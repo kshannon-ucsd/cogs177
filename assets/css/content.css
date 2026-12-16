@@ -1,12 +1,12 @@
 /* Readable defaults for markdown content (Tailwind resets headings and lists). */
 @layer components {
-  .content h2 { @apply mt-8 mb-3 text-xl font-bold text-navy; }
-  .content h3 { @apply mt-6 mb-2 text-lg font-semibold text-navy; }
+  .content h2 { @apply mt-8 mb-3 text-xl font-bold text-brand-950; }
+  .content h3 { @apply mt-6 mb-2 text-lg font-semibold text-brand-950; }
   .content p { @apply my-3 leading-relaxed; }
   .content ul { @apply my-3 list-disc pl-6; }
   .content ol { @apply my-3 list-decimal pl-6; }
   .content li { @apply my-1; }
-  .content a { @apply text-blue-700 underline underline-offset-2 hover:text-navy; }
+  .content a { @apply text-brand-700 underline underline-offset-2 hover:text-brand-900; }
   .content table { @apply my-4 w-full border-collapse text-sm; }
   .content th, .content td { @apply border border-slate-200 px-3 py-2 text-left; }
   .content th { @apply bg-slate-50 font-semibold; }

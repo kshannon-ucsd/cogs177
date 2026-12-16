@@ -4,7 +4,7 @@
 @layer components {
   /* Day and notebook links: blue once posted, grey while links.yaml still has "" (so href="#"). */
   [data-schedule] a[data-link] {
-    @apply font-medium text-blue-700 underline underline-offset-2 hover:text-navy;
+    @apply font-medium text-brand-700 underline underline-offset-2 hover:text-brand-900;
   }
   [data-schedule] a[data-link][href="#"] {
     @apply cursor-default text-slate-400 no-underline hover:text-slate-400;
@@ -12,7 +12,7 @@
 
   /* The current week, marked data-current="true" by assets/ts/jump.ts. */
   [data-schedule] section[data-current="true"] {
-    @apply ring-4 ring-gold;
+    @apply ring-4 ring-brand-500;
   }
 }
 
@@ -32,7 +32,7 @@
   [data-schedule] .week-header {
     border-bottom: 1px solid var(--color-slate-300);
     background: none;
-    color: var(--color-navy);
+    color: var(--color-brand-950);
   }
   [data-schedule] [data-this-week] {
     display: none;

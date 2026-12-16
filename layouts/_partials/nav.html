@@ -14,7 +14,7 @@
         {{- $active := eq $current .RelPermalink }}
     <li>
       <a data-nav="{{ $key }}" href="{{ .RelPermalink }}"
-         class="block rounded px-3 py-1.5 text-sm {{ if $active }}bg-navy font-semibold text-white{{ else }}text-slate-700 hover:bg-slate-200{{ end }}"
+         class="block rounded px-3 py-1.5 text-sm {{ if $active }}bg-brand-700 font-semibold text-white{{ else }}text-slate-700 hover:bg-slate-200{{ end }}"
          {{- if $active }} aria-current="page"{{ end }}>{{ $name }}</a>
     </li>
       {{- end }}

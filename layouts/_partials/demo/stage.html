@@ -10,7 +10,7 @@
         <span class="tabular-nums"><output data-param-value="{{ .param }}">{{ index $params .param }}</output>{{ with .unit }} {{ . }}{{ end }}</span>
       </span>
       <input type="range" data-param="{{ .param }}" min="{{ .min }}" max="{{ .max }}" step="{{ .step | default 1 }}"
-             value="{{ index $params .param }}" class="mt-1 w-full accent-navy">
+             value="{{ index $params .param }}" class="mt-1 w-full accent-brand-700">
     </label>
     {{- end }}
   </div>

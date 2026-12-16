@@ -23,9 +23,24 @@
 }
 
 @theme {
-  --color-navy: #182b49;
-  --color-gold: #ffcd00;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* The site's colours. Templates use brand-* (never blue-* directly), so the palette lives here.
+   To try another Tailwind stock palette, change "blue" on every line below (sky, indigo, cyan...).
+   The demo canvases have their own copy in assets/ts/ratlib/draw.ts. */
+@theme inline {
+  --color-brand-50: var(--color-blue-50);
+  --color-brand-100: var(--color-blue-100);
+  --color-brand-200: var(--color-blue-200);
+  --color-brand-300: var(--color-blue-300);
+  --color-brand-400: var(--color-blue-400);
+  --color-brand-500: var(--color-blue-500);
+  --color-brand-600: var(--color-blue-600);
+  --color-brand-700: var(--color-blue-700);
+  --color-brand-800: var(--color-blue-800);
+  --color-brand-900: var(--color-blue-900);
+  --color-brand-950: var(--color-blue-950);
 }
 
 /* content.css: markdown pages. schedule.css: home page weeks. demo.css: demos. lab.css: Student Lab. */

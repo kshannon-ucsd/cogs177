@@ -3,11 +3,11 @@
 {{ define "main" }}
 {{- $gradescope := partial "course-link.html" "gradescope" }}
 <article>
-  <h1 class="text-3xl font-bold text-navy">{{ .Title }}</h1>
+  <h1 class="text-3xl font-bold text-brand-950">{{ .Title }}</h1>
   <div class="content mt-4">{{ .Content }}</div>
 
   <section class="mt-8" aria-labelledby="how-it-works">
-    <h2 id="how-it-works" class="text-xl font-bold text-navy">How it works</h2>
+    <h2 id="how-it-works" class="text-xl font-bold text-brand-950">How it works</h2>
     <div class="content">
     <ol>
       <li><strong>Open</strong> a notebook below. It runs Python right in your browser, so the first run can take a minute to load.</li>
@@ -22,7 +22,7 @@
   </section>
 
   <section class="mt-8" aria-labelledby="notebooks">
-    <h2 id="notebooks" class="text-xl font-bold text-navy">Notebooks</h2>
+    <h2 id="notebooks" class="text-xl font-bold text-brand-950">Notebooks</h2>
     <div class="mt-4 space-y-3">
       {{- $seen := slice }}
       {{- range $w := sort (partial "term.html" .).calendar "week" }}

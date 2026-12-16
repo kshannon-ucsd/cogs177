@@ -10,10 +10,10 @@
 {{- $s := partial "demo/state.html" . }}
 <article class="space-y-4">
   <div class="flex flex-wrap items-baseline justify-between gap-3">
-    <h1 class="text-3xl font-bold text-navy present:text-5xl">{{ .Title }}</h1>
+    <h1 class="text-3xl font-bold text-brand-950 present:text-5xl">{{ .Title }}</h1>
     {{- if $s.open }}
-    <a href="?present=1" data-present-link class="text-sm font-medium text-blue-700 hover:text-navy hover:underline present:hidden">Presenter mode</a>
-    <a href="?" class="hidden text-lg font-medium text-blue-700 hover:text-navy hover:underline present:inline">Exit presenter mode</a>
+    <a href="?present=1" data-present-link class="text-sm font-medium text-brand-700 hover:text-brand-900 hover:underline present:hidden">Presenter mode</a>
+    <a href="?" class="hidden text-lg font-medium text-brand-700 hover:text-brand-900 hover:underline present:inline">Exit presenter mode</a>
     {{- end }}
   </div>
   {{- with $s.week }}

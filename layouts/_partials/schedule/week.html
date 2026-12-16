@@ -9,9 +9,9 @@
          data-start="{{ $release.Format "2006-01-02" }}" data-end="{{ ($release.AddDate 0 0 7).Format "2006-01-02" }}"
          data-open="{{ $open }}" aria-labelledby="{{ $id }}-title"
          class="week scroll-mt-4 overflow-hidden rounded-lg border {{ if $open }}border-slate-200{{ else }}border-dashed border-slate-300 text-slate-500{{ end }}">
-  <header class="week-header flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 {{ if $open }}bg-navy text-white{{ else }}bg-slate-100 text-slate-600{{ end }}">
+  <header class="week-header flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 {{ if $open }}bg-brand-700 text-white{{ else }}bg-slate-100 text-slate-600{{ end }}">
     <h2 id="{{ $id }}-title" class="text-lg font-bold">Week {{ $w.week }} <span class="font-normal">· {{ ($release.AddDate 0 0 1).Format "Mon Jan 2" }} – {{ ($release.AddDate 0 0 5).Format "Mon Jan 2" }}</span></h2>
-    <span data-this-week hidden class="rounded bg-gold px-2 py-0.5 text-xs font-bold text-navy">This week</span>
+    <span data-this-week hidden class="rounded bg-brand-100 px-2 py-0.5 text-xs font-bold text-brand-950">This week</span>
     {{- if not $open }}
     <span data-opens="{{ $release.Format "2006-01-02" }}" class="ml-auto rounded border border-slate-300 bg-white px-2 py-0.5 text-xs font-semibold">Opens {{ $release.Format "Mon Jan 2" }}</span>
     {{- end }}
