@@ -1,6 +1,7 @@
 {{- /* One class day. Input: dict "day" <a day from calendar.yaml> "open" <is its week open>.
-       Open weeks get slides, podcast and readings links (from links.yaml, "#" until filled in)
-       and a demo link when the demo page exists. Closed weeks get no links at all. */ -}}
+       Open weeks get slides, podcast and readings links (day-links.html; "#" until filled in)
+       and a demo link when the demo page exists. Exam days show only the links that are filled in.
+       Closed weeks get no links at all. */ -}}
 {{- $d := .day -}}
 {{- $date := time.AsTime $d.date -}}
 {{- $iso := $date.Format "2006-01-02" -}}
@@ -20,12 +21,14 @@
       <span class="{{ if eq $type "exam" }}font-semibold{{ else }}font-medium{{ end }} {{ if .open }}text-slate-900{{ else }}text-slate-500{{ end }}">{{ $d.title }}</span>
     </p>
     {{- if .open }}
-      {{- $links := partial "day-links.html" $iso }}
+      {{- $links := partial "day-links.html" $d }}
     <p class="day-links mt-2 flex flex-wrap gap-2">
       {{- range slice (dict "key" "slides" "name" "Slides") (dict "key" "podcast" "name" "Podcast") (dict "key" "readings" "name" "Readings") }}
         {{- $url := index $links .key }}
+        {{- if not (and (eq $type "exam") (eq $url "#")) }}
       <a data-link="{{ .key }}" href="{{ $url }}"
          {{- if ne $url "#" }} target="_blank" rel="noopener"{{ else }} title="Not posted yet"{{ end }}>{{ .name }}</a>
+        {{- end }}
       {{- end }}
       {{- with $d.demo }}
         {{- with site.GetPage (printf "/demos/%s" .) }}

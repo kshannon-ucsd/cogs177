@@ -6,7 +6,10 @@
 #   visible: false  force closed
 # Each class day has a date, a type (lecture | review | exam), a title, and optionally a demo
 # (a folder name in content/demos/). A week can have one Student Lab notebook (a file name in
-# notebooks/, without .ipynb). Dates are quoted strings, YYYY-MM-DD.
+# notebooks/, without .ipynb). Dates are quoted strings, YYYY-MM-DD, in order.
+#
+# Podcast links number the class days 1, 2, 3... in this order (see links.yaml). If a class is not
+# recorded, add `recorded: false` to that day so the days after it keep the right numbers.
 
 - week: 1
   release: "2027-01-03"

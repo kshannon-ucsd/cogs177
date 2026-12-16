@@ -67,6 +67,8 @@ def data_consistency():
     problems = []
 
     dates = [str(d["date"]) for w in calendar for d in w.get("days") or []]
+    if dates != sorted(dates):
+        problems.append(f"{cal}: class days are not in date order (podcast links number them in order)")
     for date in sorted(set(dates)):
         if dates.count(date) > 1:
             problems.append(f"{cal}: {date} appears {dates.count(date)} times")

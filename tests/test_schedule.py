@@ -1,7 +1,7 @@
 """The home schedule as Hugo built it (JavaScript off), checked against calendar.yaml and links.yaml.
 
-Open weeks have slides, podcast and readings links on every day; closed weeks have no links at all.
-Runs on both builds, so both "today" dates are checked.
+Open weeks have slides, podcast and readings links on every day (exam days: only the ones filled in);
+closed weeks have no links at all. Runs on both builds, so both "today" dates are checked.
 """
 
 from urllib.parse import urljoin
@@ -9,7 +9,7 @@ from urllib.parse import urljoin
 import pytest
 from playwright.sync_api import expect
 
-from conftest import is_open
+from conftest import day_links, is_open
 
 DAY_LINKS = ["slides", "podcast", "readings"]
 
@@ -43,7 +43,7 @@ def test_exam_days(home, term):
 
 
 def test_links_only_in_open_weeks(home, any_site, term):
-    days = term["links"]["days"]
+    expected = day_links(term, any_site.today)
     for w in term["calendar"]:
         section = home.locator(f"section#week-{w['week']}")
         if is_open(w, any_site.today):
@@ -51,9 +51,13 @@ def test_links_only_in_open_weeks(home, any_site, term):
             for d in w["days"]:
                 day = section.locator(f'article[data-date="{d["date"]}"]')
                 for kind in DAY_LINKS:
+                    href = expected[d["date"]][kind]
                     link = day.locator(f'a[data-link="{kind}"]')
+                    if d["type"] == "exam" and href == "#":
+                        expect(link).to_have_count(0)
+                        continue
                     expect(link).to_have_count(1)
-                    expect(link).to_have_attribute("href", ((days.get(d["date"]) or {}).get(kind) or "").strip() or "#")
+                    expect(link).to_have_attribute("href", href)
         else:
             expect(section).to_have_attribute("data-open", "false")
             expect(section.locator("a[data-link]")).to_have_count(0)

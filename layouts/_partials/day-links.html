@@ -1,8 +1,21 @@
-{{- /* Links for one class day, from links.yaml. Input: date string "YYYY-MM-DD".
-       Returns a dict with slides, podcast and readings, each a URL or "#". */ -}}
+{{- /* Links for one class day. Input: one day from calendar.yaml.
+       Returns a dict with slides, podcast and readings, each a URL or "#". All of them come from links.yaml.
+       Podcast: the day's own URL if links.yaml has one. If not, once the class day has come, it is
+       <course.podcast>/<n>, n being the day's recording number (podcast-numbers.html). Exam days get none. */ -}}
+{{- $d := . -}}
+{{- $date := time.AsTime $d.date -}}
+{{- $iso := $date.Format "2006-01-02" -}}
 {{- $links := (partial "term.html" .).links | default dict -}}
-{{- $day := index ($links.days | default dict) . | default dict -}}
+{{- $day := index ($links.days | default dict) $iso | default dict -}}
+{{- $podcast := partial "href.html" $day.podcast -}}
+{{- $base := strings.TrimSuffix "/" (partial "href.html" (index ($links.course | default dict) "podcast")) -}}
+{{- $exam := eq (lower (string ($d.type | default "lecture"))) "exam" -}}
+{{- if and (eq $podcast "#") (ne $base "#") (not $exam) (ge (partial "now.html" .).Unix $date.Unix) -}}
+  {{- with index (partialCached "podcast-numbers.html" . "podcast-numbers") $iso -}}
+    {{- $podcast = printf "%s/%d" $base . -}}
+  {{- end -}}
+{{- end -}}
 {{- return dict
     "slides" (partial "href.html" $day.slides)
-    "podcast" (partial "href.html" $day.podcast)
+    "podcast" $podcast
     "readings" (partial "href.html" $day.readings) -}}

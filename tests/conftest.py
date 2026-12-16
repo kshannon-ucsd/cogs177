@@ -56,6 +56,27 @@ def is_open(week, today):
     return str(week["release"]) <= today
 
 
+def day_links(term, today):
+    """Expected slides/podcast/readings href of every class day, by date. Same rules as
+    layouts/_partials/day-links.html: links.yaml wins; otherwise, once the day has come and the
+    course podcast URL is set, podcast is <course podcast>/<n>, n counting recorded class days.
+    Exam days get no automatic podcast link."""
+    links = term["links"]
+    base = (links["course"].get("podcast") or "").strip().rstrip("/")
+    expected, n = {}, 0
+    for week in term["calendar"]:
+        for d in week["days"]:
+            date = str(d["date"])
+            own = links["days"].get(date) or {}
+            hrefs = {kind: (own.get(kind) or "").strip() or "#" for kind in ("slides", "podcast", "readings")}
+            if d.get("recorded", True) is not False:
+                n += 1
+                if hrefs["podcast"] == "#" and base and d["type"] != "exam" and date <= today:
+                    hrefs["podcast"] = f"{base}/{n}"
+            expected[date] = hrefs
+    return expected
+
+
 # --- Building and serving ------------------------------------------------------------------------
 
 @dataclass

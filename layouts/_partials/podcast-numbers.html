@@ -1,0 +1,13 @@
+{{- /* The podcast.ucsd.edu recording number of each class day: dict "YYYY-MM-DD" -> 1, 2, 3...
+       Counts class days in calendar.yaml order, skipping any day marked `recorded: false`. */ -}}
+{{- $n := 0 -}}
+{{- $numbers := dict -}}
+{{- range (partial "term.html" .).calendar -}}
+  {{- range .days -}}
+    {{- if not (and (isset . "recorded") (not .recorded)) -}}
+      {{- $n = add $n 1 -}}
+      {{- $numbers = merge $numbers (dict ((time.AsTime .date).Format "2006-01-02") $n) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $numbers -}}

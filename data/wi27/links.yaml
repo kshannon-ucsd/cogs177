@@ -7,7 +7,11 @@ course:
   canvas: ""
   gradescope: ""
   piazza: ""
-  podcast: ""        # the course page on podcast.ucsd.edu
+  podcast: ""        # the course page on podcast.ucsd.edu, copied from that site (e.g. .../watch/wi27/cogs177_a00)
+
+# Podcast links fill themselves in: once podcast above is set, each class day links to
+# <podcast>/1, /2, /3... (its number in calendar.yaml), starting on the day of that class.
+# Exam days get none. A day's own podcast URL below wins over the automatic one.
 
 # One line per class day (the dates match calendar.yaml).
 days:
