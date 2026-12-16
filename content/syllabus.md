@@ -9,6 +9,10 @@ Spatial and temporal relationships in the environment, and in how we interact wi
 - There is **no** textbook
 - All course materials are provided through **this website**
 
+## Getting Help
+
+Have a question? Email Kyle ([kshannon@ucsd.edu](mailto:kshannon@ucsd.edu)) and/or Doug ([dnitz@ucsd.edu](mailto:dnitz@ucsd.edu)) with **COGS 177** in the subject line so we don't miss it. Without it in the subject line, we can't promise to see your email in a timely manner. You're also welcome to come to [office hours]({{< relref "/staff" >}}).
+
 ## Grading & Attendance
 
 Attendance is **not** mandatory, but highly encouraged! The concepts covered in class are difficult and while we make every effort to podcast lectures, UCSD's podcasting systems have been known to have technical issues in the past, present, and who are we kidding, the future too!
@@ -28,7 +32,6 @@ Attendance is **not** mandatory, but highly encouraged! The concepts covered in 
 
 Basically be kind, don't cheat, and reach out for help when needed. Check out these pages for more:
 
-- [Academic Integrity & AI]({{< relref "/syllabus/academic-integrity" >}}): academic honesty and using AI tools.
-- [Conduct & Community]({{< relref "/syllabus/conduct" >}}): respect and campus resources.
-- [Accessibility]({{< relref "/syllabus/accessibility" >}}): accommodations and the OSD.
-- [Getting Help]({{< relref "/syllabus/getting-help" >}}): where to take your questions.
+- [Academic Integrity & AI](https://academicintegrity.ucsd.edu/): academic honesty and using AI tools.
+- [Conduct & Community](https://ucsd.edu/about/principles.html): respect and campus resources.
+- [Accessibility](https://disabilities.ucsd.edu/): accommodations and the OSD.
