@@ -1,16 +1,28 @@
-{{- /* Top of the home page: course facts from course.yaml, and the "Jump to this week" link.
+{{- /* Top of the home page: title, the waving welcome line, course facts as badges, staff names
+       (no photos: those are on the Staff page) and the "Jump to this week" link.
        The link points at week 1 until assets/ts/jump.ts finds the current week. */ -}}
-{{- $c := (partial "term.html" .).course -}}
-<header data-course-header class="rounded-lg border border-slate-200 bg-slate-50 p-5">
-  <h1 class="text-3xl font-bold text-brand-950">{{ $c.code }}: {{ $c.title }}</h1>
-  <p class="mt-1 text-slate-600">{{ delimit (slice $c.quarter $c.meets $c.room) " · " }}</p>
-  {{- with (partial "term.html" .).staff }}
-  <p class="mt-3 text-sm">
-    {{- range $i, $s := . }}{{ if $i }} · {{ end }}<span class="font-semibold">{{ $s.name }}</span> ({{ $s.role }}){{ end -}}
+{{- $t := partial "term.html" . -}}
+{{- $c := $t.course -}}
+<header data-course-header>
+  <h1 class="text-4xl font-bold tracking-tight text-brand-950 sm:text-5xl">{{ $c.code }}: {{ $c.title }}</h1>
+  {{- with $c.welcome }}
+  <p data-welcome class="mt-5 text-xl font-light text-slate-600 sm:text-2xl"><span class="wave" aria-hidden="true">👋</span> {{ . }}</p>
+  {{- end }}
+  <ul class="mt-5 flex flex-wrap gap-2" aria-label="Course facts">
+    {{- range slice $c.quarter $c.meets $c.room }}{{ with . }}
+    <li class="rounded-full bg-brand-50 px-3 py-1 text-sm font-medium text-brand-800 ring-1 ring-brand-200 ring-inset">{{ . }}</li>
+    {{- end }}{{ end }}
+  </ul>
+  {{- with $t.staff }}
+  <p class="mt-5 text-sm text-slate-600">
+    {{- range $i, $s := . }}{{ if $i }}<span class="mx-2 text-slate-300" aria-hidden="true">|</span>{{ end }}<span class="font-semibold text-slate-900">{{ $s.name }}</span> {{ $s.role }}{{ end }}
+    {{- with site.GetPage "/staff" }}
+    <a href="{{ .RelPermalink }}" class="ml-3 font-medium whitespace-nowrap text-brand-700 hover:underline">Staff &amp; office hours <span aria-hidden="true">→</span></a>
+    {{- end }}
   </p>
   {{- end }}
   <a id="jump-to-week" data-jump href="#week-1"
-     class="no-print mt-4 inline-flex items-center gap-2 rounded-md bg-brand-100 px-4 py-2 font-semibold text-brand-950 shadow-sm hover:bg-brand-800 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700">
+     class="no-print mt-7 inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 font-semibold text-white shadow-sm hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
     Jump to this week <span aria-hidden="true">↓</span>
   </a>
 </header>
