@@ -1,7 +1,7 @@
 {{- /* Staff page (content/staff.md): one card per person in data/<term>/staff.yaml, in file order. */ -}}
 {{ define "main" }}
 <article>
-  <h1 class="text-3xl font-bold tracking-tight text-slate-900">{{ .Title }}</h1>
+  <h1 class="text-3xl font-bold tracking-tight text-brand-950">{{ .Title }}</h1>
   <div class="content mt-3 text-slate-600">{{ .Content }}</div>
   <div class="mt-8 space-y-6">
     {{- range (partial "term.html" .).staff }}
