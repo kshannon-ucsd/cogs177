@@ -1,0 +1,4 @@
+{{- /* Shown instead of the demo while its week is closed. Input: the calendar week. */ -}}
+<p data-demo-closed class="mt-6 rounded-lg border border-gold bg-gold/20 px-4 py-3 text-navy">
+  This demo opens {{ (time.AsTime .release).Format "Mon Jan 2" }}.
+</p>

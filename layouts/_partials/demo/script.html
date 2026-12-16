@@ -1,0 +1,13 @@
+{{- /* Compiles the page bundle's demo.ts (and the ratlib it imports) with esbuild. Input: the page. */ -}}
+{{- with .Resources.Get "demo.ts" }}
+  {{- $js := . | js.Build (dict "minify" (not hugo.IsDevelopment) "target" "es2020") }}
+  {{- if hugo.IsDevelopment }}
+<script src="{{ $js.RelPermalink }}"></script>
+  {{- else }}
+    {{- with $js | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+    {{- end }}
+  {{- end }}
+{{- else }}
+  {{- warnf "%s has no demo.ts next to it" .File.Path }}
+{{- end }}

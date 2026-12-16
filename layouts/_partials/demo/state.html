@@ -1,0 +1,7 @@
+{{- /* A demo page's release state. Input: the page. Returns dict slug, week (or false), open.
+       A demo the calendar doesn't use is always open. */ -}}
+{{- $slug := .File.ContentBaseName -}}
+{{- $week := partial "week-of.html" (dict "demo" $slug) -}}
+{{- $open := true -}}
+{{- with $week }}{{ $open = partial "is-open.html" . }}{{ end -}}
+{{- return dict "slug" $slug "week" $week "open" $open -}}

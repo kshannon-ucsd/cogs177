@@ -1,0 +1,23 @@
+{{- /* Preset buttons (from front matter presets), reset and play/pause. ratlib/runner.ts wires them up. */ -}}
+<div class="flex flex-wrap items-center gap-2 rounded-lg bg-slate-100 p-3">
+  {{- range .Params.presets }}
+  <button type="button" data-preset="{{ .key }}" aria-pressed="false"
+          class="rounded border-2 border-navy bg-white px-3 py-1 text-sm font-medium text-navy hover:bg-navy/10 aria-pressed:bg-navy aria-pressed:text-white present:px-4 present:py-2 present:text-xl">
+    <kbd class="font-mono opacity-70">{{ .key }}</kbd> {{ .label }}
+  </button>
+  {{- end }}
+  <span class="ml-auto flex gap-2">
+    <button type="button" data-action="reset"
+            class="rounded bg-slate-600 px-3 py-1 text-sm font-medium text-white hover:bg-slate-700 present:px-4 present:py-2 present:text-xl">
+      Reset <kbd class="font-mono opacity-70">R</kbd>
+    </button>
+    <button type="button" data-action="play" aria-pressed="true"
+            class="w-28 rounded bg-navy px-3 py-1 text-sm font-medium text-white hover:bg-navy/85 present:w-40 present:px-4 present:py-2 present:text-xl">
+      <span data-play-label>Pause</span> <kbd class="font-mono opacity-70">space</kbd>
+    </button>
+  </span>
+</div>
+<p class="flex flex-wrap justify-between gap-2 text-xs text-slate-500 present:text-base">
+  <span data-readout aria-live="off"></span>
+  <span>Keys: number keys pick a preset · R resets · space plays and pauses</span>
+</p>

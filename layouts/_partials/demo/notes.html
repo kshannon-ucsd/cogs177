@@ -1,0 +1,27 @@
+{{- /* Run sheet (front matter runSheet, for whoever presents), what's going on (the page text, for
+       students; hidden in presenter mode) and a Go further link to the Student Lab notebook. */ -}}
+{{- with .Params.runsheet }}
+<details data-run-sheet class="rounded-lg border border-slate-200 px-4 py-3">
+  <summary class="cursor-pointer font-semibold text-navy present:text-2xl">Run sheet</summary>
+  <ol class="mt-3 list-decimal space-y-2 pl-6 present:text-xl">
+    {{- range . }}
+    <li>{{ . | markdownify }}</li>
+    {{- end }}
+  </ol>
+</details>
+{{- end }}
+{{- with .Content }}
+<details data-explainer open class="rounded-lg border border-slate-200 px-4 py-3">
+  <summary class="cursor-pointer font-semibold text-navy">What's going on</summary>
+  <div class="content">{{ . }}</div>
+</details>
+{{- end }}
+{{- with .Params.notebook }}
+  {{- $nb := . }}
+  {{- with site.GetPage "/student-lab" }}
+<p data-go-further class="text-sm present:text-lg">
+  <strong>Go further:</strong>
+  <a class="text-blue-700 underline underline-offset-2 hover:text-navy" href="{{ .RelPermalink }}#nb-{{ $nb }}">the “{{ humanize $nb }}” notebook in the Student Lab</a>
+</p>
+  {{- end }}
+{{- end }}

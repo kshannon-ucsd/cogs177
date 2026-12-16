@@ -1,0 +1,26 @@
+{{- /* Sliders on the left (front matter sliders), canvases on the right (front matter canvases). */ -}}
+{{- $params := .Params.defaults | default dict -}}
+{{- $canvases := .Params.canvases | default (slice (dict "name" "main" "label" "")) -}}
+<div class="grid gap-6 md:grid-cols-[14rem_1fr] present:md:grid-cols-[18rem_1fr]">
+  <div data-sliders class="space-y-4 self-start rounded-lg bg-slate-50 p-4">
+    {{- range .Params.sliders }}
+    <label class="block">
+      <span class="flex items-baseline justify-between gap-2 text-sm font-medium text-slate-700 present:text-xl">
+        <span>{{ .label }}</span>
+        <span class="tabular-nums"><output data-param-value="{{ .param }}">{{ index $params .param }}</output>{{ with .unit }} {{ . }}{{ end }}</span>
+      </span>
+      <input type="range" data-param="{{ .param }}" min="{{ .min }}" max="{{ .max }}" step="{{ .step | default 1 }}"
+             value="{{ index $params .param }}" class="mt-1 w-full accent-navy">
+    </label>
+    {{- end }}
+  </div>
+  <div class="grid gap-4 grid-cols-[repeat(auto-fit,minmax(15rem,1fr))]">
+    {{- range $canvases }}
+    <figure>
+      <canvas data-canvas="{{ .name }}" aria-label="{{ .label }}"
+              class="mx-auto block aspect-square w-full rounded border border-slate-200 bg-white present:max-w-[calc(100vh-15rem)]"></canvas>
+      <figcaption class="mt-1 text-center text-sm text-slate-600 present:text-lg">{{ .label }}</figcaption>
+    </figure>
+    {{- end }}
+  </div>
+</div>
