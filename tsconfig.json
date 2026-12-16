@@ -1,0 +1,14 @@
+{
+  "//": "Editor support only (VS Code type checking). Hugo compiles the TypeScript itself with esbuild.",
+  "compilerOptions": {
+    "target": "es2020",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2020", "dom"],
+    "strict": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": { "ts/*": ["assets/ts/*"] }
+  },
+  "include": ["assets/ts/**/*.ts", "content/**/*.ts", "archetypes/**/*.ts"]
+}
