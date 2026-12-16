@@ -107,8 +107,7 @@ def notebooks():
         try:
             client.execute()  # runs a copy in memory; nothing is written back
         except CellExecutionError as e:
-            last = [line for line in str(e).strip().splitlines() if line.strip()][-1]
-            problems.append(f"{path.relative_to(ROOT)}: a cell failed: {last}")
+            problems.append(f"{path.relative_to(ROOT)}: a cell failed: {e.ename}: {e.evalue}")
         except Exception as e:  # kernel died, cell timed out, ...
             problems.append(f"{path.relative_to(ROOT)}: {type(e).__name__}: {e}")
     return problems
