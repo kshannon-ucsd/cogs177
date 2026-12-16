@@ -62,6 +62,7 @@ Edit the top of this table weekly, the bottom almost never.
 - A GitHub Action rebuilds the site every night, which is what opens new weeks.
 - To override a week, set `visible: true` (open now) or `visible: false` (closed), then push.
 - A closed week shows only its dates and titles. Its links aren't in the page at all.
+- An open week shows **Last updated** once it has something to open (a slides, podcast or readings link, a demo or a notebook). The date is the newest commit that changed that week's lines in `links.yaml` or `calendar.yaml`, its demo folder or its notebook. Opening a week (`release`, `visible`) doesn't count, and an automatic podcast link counts on its class day. `scripts/updated.py` works this out from git; `pixi run dev`, `pixi run build` and the deploy run it.
 - **This repo is public.** Anything committed here can be read on GitHub, released or not. Exams, solutions, keys and grades belong in the private `cogs177-instructor` repo.
 
 ## Adding things
