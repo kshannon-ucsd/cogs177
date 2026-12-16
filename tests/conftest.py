@@ -43,9 +43,9 @@ def pytest_configure(config):
 
 @pytest.fixture(scope="session")
 def term():
-    """data/<params.term>/ as {"calendar": ..., "links": ..., "course": ...}."""
+    """data/<params.term>/ as {"calendar": ..., "links": ..., "course": ..., "staff": ...}."""
     folder = ROOT / "data" / yaml.safe_load((ROOT / "hugo.yaml").read_text())["params"]["term"]
-    return {name: yaml.safe_load((folder / f"{name}.yaml").read_text()) for name in ("calendar", "links", "course")}
+    return {name: yaml.safe_load((folder / f"{name}.yaml").read_text()) for name in ("calendar", "links", "course", "staff")}
 
 
 def is_open(week, today):

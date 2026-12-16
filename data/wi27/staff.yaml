@@ -1,0 +1,30 @@
+# Winter 2027 course staff. Set once per term; the first person is the instructor.
+# The Staff page shows everything here; the home page shows names and roles only (no photos).
+# photo: a file in assets/images/staff/ (any size, the site crops it square). "" hides any field.
+# Office hours: day, time and room. Zoom links go on Canvas, never in this public repo.
+
+- name: Doug Nitz                   # TODO: confirm email, office hours and bio with Doug
+  role: Instructor
+  pronouns: ""
+  email: dnitz@ucsd.edu
+  website: https://cogsci.ucsd.edu/people/faculty/douglas-a-nitz.html
+  photo: doug-nitz.jpg
+  office_hours:
+    - { when: "TBD", where: "TBD" }
+  description: "Professor of Cognitive Science. Studies how the brain maps space and memory: hippocampus, parietal cortex and premotor cortex."
+  hometown: ""
+  askabout: ""
+  food: ""
+
+- name: Kyle Shannon
+  role: Teaching Assistant
+  pronouns: ""
+  email: kshannon@ucsd.edu
+  website: https://www.kmshannon.com/about/
+  photo: kyle-shannon.jpg
+  office_hours:
+    - { when: "TBD", where: "TBD" }
+  description: "Neuroscience to Data Science @ UCSD x2 (recursive pain)"
+  hometown: "San Diego, Cali"
+  askabout: "Coffee, Likely to be found on a tennis court 🎾"
+  food: "Regent's Pizza, Charminar, Sochi Sushi, Turmeric Thai, Callie"

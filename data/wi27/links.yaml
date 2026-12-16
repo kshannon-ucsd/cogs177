@@ -1,4 +1,5 @@
-# EVERY link on the site lives in this file. This is the one you edit during the quarter.
+# Every class link lives in this file. This is the one you edit during the quarter.
+# (Staff emails and websites are in staff.yaml.)
 # Paste a URL between the quotes and it goes live on the next build.
 # Leave it "" and the site links to "#" for now.
 
