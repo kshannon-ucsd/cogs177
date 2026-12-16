@@ -1,6 +1,6 @@
 """System tests: build the real site with Hugo, serve it on localhost, and check it.
 
-Run with:  pixi run -e test test            (everything, about 5 minutes)
+Run with:  pixi run -e test test                  (everything; the JupyterLite run needs the network)
            pixi run -e test test -m "not slow"   (skips the JupyterLite run)
 
 Term-specific values are in the block below. Everything else is read from data/<term>/,
@@ -41,15 +41,11 @@ def pytest_configure(config):
 
 # --- Term data ---------------------------------------------------------------------------------
 
-def _load_term():
-    term = yaml.safe_load((ROOT / "hugo.yaml").read_text())["params"]["term"]
-    folder = ROOT / "data" / term
-    return {name: yaml.safe_load((folder / f"{name}.yaml").read_text()) for name in ("calendar", "links", "course")}
-
-
 @pytest.fixture(scope="session")
 def term():
-    return _load_term()
+    """data/<params.term>/ as {"calendar": ..., "links": ..., "course": ...}."""
+    folder = ROOT / "data" / yaml.safe_load((ROOT / "hugo.yaml").read_text())["params"]["term"]
+    return {name: yaml.safe_load((folder / f"{name}.yaml").read_text()) for name in ("calendar", "links", "course")}
 
 
 def is_open(week, today):
