@@ -4,7 +4,7 @@ code: COGS 177
 title: Space and Time in the Brain
 quarter: Winter 2027
 welcome: "Welcome to COGS 177, where we look at how the brain maps space and keeps time."  # home page, after the 👋
-meets: "Tue/Thu, time TBD"          # TODO
+time: "Tue/Thu 11:00 AM – 12:20 PM"
 room: "Room TBD"                     # TODO
 announcement: ""                     # shown as a banner on every page when not empty
 

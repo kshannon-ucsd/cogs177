@@ -3,8 +3,8 @@
 # photo: a file in assets/images/staff/ (any size, the site crops it square). "" hides any field.
 # Office hours: day, time and room. Zoom links go on Canvas, never in this public repo.
 
-- name: Doug Nitz                   # TODO: confirm email, office hours and bio with Doug
-  role: Instructor
+- name: Dr. Doug Nitz               # TODO: confirm email, office hours and bio with Doug
+  role: Professor
   pronouns: ""
   email: dnitz@ucsd.edu
   website: https://cogsci.ucsd.edu/people/faculty/douglas-a-nitz.html
