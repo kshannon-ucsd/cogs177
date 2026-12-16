@@ -92,6 +92,10 @@ class _Handler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+class _Server(http.server.ThreadingHTTPServer):
+    request_queue_size = 128  # JupyterLite fetches dozens of files at once; the default 5 drops connections
+
+
 @pytest.fixture(scope="session")
 def lab_build():
     result = subprocess.run(["bash", "scripts/build-lab.sh"], cwd=ROOT, capture_output=True, text=True)
@@ -102,7 +106,7 @@ def lab_build():
 def _serve_build(tmp, today):
     """Bind a free port, build Hugo for that URL into <tmp>/site/cogs177/, serve <tmp>/site."""
     served = tmp / "site"
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(_Handler, directory=str(served)))
+    server = _Server(("127.0.0.1", 0), functools.partial(_Handler, directory=str(served)))
     url = f"http://127.0.0.1:{server.server_address[1]}{BASE_PATH}"
     env = {**os.environ, "HUGO_PARAMS_NOW": today}
     env.pop("HUGO_PARAMS_REVEALALL", None)
