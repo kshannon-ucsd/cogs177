@@ -28,7 +28,7 @@ Attendance is **not** mandatory, but highly encouraged! The concepts covered in 
 
 Basically be kind, don't cheat, and reach out for help when needed. Check out these pages for more:
 
-- [Academic Integrity & AI]({{ '/syllabus/academic-integrity' | relative_url }}): academic honesty and using AI tools.
-- [Conduct & Community]({{ '/syllabus/conduct' | relative_url }}): respect and campus resources.
-- [Accessibility]({{ '/syllabus/accessibility' | relative_url }}): accommodations and the OSD.
-- [Getting Help]({{ '/syllabus/getting-help' | relative_url }}): where to take your questions.
+- [Academic Integrity & AI]({{< relref "/syllabus/academic-integrity" >}}): academic honesty and using AI tools.
+- [Conduct & Community]({{< relref "/syllabus/conduct" >}}): respect and campus resources.
+- [Accessibility]({{< relref "/syllabus/accessibility" >}}): accommodations and the OSD.
+- [Getting Help]({{< relref "/syllabus/getting-help" >}}): where to take your questions.

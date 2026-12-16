@@ -1,0 +1,8 @@
+{{- /* The syllabus (content/syllabus/_index.md). Like a plain page: its policy pages are linked from its own text,
+       so there is no automatic list of them here. */ -}}
+{{ define "main" }}
+<article>
+  <h1 class="text-3xl font-bold text-navy">{{ .Title }}</h1>
+  <div class="content mt-6">{{ .Content }}</div>
+</article>
+{{ end }}
