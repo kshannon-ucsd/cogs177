@@ -46,7 +46,7 @@
   visible: auto
   days:
     - { date: "2027-02-02", type: review, title: "Midterm review" }
-    - { date: "2027-02-04", type: exam, title: "Midterm (weeks 1–4)" }
+    - { date: "2027-02-04", type: exam, title: "Midterm" }
 
 - week: 6
   release: "2027-02-07"
