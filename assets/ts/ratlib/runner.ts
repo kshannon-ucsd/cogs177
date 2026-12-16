@@ -1,0 +1,127 @@
+// Runs a demo: finds its container on the page, wires the shared controls, and steps and draws
+// the simulation every animation frame. A demo's own demo.ts only says how to build its
+// simulation from params (see archetypes/demos/demo.ts for the smallest example).
+//
+// Test hooks it keeps up to date: html[data-demo-ready], and on the container data-sim-time,
+// data-active-preset and whatever the sim's status() returns.
+
+import { bindKeys, bindSliders, presenterMode, readConfig, type Params, type Preset } from "./controls";
+
+export type Canvases = Record<string, HTMLCanvasElement>;
+
+export interface Sim {
+  /** Advances the simulation by dt seconds. */
+  step(dt: number): void;
+  /** Redraws every canvas. */
+  draw(): void;
+  /** A slider moved. Return true if the sim took the change live; otherwise it is rebuilt. */
+  setParam?(name: string, value: number): boolean;
+  /** Extra data-* attributes for the container, e.g. { "spike-count": 12 }. */
+  status?(): Record<string, string | number>;
+  /** One short line of text for [data-readout]. */
+  readout?(time: number): string;
+}
+
+/** Builds a fresh simulation from params. Called on load, reset, presets and some slider moves. */
+export type MakeSim = (params: Params, canvases: Canvases) => Sim;
+
+export interface RunOptions {
+  /** Simulation time step, seconds. */
+  dt?: number;
+}
+
+export function runDemo(make: MakeSim, opts: RunOptions = {}): void {
+  const root = document.querySelector<HTMLElement>("[data-demo]");
+  if (!root) return; // the demo isn't open yet; the page shows a notice instead
+
+  if (presenterMode()) root.querySelector("details[data-run-sheet]")?.setAttribute("open", "");
+
+  const dt = opts.dt ?? 0.02;
+  const config = readConfig(root);
+  const canvases: Canvases = {};
+  root.querySelectorAll<HTMLCanvasElement>("canvas[data-canvas]").forEach((c) => (canvases[c.dataset.canvas!] = c));
+  const playButton = root.querySelector<HTMLButtonElement>('[data-action="play"]');
+  const playLabel = playButton?.querySelector<HTMLElement>("[data-play-label]") ?? playButton;
+  const presetButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-preset]")];
+  const readout = root.querySelector<HTMLElement>("[data-readout]");
+
+  let params: Params = { ...config.params };
+  let active: Preset | undefined;
+  let sim = make(params, canvases);
+  let time = 0;
+  let carry = 0;
+  let playing = true;
+  let dirty = true;
+
+  const rebuild = () => {
+    sim = make(params, canvases);
+    time = 0;
+    carry = 0;
+    dirty = true;
+  };
+
+  const setPlaying = (on: boolean) => {
+    playing = on;
+    playButton?.setAttribute("aria-pressed", String(on));
+    if (playLabel) playLabel.textContent = on ? "Pause" : "Play";
+  };
+
+  const setActive = (preset: Preset | undefined) => {
+    active = preset;
+    presetButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.preset === preset?.key)));
+    if (preset) root.dataset.activePreset = preset.key;
+    else delete root.dataset.activePreset;
+  };
+
+  const sliders = bindSliders(root, (name, value) => {
+    params = { ...params, [name]: value };
+    if (active && name in active.params) setActive(undefined); // no longer what the preset set
+    if (sim.setParam?.(name, value)) dirty = true;
+    else rebuild();
+  });
+
+  // A preset starts from the front matter params, applies its own on top, and plays.
+  const applyPreset = (key: string): boolean => {
+    const preset = config.presets.find((p) => p.key === key);
+    if (!preset) return false;
+    params = { ...config.params, ...preset.params };
+    sliders.set(params);
+    setActive(preset);
+    rebuild();
+    setPlaying(true);
+    return true;
+  };
+
+  presetButtons.forEach((b) => b.addEventListener("click", () => applyPreset(b.dataset.preset!)));
+  root.querySelector('[data-action="reset"]')?.addEventListener("click", rebuild);
+  playButton?.addEventListener("click", () => setPlaying(!playing));
+  bindKeys({ preset: applyPreset, reset: rebuild, toggle: () => setPlaying(!playing) });
+  new ResizeObserver(() => (dirty = true)).observe(root);
+  setPlaying(true);
+
+  let last = performance.now();
+  const frame = (now: number) => {
+    // Real seconds since the last frame, capped so a hidden tab doesn't jump ahead.
+    const elapsed = Math.min(0.05, Math.max(0, (now - last) / 1000));
+    last = now;
+    if (playing) {
+      carry += elapsed * (params.time_scale ?? 1);
+      while (carry >= dt) {
+        sim.step(dt);
+        time += dt;
+        carry -= dt;
+      }
+      dirty = true;
+    }
+    if (dirty) {
+      sim.draw();
+      dirty = false;
+    }
+    root.dataset.simTime = time.toFixed(1);
+    for (const [k, v] of Object.entries(sim.status?.() ?? {})) root.setAttribute(`data-${k}`, String(v));
+    if (readout && sim.readout) readout.textContent = sim.readout(time);
+    document.documentElement.dataset.demoReady = "true";
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
