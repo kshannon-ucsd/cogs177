@@ -1,0 +1,80 @@
+# Winter 2027 schedule. Set once per term. No URLs here: every link lives in links.yaml.
+#
+# A week opens at midnight Pacific on its release date (the Sunday before) unless `visible` overrides it:
+#   visible: auto   follow the release date
+#   visible: true   force open now
+#   visible: false  force closed
+# Each class day has a date, a type (lecture | review | exam), a title, and optionally a demo
+# (a folder name in content/demos/). A week can have one Student Lab notebook (a file name in
+# notebooks/, without .ipynb). Dates are quoted strings, YYYY-MM-DD.
+
+- week: 1
+  release: "2027-01-03"
+  visible: auto
+  days:
+    - { date: "2027-01-05", type: lecture, title: "Overview: space and time in the brain" }
+    - { date: "2027-01-07", type: lecture, title: "Parietal cortex: hemineglect" }
+
+- week: 2
+  release: "2027-01-10"
+  visible: auto
+  days:
+    - { date: "2027-01-12", type: lecture, title: "Parietal gain fields" }
+    - { date: "2027-01-14", type: lecture, title: "Motor cortex: tuning and population vectors" }
+
+- week: 3
+  release: "2027-01-17"
+  visible: auto
+  notebook: place-cells
+  days:
+    - { date: "2027-01-19", type: lecture, title: "Place cells", demo: rat-in-a-box }
+    - { date: "2027-01-21", type: lecture, title: "Head direction cells" }
+
+- week: 4
+  release: "2027-01-24"
+  visible: auto
+  days:
+    - { date: "2027-01-26", type: lecture, title: "Grid cells" }
+    - { date: "2027-01-28", type: lecture, title: "Object-centered space" }
+
+- week: 5
+  release: "2027-01-31"
+  visible: auto
+  days:
+    - { date: "2027-02-02", type: review, title: "Midterm review" }
+    - { date: "2027-02-04", type: exam, title: "Midterm (weeks 1–4)" }
+
+- week: 6
+  release: "2027-02-07"
+  visible: auto
+  days:
+    - { date: "2027-02-09", type: lecture, title: "Object-based mapping" }
+    - { date: "2027-02-11", type: lecture, title: "Numerosity" }
+
+- week: 7
+  release: "2027-02-14"
+  visible: auto
+  days:
+    - { date: "2027-02-16", type: lecture, title: "Phase precession and theta waves" }
+    - { date: "2027-02-18", type: lecture, title: "Models of phase precession" }
+
+- week: 8
+  release: "2027-02-21"
+  visible: auto
+  days:
+    - { date: "2027-02-23", type: lecture, title: "Interval timing" }
+    - { date: "2027-02-25", type: lecture, title: "Sequences" }
+
+- week: 9
+  release: "2027-02-28"
+  visible: auto
+  days:
+    - { date: "2027-03-02", type: lecture, title: "Prefrontal time estimation" }
+    - { date: "2027-03-04", type: lecture, title: "Dopamine and time" }
+
+- week: 10
+  release: "2027-03-07"
+  visible: auto
+  days:
+    - { date: "2027-03-09", type: review, title: "Final review" }
+    - { date: "2027-03-11", type: exam, title: "Final (weeks 6–9)" }

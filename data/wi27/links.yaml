@@ -1,0 +1,32 @@
+# EVERY link on the site lives in this file. This is the one you edit during the quarter.
+# Paste a URL between the quotes and it goes live on the next build.
+# Leave it "" and the site links to "#" for now.
+
+course:
+  canvas: ""
+  gradescope: ""
+  piazza: ""
+  podcast: ""        # the course page on podcast.ucsd.edu
+
+# One line per class day (the dates match calendar.yaml).
+days:
+  "2027-01-05": { slides: "", podcast: "", readings: "" }
+  "2027-01-07": { slides: "", podcast: "", readings: "" }
+  "2027-01-12": { slides: "", podcast: "", readings: "" }
+  "2027-01-14": { slides: "", podcast: "", readings: "" }
+  "2027-01-19": { slides: "", podcast: "", readings: "" }
+  "2027-01-21": { slides: "", podcast: "", readings: "" }
+  "2027-01-26": { slides: "", podcast: "", readings: "" }
+  "2027-01-28": { slides: "", podcast: "", readings: "" }
+  "2027-02-02": { slides: "", podcast: "", readings: "" }
+  "2027-02-04": { slides: "", podcast: "", readings: "" }
+  "2027-02-09": { slides: "", podcast: "", readings: "" }
+  "2027-02-11": { slides: "", podcast: "", readings: "" }
+  "2027-02-16": { slides: "", podcast: "", readings: "" }
+  "2027-02-18": { slides: "", podcast: "", readings: "" }
+  "2027-02-23": { slides: "", podcast: "", readings: "" }
+  "2027-02-25": { slides: "", podcast: "", readings: "" }
+  "2027-03-02": { slides: "", podcast: "", readings: "" }
+  "2027-03-04": { slides: "", podcast: "", readings: "" }
+  "2027-03-09": { slides: "", podcast: "", readings: "" }
+  "2027-03-11": { slides: "", podcast: "", readings: "" }
