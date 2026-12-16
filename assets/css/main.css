@@ -1,0 +1,24 @@
+/* Tailwind entry point. Each part of the site owns one imported file below.
+   Keep comments on their own lines: Hugo inlines @import lines itself. */
+@import "tailwindcss";
+
+/* Where Tailwind looks for class names: templates (via Hugo's stats file) and TypeScript. */
+@source "hugo_stats.json";
+@source "../ts/";
+
+@theme {
+  --color-navy: #182b49;
+  --color-gold: #ffcd00;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* content.css: markdown pages. schedule.css: home page weeks. demo.css: demos. lab.css: Student Lab. */
+@import "./content.css";
+@import "./schedule.css";
+@import "./demo.css";
+@import "./lab.css";
+
+@media print {
+  .no-print { display: none !important; }
+  a[href="#"] { text-decoration: none; }
+}
