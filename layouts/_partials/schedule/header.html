@@ -1,0 +1,22 @@
+{{- /* Top of the home page: course facts from course.yaml, and the "Jump to this week" link.
+       The link points at week 1 until assets/ts/jump.ts finds the current week. */ -}}
+{{- $c := (partial "term.html" .).course -}}
+<header data-course-header class="rounded-lg border border-slate-200 bg-slate-50 p-5">
+  <h1 class="text-3xl font-bold text-navy">{{ $c.code }}: {{ $c.title }}</h1>
+  <p class="mt-1 text-slate-600">{{ delimit (slice $c.quarter $c.meets $c.room) " · " }}</p>
+  {{- with $c.staff }}
+  <p class="mt-3 text-sm">
+    {{- range $i, $s := . }}{{ if $i }} · {{ end }}<span class="font-semibold">{{ $s.name }}</span> ({{ $s.role }}){{ end -}}
+  </p>
+  {{- end }}
+  {{- with $c.office_hours }}
+  <p class="mt-1 text-sm">
+    <span class="font-semibold">Office hours:</span>
+    {{- range $i, $o := . }}{{ if $i }} ·{{ end }} {{ $o.who }}, {{ $o.when }} ({{ $o.where }}){{ end -}}
+  </p>
+  {{- end }}
+  <a id="jump-to-week" data-jump href="#week-1"
+     class="no-print mt-4 inline-flex items-center gap-2 rounded-md bg-gold px-4 py-2 font-semibold text-navy shadow-sm hover:bg-navy hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+    Jump to this week <span aria-hidden="true">↓</span>
+  </a>
+</header>
