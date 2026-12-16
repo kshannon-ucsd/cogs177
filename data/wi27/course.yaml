@@ -3,10 +3,10 @@
 code: COGS 177
 title: Space and Time in the Brain
 quarter: Winter 2027
-welcome: "Welcome to COGS 177, where we look at how the brain maps space and keeps time."  # home page, after the 👋
+welcome: "Welcome to COGS 177, where we examine how the brain handles spatial and temporal relationships in our environment."
 time: "Tue/Thu 11:00 AM – 12:20 PM"
-room: "Room TBD"                     # TODO
-announcement: ""                     # shown as a banner on every page when not empty
+room: "CSB 001"
+announcement: "" # shown as a banner on every page when not empty
 
 exams:
   - { name: Midterm, date: "2027-02-04", covers: "Weeks 1–4", where: "In class" }
