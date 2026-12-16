@@ -6,7 +6,7 @@ import type { Arena } from "./arena";
 export const colors = {
   navy: "#182b49",
   gold: "#ffcd00",
-  path: "#cbd5e1",
+  path: "#94a3b8",
   spike: "#dc2626",
   wall: "#334155",
   empty: "#f1f5f9",
@@ -58,6 +58,11 @@ export function drawBox(v: View, arena: Arena): void {
   v.ctx.strokeRect(v.px(0), v.py(arena.height), arena.width * v.scale, arena.height * v.scale);
 }
 
+/** A dot radius that suits the canvas: 2.5 px on a laptop, up to 4.5 px on a projector. */
+function dotSize(v: View): number {
+  return Math.min(4.5, Math.max(2.5, v.scale * 0.006));
+}
+
 /** A line through the points (xs[i], ys[i]). */
 export function drawPath(v: View, xs: ArrayLike<number>, ys: ArrayLike<number>, color = colors.path, lineWidth = 1): void {
   if (xs.length < 2) return;
@@ -72,7 +77,7 @@ export function drawPath(v: View, xs: ArrayLike<number>, ys: ArrayLike<number>, 
 }
 
 /** A filled dot at each point, e.g. where a cell spiked. */
-export function drawDots(v: View, xs: ArrayLike<number>, ys: ArrayLike<number>, color = colors.spike, radius = 2.5): void {
+export function drawDots(v: View, xs: ArrayLike<number>, ys: ArrayLike<number>, color = colors.spike, radius = dotSize(v)): void {
   const { ctx } = v;
   ctx.fillStyle = color;
   ctx.beginPath();
@@ -88,7 +93,7 @@ export function drawDots(v: View, xs: ArrayLike<number>, ys: ArrayLike<number>, 
 /** The rat: a dot with a short line showing which way it's heading. */
 export function drawRat(v: View, x: number, y: number, heading: number): void {
   const { ctx } = v;
-  const r = Math.max(5, v.scale * 0.02);
+  const r = 2 * dotSize(v);
   ctx.strokeStyle = colors.navy;
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -130,15 +135,6 @@ export function drawHeatmap(v: View, arena: Arena, values: ArrayLike<number>, n:
       ctx.fillRect(v.px((col * arena.width) / n), v.py(((row + 1) * arena.height) / n), cw + 0.5, ch + 0.5);
     }
   }
-}
-
-/** A short label in the top-left corner. */
-export function drawLabel(v: View, text: string): void {
-  const { ctx } = v;
-  ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
-  ctx.fillStyle = colors.wall;
-  ctx.textBaseline = "top";
-  ctx.fillText(text, 12, 12);
 }
 
 // Viridis, sampled at five points: dark blue (silent) to yellow (firing hard).
