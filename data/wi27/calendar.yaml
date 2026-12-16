@@ -1,6 +1,7 @@
 # Winter 2027 schedule. Set once per term. No URLs here: every link lives in links.yaml.
 #
-# A week opens at midnight Pacific on its release date (the Sunday before) unless `visible` overrides it:
+# `release` is the Sunday before the week starts. A week opens at midnight Pacific on that date, or that many
+# weeks sooner with params.openWeeksEarly in hugo.yaml, unless `visible` overrides it:
 #   visible: auto   follow the release date
 #   visible: true   force open now
 #   visible: false  force closed

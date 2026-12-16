@@ -16,7 +16,8 @@
     </h3>
     <span data-this-week hidden class="rounded-full bg-brand-600 px-2.5 py-0.5 text-xs font-semibold text-white">This week</span>
     {{- if not $open }}
-    <span data-opens="{{ $release.Format "2006-01-02" }}" class="ml-auto rounded-full bg-white px-2.5 py-0.5 text-xs font-medium text-slate-500 ring-1 ring-slate-200 ring-inset">Opens {{ $release.Format "Mon Jan 2" }}</span>
+    {{- $opens := partial "opens.html" $w }}
+    <span data-opens="{{ $opens.Format "2006-01-02" }}" class="ml-auto rounded-full bg-white px-2.5 py-0.5 text-xs font-medium text-slate-500 ring-1 ring-slate-200 ring-inset">Opens {{ $opens.Format "Mon Jan 2" }}</span>
     {{- end }}
   </header>
   <div class="divide-y {{ if $open }}divide-slate-100{{ else }}divide-slate-200/70{{ end }}">

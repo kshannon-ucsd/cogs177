@@ -14,7 +14,7 @@ import yaml
 
 from conftest import ROOT, day_links, is_open
 
-TODAY = "2027-02-05"   # weeks 1-5 open (so the midterm is checked); week 6 is forced open below
+TODAY = "2027-02-05"   # weeks 1-5 at least are open (so the midterm is checked); week 6 is forced open below
 BASE = "https://podcast.example.test/watch/wi27/cogs177_a00/"   # trailing slash on purpose
 OWN = "https://podcast.example.test/own-link"
 SKIP = (".git", ".pixi", "node_modules", "_build", "public", "_test", "resources", ".claude",

@@ -13,7 +13,7 @@
     <p class="text-sm text-slate-600">Week {{ $w.week }}</p>
   </div>
   {{- if not $open }}
-  <p class="text-sm text-slate-500">Opens {{ (time.AsTime $w.release).Format "Mon Jan 2" }}</p>
+  <p class="text-sm text-slate-500">Opens {{ (partial "opens.html" $w).Format "Mon Jan 2" }}</p>
   {{- else if not $ready }}
   <p class="text-sm text-slate-500">Coming soon</p>
   {{- else }}

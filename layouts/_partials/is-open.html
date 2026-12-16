@@ -1,5 +1,5 @@
 {{- /* Is this week released? Input: one week from calendar.yaml. Returns true or false.
-       Order: dev-all (revealAll) > visible: true/false > release date has passed (midnight Pacific). */ -}}
+       Order: dev-all (revealAll) > visible: true/false > its opening date has passed (midnight Pacific, see opens.html). */ -}}
 {{- $w := . -}}
 {{- $open := false -}}
 {{- $visible := "auto" -}}
@@ -11,7 +11,6 @@
 {{- else if eq $visible "false" -}}
   {{- $open = false -}}
 {{- else -}}
-  {{- $release := time.AsTime $w.release -}}
-  {{- $open = ge (partial "now.html" .).Unix $release.Unix -}}
+  {{- $open = ge (partial "now.html" .).Unix (partial "opens.html" $w).Unix -}}
 {{- end -}}
 {{- return $open -}}

@@ -3,7 +3,7 @@
 {{ partial "schedule/header.html" . }}
 <section aria-labelledby="schedule-title" class="mt-14">
   <h2 id="schedule-title" class="text-2xl font-bold tracking-tight text-brand-950">Schedule</h2>
-  <p class="mt-1 text-slate-600">Slides, podcasts, readings and demos, week by week. Each week opens the Sunday before it starts.</p>
+  <p class="mt-1 text-slate-600">Slides, podcasts, readings and demos, week by week. {{ if gt (int (site.Params.openWeeksEarly | default 0)) 0 }}Each week opens early, so you can always look ahead.{{ else }}Each week opens the Sunday before it starts.{{ end }}</p>
   <div data-schedule class="mt-6 space-y-5">
     {{- range (partial "term.html" .).calendar }}
     {{ partial "schedule/week.html" . }}

@@ -58,6 +58,7 @@ Edit the top of this table weekly, the bottom almost never.
 ## How weeks open
 
 - Each week in `calendar.yaml` has a `release` date (the Sunday before) and `visible: auto`. It opens at midnight Pacific on that date.
+- To open every week early, set `openWeeksEarly` in `hugo.yaml`: `1` opens each week a week before its `release` date (week 2 opens with week 1), `0` turns it off.
 - A GitHub Action rebuilds the site every night, which is what opens new weeks.
 - To override a week, set `visible: true` (open now) or `visible: false` (closed), then push.
 - A closed week shows only its dates and titles. Its links aren't in the page at all.
