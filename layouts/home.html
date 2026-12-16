@@ -1,0 +1,6 @@
+{{ define "main" }}
+{{- $c := (partial "term.html" .).course }}
+<h1 class="text-3xl font-bold text-navy">{{ $c.code }}: {{ $c.title }}</h1>
+<p class="mt-2 text-slate-600">{{ $c.quarter }} · {{ $c.meets }} · {{ $c.room }}</p>
+<p class="mt-6 text-slate-500">The week-by-week schedule goes here.</p>
+{{ end }}
