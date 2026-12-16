@@ -1,4 +1,5 @@
-{{- /* Top bar: course-wide links from links.yaml (always shown; "#" until filled in), and the phone menu. */ -}}
+{{- /* Top bar. Phones: a dark bar with the course code and a Menu that opens the main nav.
+       Everyone: the course-wide links from links.yaml (always shown; greyed out on "#" until filled in). */ -}}
 {{- $c := (partial "term.html" .).course -}}
 {{- $courseLinks := slice
   (dict "key" "canvas" "name" "Canvas")
@@ -6,20 +7,21 @@
   (dict "key" "piazza" "name" "Piazza")
   (dict "key" "podcast" "name" "Podcast")
 -}}
-<header class="no-print border-b border-slate-200 bg-white">
-  <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-8">
-    <a href="{{ site.Home.RelPermalink }}" class="font-bold text-brand-950 md:hidden">{{ $c.code }}</a>
-    <nav aria-label="Course links" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm md:ml-auto">
+<header class="no-print">
+  <div class="relative flex items-center justify-between bg-brand-950 px-4 py-3 md:hidden">
+    <a href="{{ site.Home.RelPermalink }}" class="font-bold text-white">{{ $c.code }} <span class="font-normal text-brand-200">· {{ $c.quarter }}</span></a>
+    <details data-menu>
+      <summary class="cursor-pointer list-none rounded-lg px-3 py-1.5 text-sm font-medium text-brand-100 ring-1 ring-brand-800 hover:bg-brand-900 [&::-webkit-details-marker]:hidden">Menu</summary>
+      <div class="absolute inset-x-0 top-full z-20 bg-brand-950 px-4 pb-4 shadow-lg">{{ partial "nav.html" . }}</div>
+    </details>
+  </div>
+  <div class="border-b border-slate-200 bg-white">
+    <nav aria-label="Course links" class="mx-auto flex max-w-4xl flex-wrap items-center gap-2 px-4 py-3 md:justify-end md:px-8">
       {{- range $courseLinks }}
         {{- $url := partial "course-link.html" .key }}
       <a data-course-link="{{ .key }}" href="{{ $url }}"
-         class="font-medium text-brand-700 hover:text-brand-900 hover:underline"
-         {{- if ne $url "#" }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a>
+         {{- if ne $url "#" }} target="_blank" rel="noopener"{{ else }} title="Not posted yet"{{ end }}>{{ .name }}</a>
       {{- end }}
     </nav>
   </div>
-  <details class="border-t border-slate-200 px-4 py-2 md:hidden">
-    <summary class="cursor-pointer text-sm font-semibold text-slate-700">Menu</summary>
-    <div class="mt-2">{{ partial "nav.html" . }}</div>
-  </details>
 </header>

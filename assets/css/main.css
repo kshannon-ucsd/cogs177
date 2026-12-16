@@ -43,7 +43,9 @@
   --color-brand-950: var(--color-blue-950);
 }
 
-/* content.css: markdown pages. schedule.css: home page weeks. demo.css: demos. lab.css: Student Lab. */
+/* shell.css: sidebar and top bar. content.css: markdown pages. schedule.css: home page weeks.
+   demo.css: demos. lab.css: Student Lab. */
+@import "./shell.css";
 @import "./content.css";
 @import "./schedule.css";
 @import "./demo.css";

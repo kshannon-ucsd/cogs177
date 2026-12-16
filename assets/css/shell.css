@@ -1,0 +1,10 @@
+/* Styles for the page frame (sidebar, top bar, footer) that depend on state, not on a template. */
+@layer components {
+  /* Course links in the top bar: a pill once posted, greyed out while links.yaml still has "" (href="#"). */
+  a[data-course-link] {
+    @apply rounded-full px-3 py-1 text-sm font-medium text-brand-700 ring-1 ring-brand-200 ring-inset hover:bg-brand-50;
+  }
+  a[data-course-link][href="#"] {
+    @apply cursor-default text-slate-400 ring-slate-200 hover:bg-transparent;
+  }
+}

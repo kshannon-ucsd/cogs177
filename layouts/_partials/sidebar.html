@@ -1,11 +1,13 @@
+{{- /* Desktop sidebar: course name, term and the main nav, on the brand's darkest blue. Phones get the menu in topbar.html. */ -}}
 {{- $c := (partial "term.html" .).course -}}
-<aside class="no-print hidden md:block md:min-h-screen md:w-64 md:shrink-0 md:border-r md:border-slate-200 md:bg-slate-50">
-  <div class="sticky top-0 p-5">
-    <a href="{{ site.Home.RelPermalink }}" class="block leading-tight text-brand-950">
-      <span class="block text-lg font-bold">{{ $c.code }}</span>
-      <span class="block text-sm text-slate-600">{{ $c.title }}</span>
+<aside class="no-print hidden bg-brand-950 md:block md:w-64 md:shrink-0">
+  <div class="sticky top-0 flex min-h-screen flex-col px-5 py-7">
+    <a href="{{ site.Home.RelPermalink }}" class="block px-3">
+      <span class="block text-2xl font-bold tracking-tight text-white">{{ $c.code }}</span>
+      <span class="mt-1 block text-sm leading-snug text-brand-200">{{ $c.title }}</span>
     </a>
-    <p class="mt-2 inline-block rounded bg-brand-700 px-2 py-0.5 text-xs font-semibold text-white">{{ $c.quarter }}</p>
-    <div class="mt-6">{{ partial "nav.html" . }}</div>
+    <p class="mx-3 mt-3 w-fit rounded-full bg-brand-900 px-2.5 py-0.5 text-xs font-medium text-brand-100 ring-1 ring-brand-800 ring-inset">{{ $c.quarter }}</p>
+    <div class="mt-8">{{ partial "nav.html" . }}</div>
+    <p class="mt-auto px-3 pt-8 text-xs text-brand-300">UC San Diego · Cognitive Science</p>
   </div>
 </aside>
