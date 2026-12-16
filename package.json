@@ -1,0 +1,9 @@
+{
+  "name": "cogs177",
+  "private": true,
+  "description": "Only here so Hugo can run the Tailwind CLI. Everything else comes from pixi.",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
