@@ -1,0 +1,17 @@
+{{- /* Is this week released? Input: one week from calendar.yaml. Returns true or false.
+       Order: dev-all (revealAll) > visible: true/false > release date has passed (midnight Pacific). */ -}}
+{{- $w := . -}}
+{{- $open := false -}}
+{{- $visible := "auto" -}}
+{{- if isset $w "visible" }}{{ $visible = lower (string $w.visible) }}{{ end -}}
+{{- if eq (lower (string site.Params.revealAll)) "true" -}}
+  {{- $open = true -}}
+{{- else if eq $visible "true" -}}
+  {{- $open = true -}}
+{{- else if eq $visible "false" -}}
+  {{- $open = false -}}
+{{- else -}}
+  {{- $release := time.AsTime $w.release -}}
+  {{- $open = ge (partial "now.html" .).Unix $release.Unix -}}
+{{- end -}}
+{{- return $open -}}

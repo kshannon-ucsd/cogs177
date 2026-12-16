@@ -1,0 +1,3 @@
+{{- /* Course-wide link by key (canvas, gradescope, piazza, podcast) from links.yaml, or "#". */ -}}
+{{- $links := (partial "term.html" .).links | default dict -}}
+{{- return partial "href.html" (index ($links.course | default dict) .) -}}

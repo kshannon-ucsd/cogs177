@@ -1,0 +1,11 @@
+{{- /* Finds the calendar week that uses a demo or notebook. Input: dict "demo" <slug> or dict "notebook" <slug>.
+       Returns that week, or nil when nothing in the calendar uses it. */ -}}
+{{- $found := false -}}
+{{- range (partial "term.html" .).calendar -}}
+  {{- $w := . -}}
+  {{- if and $.notebook (eq (string $w.notebook) $.notebook) }}{{ $found = $w }}{{ end -}}
+  {{- if $.demo -}}
+    {{- range $w.days }}{{ if eq (string .demo) $.demo }}{{ $found = $w }}{{ end }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $found -}}
