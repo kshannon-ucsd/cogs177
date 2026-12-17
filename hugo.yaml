@@ -7,9 +7,6 @@ disableKinds: [taxonomy, term, rss]
 
 params:
   term: wi27          # ← THE ONE PLACE to pick the term: uses data/wi27/
-  openWeeksEarly: 1   # 0: a week opens the Sunday before it starts; 1: one week sooner, so students can read ahead
-  revealAll: true     # every week open, while we test. Set false before the quarter to open week by week
-                      # (openWeeksEarly above). pixi run dev-all opens every week whatever this says.
   now: ""             # tests set HUGO_PARAMS_NOW=2027-01-20 to pretend it is another day
 
 markup:

@@ -3,11 +3,11 @@ e.g. {"2": "2027-01-11", "3": "2026-12-01"} (dates in the site's time zone).
 
 A week's material is:
   - its class days in links.yaml (slides, podcast and papers)
-  - its entry in calendar.yaml, except `week`, `release` and `visible` (opening a week is not new material)
+  - its entry in calendar.yaml, except `week` and `release` (moving its dates is not new material)
   - its demo folders (content/demos/<demo>/) and its notebook (notebooks/<name>.ipynb)
 The date is the newest commit that changed any of these lines or files. Edits not yet committed count as today.
 
-The home page shows "Last updated" only on open weeks that have something to open
+The home page shows "Last updated" only on weeks that have something in them
 (layouts/_partials/schedule/updated.html), so a week nobody has filled in shows no date.
 Needs the full git history: CI checks out with fetch-depth: 0.
 """
@@ -23,7 +23,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_build" / "updated.json"
-NOT_MATERIAL = {"week", "release", "visible"}
+NOT_MATERIAL = {"week", "release"}
 
 
 def git(*args):

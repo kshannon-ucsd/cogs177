@@ -1,5 +1,5 @@
 """The demos run, reset, take keys, and have a presenter mode. Console errors fail the test (see conftest).
-DEMO gets every check; every other demo gets one test that runs through its own canvases and presets."""
+DEMO gets every check; every demo gets one test that runs through its own canvases and presets."""
 
 import pytest
 import yaml
@@ -89,8 +89,8 @@ def _demos():
 
 
 @pytest.mark.parametrize("slug, front", _demos())
-def test_every_demo_runs_and_takes_its_preset_keys(page, end_site, slug, front):
-    page.goto(f"{end_site.url}demos/{slug}/")
+def test_every_demo_runs_and_takes_its_preset_keys(page, site, slug, front):
+    page.goto(f"{site.url}demos/{slug}/")
     expect(page.locator("html")).to_have_attribute("data-demo-ready", "true")
     for canvas in front.get("canvases") or [{"name": "main"}]:
         expect(page.locator(f'canvas[data-canvas="{canvas['name']}"]')).to_be_visible()

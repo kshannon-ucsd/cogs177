@@ -1,4 +1,4 @@
-"""Student Lab: an open week's notebook card links to JupyterLite and to the .ipynb download."""
+"""Student Lab: a week's notebook card links to JupyterLite and to the .ipynb download."""
 
 from urllib.parse import parse_qs, urljoin, urlsplit
 from urllib.request import urlopen
@@ -12,7 +12,6 @@ def test_open_notebook_card(static_page, site):
     static_page.goto(f"{site.url}student-lab/")
     card = static_page.locator(f"#nb-{NOTEBOOK}")
     expect(card).to_have_attribute("data-notebook-card", NOTEBOOK)
-    expect(card).to_have_attribute("data-open", "true")
 
     open_link = card.locator(f'a[data-action="open"][data-notebook="{NOTEBOOK}"]')
     expect(open_link).to_have_count(1)

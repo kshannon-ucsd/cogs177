@@ -1,4 +1,0 @@
-{{- /* When a week opens. Input: one week from calendar.yaml. Returns a time: its release date (the Sunday
-       before it starts), moved earlier by params.openWeeksEarly weeks in hugo.yaml. */ -}}
-{{- $early := int (site.Params.openWeeksEarly | default 0) -}}
-{{- return (time.AsTime .release).AddDate 0 0 (mul -7 $early) -}}

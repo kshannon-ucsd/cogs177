@@ -7,7 +7,6 @@ Term-specific values are in the block below. Everything else is read from data/<
 so a new term only needs new dates here.
 """
 
-import datetime
 import functools
 import http.server
 import os
@@ -25,9 +24,7 @@ import yaml
 from playwright.sync_api import sync_playwright
 
 # --- Winter 2027. Update when hugo.yaml params.term changes. ------------------------------------
-NOW_OPEN = "2027-01-20"     # "today" for the main build: week 3 open (it has the demo and notebook)
-NOW_CLOSED = "2027-01-09"   # "today" for the second build: week 1 open, week 3 still closed (with openWeeksEarly 0 or 1)
-NOW_END = "2027-03-20"      # "today" for the third build: the quarter is over, every week (and every demo) open
+NOW = "2027-01-20"          # "today" for the test build: week 3 (podcast links exist up to here, not after)
 JUMP_CASES = [("2027-02-17", 7), ("2026-12-01", 1), ("2027-04-01", 10)]  # ?today= -> current week
 DEMO = "rat-in-a-box"       # the demo the browser tests drive
 NOTEBOOK = "place-cells"    # the notebook the Student Lab and JupyterLite tests use
@@ -50,17 +47,6 @@ def term():
     """data/<params.term>/ as {"calendar": ..., "links": ..., "course": ..., "staff": ...}."""
     folder = ROOT / "data" / _PARAMS["term"]
     return {name: yaml.safe_load((folder / f"{name}.yaml").read_text()) for name in ("calendar", "links", "course", "staff")}
-
-
-def is_open(week, today):
-    """Same rule as layouts/_partials/is-open.html: visible true/false wins, else opening date <= today
-    (release date moved earlier by params.openWeeksEarly weeks)."""
-    visible = str(week.get("visible", "auto")).lower()
-    if visible in ("true", "false"):
-        return visible == "true"
-    early = int(_PARAMS.get("openWeeksEarly") or 0)
-    opens = datetime.date.fromisoformat(str(week["release"])) - datetime.timedelta(weeks=early)
-    return opens.isoformat() <= today
 
 
 def day_links(term, today):
@@ -144,7 +130,6 @@ def copy_site(dest):
 def build_copy(src, out, today):
     """Build a copied site as of today into out, failing on any error or warning. Returns the home page HTML."""
     env = {**os.environ, "HUGO_PARAMS_NOW": today}
-    env["HUGO_PARAMS_REVEALALL"] = "false"   # test the week-by-week opening, whatever hugo.yaml says
     result = subprocess.run(["hugo", "build", "--baseURL", "http://example.test/cogs177/", "--destination", str(out)],
                             cwd=src, env=env, capture_output=True, text=True)
     log = result.stdout + result.stderr
@@ -167,7 +152,6 @@ def _serve_build(tmp, today):
     server = _Server(("127.0.0.1", 0), functools.partial(_Handler, directory=str(served)))
     url = f"http://127.0.0.1:{server.server_address[1]}{BASE_PATH}"
     env = {**os.environ, "HUGO_PARAMS_NOW": today}
-    env["HUGO_PARAMS_REVEALALL"] = "false"   # test the week-by-week opening, whatever hugo.yaml says
     result = subprocess.run(
         ["hugo", "build", "--minify", "--baseURL", url, "--destination", str(served / BASE_PATH.strip("/"))],
         cwd=ROOT, env=env, capture_output=True, text=True,
@@ -182,32 +166,10 @@ def _serve_build(tmp, today):
 
 @pytest.fixture(scope="session")
 def site(lab_build, tmp_path_factory):
-    """The site as students see it on NOW_OPEN."""
-    server, built = _serve_build(tmp_path_factory.mktemp("open"), NOW_OPEN)
+    """The site as students see it on NOW."""
+    server, built = _serve_build(tmp_path_factory.mktemp("site"), NOW)
     yield built
     server.shutdown()
-
-
-@pytest.fixture(scope="session")
-def closed_site(lab_build, tmp_path_factory):
-    """The site as students see it on NOW_CLOSED."""
-    server, built = _serve_build(tmp_path_factory.mktemp("closed"), NOW_CLOSED)
-    yield built
-    server.shutdown()
-
-
-@pytest.fixture(scope="session")
-def end_site(lab_build, tmp_path_factory):
-    """The site on NOW_END, with every week open: for testing every demo."""
-    server, built = _serve_build(tmp_path_factory.mktemp("end"), NOW_END)
-    yield built
-    server.shutdown()
-
-
-@pytest.fixture(params=["site", "closed_site"])
-def any_site(request):
-    """Runs a test once on each build."""
-    return request.getfixturevalue(request.param)
 
 
 # --- Reading built HTML without a browser --------------------------------------------------------

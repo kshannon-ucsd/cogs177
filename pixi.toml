@@ -49,7 +49,6 @@ setup = "npm ci"                                          # first-time Tailwind 
 build-lab = "bash scripts/build-lab.sh"                   # JupyterLite into _build/lab (mounted at /lab/)
 updated = "python scripts/updated.py"                     # each week's "Last updated" date from git, into _build/updated.json
 dev = { cmd = "hugo server", depends-on = ["build-lab", "updated"] } # preview as students see it today
-dev-all = { cmd = "hugo server", depends-on = ["build-lab", "updated"], env = { HUGO_PARAMS_REVEALALL = "true" } }  # every week open
 build = { cmd = "hugo build --gc --minify", depends-on = ["build-lab", "updated"] }                                  # full site into public/
 lab = "jupyter lab --notebook-dir=notebooks"              # write notebooks locally
 new-demo = { cmd = "hugo new content demos/{{ name }} --kind demos", args = ["name"] }

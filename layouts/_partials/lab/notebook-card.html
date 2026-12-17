@@ -1,20 +1,17 @@
 {{- /* One Student Lab notebook. Input: the calendar week whose `notebook:` names it.
-       Open week: "Open" (JupyterLite Notebook UI) and "Download .ipynb". Closed week: the opening date only. */ -}}
+       "Open" (JupyterLite Notebook UI) and "Download .ipynb", or "Coming soon" until the file exists. */ -}}
 {{- $w := . -}}
 {{- $slug := string $w.notebook -}}
-{{- $open := partial "is-open.html" $w -}}
 {{- $file := printf "%s.ipynb" $slug -}}
 {{- $ready := fileExists (printf "notebooks/%s" $file) -}}
 {{- if not $ready }}{{ warnf "calendar.yaml week %v uses notebook %q, but notebooks/%s does not exist yet" $w.week $slug $file }}{{ end -}}
-<div id="nb-{{ $slug }}" data-notebook-card="{{ $slug }}" data-open="{{ $open }}"
-     class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 p-4 {{ if not $open }}bg-slate-50{{ end }}">
+<div id="nb-{{ $slug }}" data-notebook-card="{{ $slug }}"
+     class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 p-4">
   <div>
-    <h3 class="text-lg font-semibold {{ if $open }}text-brand-950{{ else }}text-slate-500{{ end }}">{{ replaceRE `^\d+-` "" $slug | humanize }}</h3>
+    <h3 class="text-lg font-semibold text-brand-950">{{ replaceRE `^\d+-` "" $slug | humanize }}</h3>
     <p class="text-sm text-slate-600">Week {{ $w.week }}</p>
   </div>
-  {{- if not $open }}
-  <p class="text-sm text-slate-500">Opens {{ (partial "opens.html" $w).Format "Mon Jan 2" }}</p>
-  {{- else if not $ready }}
+  {{- if not $ready }}
   <p class="text-sm text-slate-500">Coming soon</p>
   {{- else }}
   <div class="flex flex-wrap gap-2">

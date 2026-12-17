@@ -4,7 +4,6 @@ summary: "One sentence for students: what this demo shows."
 notebook: ""        # a Student Lab notebook name for the "Go further" link, or "" for none
 
 # To use it in class, add `demo: {{ .File.ContentBaseName }}` to a day in data/<term>/calendar.yaml.
-# It then opens with that week; until then it is always open.
 
 # Starting values. Presets and sliders change these. Names are lower_snake_case.
 defaults:

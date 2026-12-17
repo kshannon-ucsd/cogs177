@@ -19,6 +19,3 @@ def test_home_is_served(site):
         assert response.status == 200
         assert b"<html" in response.read().lower()
 
-
-def test_closed_week_build_is_clean(closed_site):
-    assert (closed_site.root / "index.html").is_file()

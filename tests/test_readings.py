@@ -12,7 +12,7 @@ import pytest
 import yaml
 from playwright.sync_api import expect
 
-from conftest import NOW_OPEN, build_copy, copy_site
+from conftest import NOW, build_copy, copy_site
 
 POSTED = {"type": "review", "name": "Ada 2000", "title": "A posted paper", "journal": "Journal A",
           "url": "https://example.test/a.pdf", "read": ["**Abstract**", "Pages 3–6", "Figures 3, 5a–d"]}
@@ -35,7 +35,6 @@ def week(tmp_path_factory, browser):
     calendar = yaml.safe_load((folder / "calendar.yaml").read_text())
     links = yaml.safe_load((folder / "links.yaml").read_text())
     w = calendar[0]
-    w["visible"] = True
     first, second = (str(d["date"]) for d in w["days"][:2])
     links["days"][first] = {"slides": "", "podcast": "", "required": [POSTED, UNPOSTED, UNTITLED, NOTHING_YET],
                             "recommended": [RECOMMENDED]}
@@ -43,7 +42,7 @@ def week(tmp_path_factory, browser):
     for name, data in (("calendar", calendar), ("links", links)):
         (folder / f"{name}.yaml").write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False))
 
-    html = build_copy(src, tmp / "out", NOW_OPEN)
+    html = build_copy(src, tmp / "out", NOW)
     section = re.search(rf'<section id="week-{w["week"]}".*?</section>', html, re.DOTALL).group(0)
     page = browser.new_page()
     page.set_content(section)   # no stylesheets: the markup is what is checked

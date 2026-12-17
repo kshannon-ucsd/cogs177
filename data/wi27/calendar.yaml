@@ -1,10 +1,9 @@
 # Winter 2027 schedule. Set once per term. No URLs here: every link lives in links.yaml.
 #
-# `release` is the Sunday before the week starts. A week opens at midnight Pacific on that date, or that many
-# weeks sooner with params.openWeeksEarly in hugo.yaml, unless `visible` overrides it:
-#   visible: auto   follow the release date
-#   visible: true   force open now
-#   visible: false  force closed
+# Every week shows on the site all quarter, with whatever it has. To hold back a demo or a notebook, leave it
+# out (or comment the line out with #) until it's ready.
+#
+# `release` is the Sunday before the week starts: it sets the week's dates and "Jump to this week".
 # Each class day has a date, a type (lecture | review | exam), a title, and optionally a demo
 # (a folder name in content/demos/). A week can have one Student Lab notebook (a file name in
 # notebooks/, without .ipynb). Dates are quoted strings, YYYY-MM-DD, in order.
@@ -14,21 +13,18 @@
 
 - week: 1
   release: "2027-01-03"
-  visible: true             # open from the start, whatever the date
   days:
     - { date: "2027-01-05", type: lecture, title: "Overview: space and time in the brain" }
     - { date: "2027-01-07", type: lecture, title: "Parietal cortex: hemineglect", demo: neglect }
 
 - week: 2
   release: "2027-01-10"
-  visible: true             # open from the start, whatever the date
   days:
     - { date: "2027-01-12", type: lecture, title: "Parietal gain fields" }
     - { date: "2027-01-14", type: lecture, title: "Motor cortex: tuning and population vectors", demo: population-vector }
 
 - week: 3
   release: "2027-01-17"
-  visible: auto
   notebook: place-cells
   days:
     - { date: "2027-01-19", type: lecture, title: "Place cells", demo: rat-in-a-box }
@@ -36,49 +32,42 @@
 
 - week: 4
   release: "2027-01-24"
-  visible: auto
   days:
     - { date: "2027-01-26", type: lecture, title: "Grid cells", demo: grid-cells }
     - { date: "2027-01-28", type: lecture, title: "Object-centered space" }
 
 - week: 5
   release: "2027-01-31"
-  visible: auto
   days:
     - { date: "2027-02-02", type: review, title: "Midterm review" }
     - { date: "2027-02-04", type: exam, title: "Midterm" }
 
 - week: 6
   release: "2027-02-07"
-  visible: auto
   days:
     - { date: "2027-02-09", type: lecture, title: "Object-based mapping" }
     - { date: "2027-02-11", type: lecture, title: "Numerosity", demo: number-neurons }
 
 - week: 7
   release: "2027-02-14"
-  visible: auto
   days:
     - { date: "2027-02-16", type: lecture, title: "Phase precession and theta waves", demo: phase-precession }
     - { date: "2027-02-18", type: lecture, title: "Models of phase precession" }
 
 - week: 8
   release: "2027-02-21"
-  visible: auto
   days:
     - { date: "2027-02-23", type: lecture, title: "Interval timing" }
     - { date: "2027-02-25", type: lecture, title: "Sequences", demo: time-cells }
 
 - week: 9
   release: "2027-02-28"
-  visible: auto
   days:
     - { date: "2027-03-02", type: lecture, title: "Prefrontal time estimation" }
     - { date: "2027-03-04", type: lecture, title: "Dopamine and time", demo: brain-clock }
 
 - week: 10
   release: "2027-03-07"
-  visible: auto
   days:
     - { date: "2027-03-09", type: review, title: "Final review" }
     - { date: "2027-03-11", type: exam, title: "Final (weeks 6–9)" }

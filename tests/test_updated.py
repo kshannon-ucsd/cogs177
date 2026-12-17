@@ -1,7 +1,7 @@
-"""An open week with something to open shows when its material last changed, from git.
+"""A week with something in it shows when its material last changed, from git.
 
 Copies the site into a new git repository, commits on set dates, runs scripts/updated.py and builds
-the site as of TODAY. Then checks each open week's "Last updated" date (rules: scripts/updated.py).
+the site as of TODAY. Then checks each week's "Last updated" date (rules: scripts/updated.py).
 """
 
 import datetime
@@ -14,12 +14,12 @@ from zoneinfo import ZoneInfo
 import pytest
 import yaml
 
-from conftest import DEMO, build_copy, copy_site, day_papers, is_open
+from conftest import DEMO, build_copy, copy_site, day_papers
 
-TODAY = "2027-03-20"                  # every week open
+TODAY = "2027-03-20"                  # after the quarter
 FIRST = "2026-12-01T12:00:00-08:00"   # everything as it is now
 LINK = "2027-01-11T20:00:00-08:00"    # a slides link (already Jan 12 in UTC: dates must be Pacific)
-OPEN = "2027-01-20T09:00:00-08:00"    # the demo week forced open: opening a week is not new material
+MOVED = "2027-01-20T09:00:00-08:00"   # the demo week's release date moved: not new material
 
 
 def _commit(src, when, message):
@@ -63,23 +63,23 @@ def _only_one_demo(path):
 
 @pytest.fixture(scope="module")
 def built(tmp_path_factory):
-    """Returns (weeks by role, {week number: data-updated or None} for the open weeks)."""
+    """Returns (weeks by role, {week number: data-updated or None})."""
     tmp = tmp_path_factory.mktemp("updated")
     src = copy_site(tmp / "src")
     folder = src / "data" / yaml.safe_load((src / "hugo.yaml").read_text())["params"]["term"]
     _papers_in_one_week(folder / "links.yaml", yaml.safe_load((folder / "calendar.yaml").read_text()))
     _only_one_demo(folder / "calendar.yaml")
     term = {n: yaml.safe_load((folder / f"{n}.yaml").read_text()) for n in ("calendar", "links")}
-    open_weeks = [w for w in term["calendar"] if is_open(w, TODAY)]
+    weeks_all = term["calendar"]
     def has_papers(w):
         return any(any(day_papers(term, d["date"]).values()) for d in w["days"])
 
-    plain = [w for w in open_weeks if not w.get("notebook") and not has_papers(w)
+    plain = [w for w in weeks_all if not w.get("notebook") and not has_papers(w)
              and not any(d.get("demo") for d in w["days"])]
-    assert len(plain) >= 3, "needs three open weeks with no demo, notebook or papers"
+    assert len(plain) >= 3, "needs three weeks with no demo, notebook or papers"
     weeks = {"untouched": plain[0], "link": plain[1], "uncommitted": plain[2],
-             "demo": next(w for w in open_weeks if any(d.get("demo") == DEMO for d in w["days"])),
-             "papers": next((w for w in open_weeks if has_papers(w)), None)}
+             "demo": next(w for w in weeks_all if any(d.get("demo") == DEMO for d in w["days"])),
+             "papers": next((w for w in weeks_all if has_papers(w)), None)}
 
     subprocess.run(["git", "init", "-q"], cwd=src, check=True)
     _commit(src, FIRST, "everything")
@@ -87,23 +87,22 @@ def built(tmp_path_factory):
     _edit(folder / "links.yaml", f'"{day}": {{ slides: ""', f'"{day}": {{ slides: "https://example.test/slides"')
     _commit(src, LINK, "slides link")
     demo_week = weeks["demo"]
-    _edit(folder / "calendar.yaml", f'release: "{demo_week["release"]}"\n  visible: auto',
-          f'release: "{demo_week["release"]}"\n  visible: true')
-    _commit(src, OPEN, "force the demo week open")
+    _edit(folder / "calendar.yaml", f'release: "{demo_week["release"]}"', 'release: "2027-01-16"')
+    _commit(src, MOVED, "move the demo week's release date")
     day = weeks["uncommitted"]["days"][0]["date"]
     _edit(folder / "links.yaml", f'"{day}": {{ slides: ""', f'"{day}": {{ slides: "https://example.test/slides"')
 
     subprocess.run([sys.executable, "scripts/updated.py"], cwd=src, check=True)
     html = build_copy(src, tmp / "out", TODAY)
     found = {}
-    for w in open_weeks:
+    for w in weeks_all:
         section = re.search(rf'<section id="week-{w["week"]}".*?</section>', html, re.DOTALL).group(0)
         match = re.search(r'data-updated="([^"]+)"[^>]*>Last updated <time[^>]*>([^<]+)</time>', section)
         found[w["week"]] = match.groups() if match else None
     return weeks, found
 
 
-def test_a_week_with_nothing_to_open_shows_no_date(built):
+def test_a_week_with_nothing_in_it_shows_no_date(built):
     weeks, found = built
     assert found[weeks["untouched"]["week"]] is None
 
@@ -113,7 +112,7 @@ def test_a_new_link_dates_its_week_in_pacific_time(built):
     assert found[weeks["link"]["week"]] == ("2027-01-11", "Jan 11")
 
 
-def test_opening_a_week_is_not_an_update(built):
+def test_moving_a_weeks_dates_is_not_an_update(built):
     weeks, found = built
     assert found[weeks["demo"]["week"]] == ("2026-12-01", "Dec 1")
 

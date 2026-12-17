@@ -33,7 +33,6 @@ The design and reasoning are in [planning/PLAN.md](planning/PLAN.md).
 | Command | What it does |
 |---|---|
 | `pixi run dev` | Preview the site at the local URL Hugo prints, as students would see it today |
-| `pixi run dev-all` | Same, but with every week open |
 | `pixi run build` | Build the full site into `public/` |
 | `pixi run lab` | JupyterLab for writing notebooks |
 | `pixi run new-demo <name>` | Start a new demo in `content/demos/<name>/` |
@@ -48,9 +47,8 @@ Edit the top of this table weekly, the bottom almost never.
 | How often | What | Where |
 |---|---|---|
 | Weekly | Links: Canvas, Gradescope, Piazza, Podcast, and each class day's slides and papers. An empty link shows as a grey chip that can't be clicked. Podcast links fill themselves in (below) | `data/<term>/links.yaml` |
-| Weekly | Opening a week early or late | `visible:` in `data/<term>/calendar.yaml` |
 | Each term | Which term is live | `params.term` in `hugo.yaml` (the one place) |
-| Each term | Schedule, release dates, which demo and notebook go with which day | `data/<term>/calendar.yaml` |
+| Each term | Schedule (each week's dates), which demo and notebook go with which day | `data/<term>/calendar.yaml` |
 | Each term | Times, room, welcome line, exam dates, announcement | `data/<term>/course.yaml` |
 | Each term | Staff: role, email, office hours, photo, bio | `data/<term>/staff.yaml`, photos in `assets/images/staff/` |
 | When adding one | A demo (its text, presets and run sheet in `index.md`; its code in `demo.ts`) | `content/demos/<name>/` |
@@ -60,16 +58,13 @@ Edit the top of this table weekly, the bottom almost never.
 | Rarely | JupyterLite settings and build | `lite/`, `scripts/build-lab.sh` |
 | Yearly | Tool versions | `pixi.toml` + `pixi.lock`, `package.json` + `package-lock.json` |
 
-## How weeks open
+## What students see
 
-- Each week in `calendar.yaml` has a `release` date (the Sunday before) and `visible: auto`. It opens at midnight Pacific on that date.
-- To open every week early, set `openWeeksEarly` in `hugo.yaml`: `1` opens each week a week before its `release` date (week 2 opens with week 1), `0` turns it off.
-- A GitHub Action rebuilds the site every night, which is what opens new weeks.
-- To override a week, set `visible: true` (open now) or `visible: false` (closed), then push.
-- `revealAll: true` in `hugo.yaml` opens every week at once, whatever the dates (on now, for testing). Set it to `false` before the quarter starts. The tests always check the week-by-week opening.
-- A closed week shows only its dates and titles. Its links aren't in the page at all.
-- An open week shows **Last updated** once it has something to open (a slides or podcast link, papers, a demo or a notebook). The date is the newest commit that changed that week's lines in `links.yaml` or `calendar.yaml`, its demo folder or its notebook. Opening a week (`release`, `visible`) doesn't count, and an automatic podcast link counts on its class day. `scripts/updated.py` works this out from git; `pixi run dev`, `pixi run build` and the deploy run it.
-- **This repo is public.** Anything committed here can be read on GitHub, released or not. Exams, solutions, keys and grades belong in the private `cogs177-instructor` repo.
+- Every week is on the home page all quarter, with whatever it has. Nothing opens or closes on a date.
+- To hold something back, leave it out of `data/<term>/` or comment it out with `#` until it's ready. A link left `""` shows as a grey link that can't be clicked.
+- A week shows **Last updated** once it has something in it (a slides or podcast link, papers, a demo or a notebook). The date is the newest commit that changed that week's lines in `links.yaml` or `calendar.yaml`, its demo folder or its notebook. Moving its dates (`release`) doesn't count, and an automatic podcast link counts on its class day. `scripts/updated.py` works this out from git; `pixi run dev`, `pixi run build` and the deploy run it.
+- A GitHub Action rebuilds the site every night, so each podcast link appears on the day of its class.
+- **This repo is public.** Anything committed here can be read on GitHub, linked from the site or not (demo pages are always at `/demos/<name>/`). Exams, solutions, keys and grades belong in the private `cogs177-instructor` repo.
 
 ## Adding things
 
@@ -91,6 +86,6 @@ Edit the top of this table weekly, the bottom almost never.
 1. Copy `data/wi27/` to `data/wi28/`, and set `params.term: wi28` in `hugo.yaml`.
 2. Update `course.yaml` and `staff.yaml`, re-date `calendar.yaml`, and clear `links.yaml` (including the podcast URL).
 3. On a branch, run `pixi update`, `pixi run check` and `pixi run -e test test`. Fix anything that broke.
-4. Run `pixi run dev-all`, click through, and push. If the repo sat untouched for 60+ days, GitHub paused the nightly schedule, and a new commit restarts it.
+4. Run `pixi run dev`, click through, and push. If the repo sat untouched for 60+ days, GitHub paused the nightly schedule, and a new commit restarts it.
 
 Demos and notebooks don't belong to a term. They carry over as they are.

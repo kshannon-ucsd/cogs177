@@ -32,7 +32,7 @@ export interface RunOptions {
 
 export function runDemo(make: MakeSim, opts: RunOptions = {}): void {
   const root = document.querySelector("script[data-demo-config]")?.closest<HTMLElement>("[data-demo]");
-  if (!root) return; // the demo isn't open yet; the page shows a notice instead
+  if (!root) return; // not a demo page
 
   if (presenterMode()) root.querySelector("details[data-run-sheet]")?.setAttribute("open", "");
 

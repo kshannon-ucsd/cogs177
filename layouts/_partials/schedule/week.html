@@ -1,9 +1,8 @@
-{{- /* One week of the schedule. Input: one week from calendar.yaml.
+{{- /* One week of the schedule. Input: one week from calendar.yaml. Every week shows everything it has;
+       anything not ready yet is left out (or commented out) in data/<term>/.
        data-start/data-end (Sunday to next Sunday) let assets/ts/jump.ts find the current week.
-       A closed week shows its dates and class titles only: no links, no notebook.
-       An open week shows when its material last changed (schedule/updated.html). */ -}}
+       The header shows when the week's material last changed (schedule/updated.html). */ -}}
 {{- $w := . -}}
-{{- $open := partial "is-open.html" $w -}}
 {{- $release := time.AsTime $w.release -}}
 {{- $mon := $release.AddDate 0 0 1 -}}
 {{- $fri := $release.AddDate 0 0 5 -}}
@@ -12,36 +11,30 @@
 {{- $id := printf "week-%v" $w.week -}}
 <section id="{{ $id }}" data-week="{{ $w.week }}"
          data-start="{{ $release.Format "2006-01-02" }}" data-end="{{ ($release.AddDate 0 0 7).Format "2006-01-02" }}"
-         data-open="{{ $open }}" aria-labelledby="{{ $id }}-title"
-         class="week scroll-mt-6 overflow-hidden rounded-2xl border {{ if $open }}border-slate-200 bg-white shadow-sm{{ else }}border-dashed border-slate-300 bg-slate-50/60{{ end }}">
-  <header class="week-header flex flex-wrap items-center gap-x-3 gap-y-1 border-b px-5 py-2 {{ if $open }}border-brand-100 bg-brand-50/70{{ else }}border-slate-200{{ end }}">
-    <h3 id="{{ $id }}-title" class="text-sm font-semibold {{ if $open }}text-brand-950{{ else }}text-slate-500{{ end }}">
+         aria-labelledby="{{ $id }}-title"
+         class="week scroll-mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+  <header class="week-header flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-brand-100 bg-brand-50/70 px-5 py-2">
+    <h3 id="{{ $id }}-title" class="text-sm font-semibold text-brand-950">
       Week {{ $w.week }}
-      <span class="ml-1 font-normal {{ if $open }}text-slate-500{{ else }}text-slate-400{{ end }}">{{ $range }}</span>
+      <span class="ml-1 font-normal text-slate-500">{{ $range }}</span>
     </h3>
     <span data-this-week hidden class="rounded-full bg-brand-600 px-2 py-px text-[0.6875rem] font-semibold text-white">This week</span>
-    {{- with and $open (partial "schedule/updated.html" $w) }}
+    {{- with partial "schedule/updated.html" $w }}
     <span data-updated="{{ . }}" class="ml-auto text-xs text-slate-500">Last updated <time datetime="{{ . }}">{{ (time.AsTime .).Format "Jan 2" }}</time></span>
     {{- end }}
-    {{- if not $open }}
-    {{- $opens := partial "opens.html" $w }}
-    <span data-opens="{{ $opens.Format "2006-01-02" }}" class="ml-auto rounded-full bg-white px-2 py-px text-[0.6875rem] font-medium text-slate-500 ring-1 ring-slate-200 ring-inset">Opens {{ $opens.Format "Mon Jan 2" }}</span>
-    {{- end }}
   </header>
-  <div class="divide-y {{ if $open }}divide-slate-100{{ else }}divide-slate-200/70{{ end }}">
+  <div class="divide-y divide-slate-100">
     {{- range $w.days }}
-    {{ partial "schedule/day.html" (dict "day" . "open" $open) }}
+    {{ partial "schedule/day.html" . }}
     {{- end }}
   </div>
-  {{- if $open }}
-    {{- with $w.notebook }}
-      {{- $slug := string . }}
-      {{- with site.GetPage "/student-lab" }}
+  {{- with $w.notebook }}
+    {{- $slug := string . }}
+    {{- with site.GetPage "/student-lab" }}
   <p class="week-notebook flex flex-wrap items-center gap-2 border-t border-slate-100 bg-slate-50 px-5 py-2.5 text-sm">
     <span class="font-medium text-slate-600">Student Lab notebook</span>
     <a data-link="notebook" href="{{ .RelPermalink }}#nb-{{ $slug }}">{{ humanize $slug }}</a>
   </p>
-      {{- end }}
     {{- end }}
   {{- end }}
 </section>
