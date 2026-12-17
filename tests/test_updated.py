@@ -55,6 +55,12 @@ def _papers_in_one_week(path, calendar):
     path.write_text("\n".join(lines) + "\n")
 
 
+def _only_one_demo(path):
+    """Drop every demo link but DEMO's from the copy's calendar.yaml, so weeks without one stay empty."""
+    text = re.sub(r", demo: (?!" + re.escape(DEMO) + r"\b)[\w-]+", "", path.read_text())
+    path.write_text(text)
+
+
 @pytest.fixture(scope="module")
 def built(tmp_path_factory):
     """Returns (weeks by role, {week number: data-updated or None} for the open weeks)."""
@@ -62,6 +68,7 @@ def built(tmp_path_factory):
     src = copy_site(tmp / "src")
     folder = src / "data" / yaml.safe_load((src / "hugo.yaml").read_text())["params"]["term"]
     _papers_in_one_week(folder / "links.yaml", yaml.safe_load((folder / "calendar.yaml").read_text()))
+    _only_one_demo(folder / "calendar.yaml")
     term = {n: yaml.safe_load((folder / f"{n}.yaml").read_text()) for n in ("calendar", "links")}
     open_weeks = [w for w in term["calendar"] if is_open(w, TODAY)]
     def has_papers(w):

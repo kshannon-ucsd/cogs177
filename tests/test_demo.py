@@ -1,9 +1,11 @@
-"""The demo runs, resets, takes keys, and has a presenter mode. Console errors fail the test (see conftest)."""
+"""The demos run, reset, take keys, and have a presenter mode. Console errors fail the test (see conftest).
+DEMO gets every check; every other demo gets one test that runs through its own canvases and presets."""
 
 import pytest
+import yaml
 from playwright.sync_api import expect
 
-from conftest import DEMO
+from conftest import DEMO, ROOT
 
 # Everything about the demo except its per-frame counters, as one string, to see that a key did something.
 STATE_JS = """() => {
@@ -78,3 +80,26 @@ def test_present_mode_hides_sidebar(page, site):
     expect(page.locator('canvas[data-canvas="path"]')).to_be_visible()
     for aside in page.locator("aside").all():
         expect(aside).to_be_hidden()
+
+
+def _demos():
+    """Every demo folder, with its front matter (canvases, presets)."""
+    return [pytest.param(index.parent.name, yaml.safe_load(index.read_text().split("---")[1]), id=index.parent.name)
+            for index in sorted((ROOT / "content/demos").glob("*/index.md"))]
+
+
+@pytest.mark.parametrize("slug, front", _demos())
+def test_every_demo_runs_and_takes_its_preset_keys(page, end_site, slug, front):
+    page.goto(f"{end_site.url}demos/{slug}/")
+    expect(page.locator("html")).to_have_attribute("data-demo-ready", "true")
+    for canvas in front.get("canvases") or [{"name": "main"}]:
+        expect(page.locator(f'canvas[data-canvas="{canvas['name']}"]')).to_be_visible()
+    start = sim_time(page)
+    page.wait_for_timeout(1000)
+    assert sim_time(page) > start, f"{slug}: data-sim-time did not increase"
+    for preset in front.get("presets") or []:
+        page.keyboard.press(str(preset["key"]))
+        expect(page.locator(f'[data-preset="{preset['key']}"]')).to_have_attribute("aria-pressed", "true")
+        page.wait_for_timeout(300)
+    page.keyboard.press("r")
+    page.wait_for_function("() => Number(document.querySelector('[data-demo]').dataset.simTime) < 0.5", timeout=2000)

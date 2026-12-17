@@ -27,6 +27,7 @@ from playwright.sync_api import sync_playwright
 # --- Winter 2027. Update when hugo.yaml params.term changes. ------------------------------------
 NOW_OPEN = "2027-01-20"     # "today" for the main build: week 3 open (it has the demo and notebook)
 NOW_CLOSED = "2027-01-09"   # "today" for the second build: week 1 open, week 3 still closed (with openWeeksEarly 0 or 1)
+NOW_END = "2027-03-20"      # "today" for the third build: the quarter is over, every week (and every demo) open
 JUMP_CASES = [("2027-02-17", 7), ("2026-12-01", 1), ("2027-04-01", 10)]  # ?today= -> current week
 DEMO = "rat-in-a-box"       # the demo the browser tests drive
 NOTEBOOK = "place-cells"    # the notebook the Student Lab and JupyterLite tests use
@@ -191,6 +192,14 @@ def site(lab_build, tmp_path_factory):
 def closed_site(lab_build, tmp_path_factory):
     """The site as students see it on NOW_CLOSED."""
     server, built = _serve_build(tmp_path_factory.mktemp("closed"), NOW_CLOSED)
+    yield built
+    server.shutdown()
+
+
+@pytest.fixture(scope="session")
+def end_site(lab_build, tmp_path_factory):
+    """The site on NOW_END, with every week open: for testing every demo."""
+    server, built = _serve_build(tmp_path_factory.mktemp("end"), NOW_END)
     yield built
     server.shutdown()
 
