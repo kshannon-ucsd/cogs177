@@ -1,5 +1,5 @@
 {{- /* Top bar. Phones: a dark bar with the course code and a Menu that opens the main nav.
-       Everyone: the course-wide links from links.yaml (always shown; greyed out on "#" until filled in). */ -}}
+       Everyone: the course-wide links from links.yaml (always shown; greyed out, with no href, until filled in). */ -}}
 {{- $c := (partial "term.html" .).course -}}
 {{- $courseLinks := slice
   (dict "key" "canvas" "name" "Canvas")
@@ -19,8 +19,8 @@
     <nav aria-label="Course links" class="mx-auto flex max-w-4xl flex-wrap items-center gap-2 px-4 py-3 md:justify-end md:px-8">
       {{- range $courseLinks }}
         {{- $url := partial "course-link.html" .key }}
-      <a data-course-link="{{ .key }}" href="{{ $url }}"
-         {{- if ne $url "#" }} target="_blank" rel="noopener"{{ else }} title="Not posted yet"{{ end }}>{{ .name }}</a>
+      <a data-course-link="{{ .key }}"
+         {{- if ne $url "#" }} href="{{ $url }}" target="_blank" rel="noopener"{{ else }} aria-disabled="true" title="Not posted yet"{{ end }}>{{ .name }}</a>
       {{- end }}
     </nav>
   </div>

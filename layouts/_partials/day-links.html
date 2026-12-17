@@ -1,5 +1,8 @@
-{{- /* Links for one class day. Input: one day from calendar.yaml.
-       Returns a dict with slides, podcast and readings, each a URL or "#". All of them come from links.yaml.
+{{- /* Links and readings for one class day. Input: one day from calendar.yaml. All of it comes from links.yaml.
+       Returns a dict:
+         slides, podcast      a URL, or "#" until it is posted
+         required, suggested  the day's papers, the ones with a title: dicts of type, name, title, journal,
+                              url ("#" until posted) and read (a list of lines to show as bullets, in markdown).
        Podcast: the day's own URL if links.yaml has one. If not, once the class day has come, it is
        <course.podcast>/<n>, n being the day's recording number (podcast-numbers.html). Exam days get none. */ -}}
 {{- $d := . -}}
@@ -15,7 +18,25 @@
     {{- $podcast = printf "%s/%d" $base . -}}
   {{- end -}}
 {{- end -}}
-{{- return dict
-    "slides" (partial "href.html" $day.slides)
-    "podcast" $podcast
-    "readings" (partial "href.html" $day.readings) -}}
+{{- $lists := dict -}}
+{{- range $key := slice "required" "suggested" -}}
+  {{- $papers := slice -}}
+  {{- range $p := index $day $key | default slice -}}
+    {{- with trim (string ($p.title | default "")) " " -}}
+      {{- $read := slice -}}
+      {{- range cond (reflect.IsSlice $p.read) $p.read (slice $p.read) -}}
+        {{- with trim (string (. | default "")) " " }}{{ $read = $read | append . }}{{ end -}}
+      {{- end -}}
+      {{- $papers = $papers | append (dict
+        "type" (string ($p.type | default ""))
+        "name" (string ($p.name | default ""))
+        "title" .
+        "journal" (string ($p.journal | default ""))
+        "url" (partial "href.html" $p.url)
+        "read" $read) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $lists = merge $lists (dict $key $papers) -}}
+{{- end -}}
+{{- return dict "slides" (partial "href.html" $day.slides) "podcast" $podcast
+  "required" $lists.required "suggested" $lists.suggested -}}

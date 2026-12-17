@@ -2,7 +2,7 @@
 e.g. {"2": "2027-01-11", "3": "2026-12-01"} (dates in the site's time zone).
 
 A week's material is:
-  - its class days in links.yaml (slides, podcast and readings lines)
+  - its class days in links.yaml (slides, podcast and papers)
   - its entry in calendar.yaml, except `week`, `release` and `visible` (opening a week is not new material)
   - its demo folders (content/demos/<demo>/) and its notebook (notebooks/<name>.ipynb)
 The date is the newest commit that changed any of these lines or files. Edits not yet committed count as today.
@@ -46,10 +46,16 @@ def line_times(path):
     return times
 
 
-def lines(key, value, text):
-    """1-based numbers of the non-blank lines a YAML key and its value span. text: the file's lines."""
-    end = value.end_mark.line if value.end_mark.column > 0 else value.end_mark.line - 1
-    return [n for n in range(key.start_mark.line + 1, max(end, key.start_mark.line) + 2) if text[n - 1].strip()]
+def lines(first, last, text):
+    """1-based numbers of the lines from YAML node first (e.g. a key) to the end of node last (e.g. its
+    value), leaving out blank and comment-only lines. text: the file's lines."""
+    # A block value ends where the next key starts: that line belongs to the next key, unless the
+    # value ended partway along it (a one-line { ... } entry).
+    end = last.end_mark.line
+    if end >= len(text) or not text[end][:last.end_mark.column].strip():
+        end -= 1
+    span = range(first.start_mark.line + 1, max(end, first.start_mark.line) + 2)
+    return [n for n in span if text[n - 1].strip() and not text[n - 1].lstrip().startswith("#")]
 
 
 def path_time(path):

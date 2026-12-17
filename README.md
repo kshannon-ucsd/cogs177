@@ -47,7 +47,7 @@ Edit the top of this table weekly, the bottom almost never.
 
 | How often | What | Where |
 |---|---|---|
-| Weekly | Links: Canvas, Gradescope, Piazza, Podcast, and each day's slides and readings. An empty link shows as `#`. Podcast links fill themselves in (below) | `data/<term>/links.yaml` |
+| Weekly | Links: Canvas, Gradescope, Piazza, Podcast, and each class day's slides and papers. An empty link shows as a grey chip that can't be clicked. Podcast links fill themselves in (below) | `data/<term>/links.yaml` |
 | Weekly | Opening a week early or late | `visible:` in `data/<term>/calendar.yaml` |
 | Each term | Which term is live | `params.term` in `hugo.yaml` (the one place) |
 | Each term | Schedule, release dates, which demo and notebook go with which day | `data/<term>/calendar.yaml` |
@@ -67,12 +67,13 @@ Edit the top of this table weekly, the bottom almost never.
 - A GitHub Action rebuilds the site every night, which is what opens new weeks.
 - To override a week, set `visible: true` (open now) or `visible: false` (closed), then push.
 - A closed week shows only its dates and titles. Its links aren't in the page at all.
-- An open week shows **Last updated** once it has something to open (a slides, podcast or readings link, a demo or a notebook). The date is the newest commit that changed that week's lines in `links.yaml` or `calendar.yaml`, its demo folder or its notebook. Opening a week (`release`, `visible`) doesn't count, and an automatic podcast link counts on its class day. `scripts/updated.py` works this out from git; `pixi run dev`, `pixi run build` and the deploy run it.
+- An open week shows **Last updated** once it has something to open (a slides or podcast link, papers, a demo or a notebook). The date is the newest commit that changed that week's lines in `links.yaml` or `calendar.yaml`, its demo folder or its notebook. Opening a week (`release`, `visible`) doesn't count, and an automatic podcast link counts on its class day. `scripts/updated.py` works this out from git; `pixi run dev`, `pixi run build` and the deploy run it.
 - **This repo is public.** Anything committed here can be read on GitHub, released or not. Exams, solutions, keys and grades belong in the private `cogs177-instructor` repo.
 
 ## Adding things
 
 - **A link:** paste the URL into `data/<term>/links.yaml` and push.
+- **Readings:** in `links.yaml`, each class day lists its papers under `required` and `suggested`: type (review or experimental), name ("Eagleman 2008"), title, journal, url (where its PDF button goes) and `read`, one bullet per line (`- Abstract`, `- Pages 2–6`, `- Figures 2, 3, 5a–c`, or `read: Whole paper`). Week 1 shows the format. `pixi run check` catches misspelled keys and types, papers with no title, and a `read` line with an unquoted colon.
 - **Podcast links:** once you know the course's page on podcast.ucsd.edu (e.g. `https://podcast.ucsd.edu/watch/wi27/cogs177_a00`), put it in `course.podcast` in `links.yaml`. Each class day then links to `<that URL>/1`, `/2`, `/3`... in calendar order, from the day of the class. Exam days get none. If a class isn't recorded, add `recorded: false` to it in `calendar.yaml`; a day's own `podcast:` URL always wins.
 - **A staff member:** add them to `data/<term>/staff.yaml` and put their photo in `assets/images/staff/`.
 - **A demo:** run `pixi run new-demo grid-cells`, then edit `content/demos/grid-cells/index.md` and `demo.ts`. Put `demo: grid-cells` on the class day in `calendar.yaml` that uses it.

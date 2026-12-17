@@ -13,25 +13,73 @@ course:
 # <podcast>/1, /2, /3... (its number in calendar.yaml), starting on the day of that class.
 # Exam days get none. A day's own podcast URL below wins over the automatic one.
 
-# One line per class day (the dates match calendar.yaml).
+# One entry per class day (the dates match calendar.yaml):
+#   slides, podcast  a URL each ("" until posted; podcast fills itself in once the course podcast is set)
+#   required         the papers to read for that class, each with:
+#                      type     review or experimental
+#                      name     its short citation: "Eagleman 2008", "Karnath et al. 1993"
+#                      title, journal
+#                      url      the paper's PDF, where its PDF button goes ("" until posted)
+#                      read     what to read in it, one bullet per line (**bold** and [links](https://...) work):
+#                                 read:
+#                                   - Abstract
+#                                   - Pages 2–6
+#                                   - Figures 2, 3, 5a–c
+#                               or one line, read: Whole paper. [] until decided.
+#   suggested        optional extras, same as required
+# A paper shows once it has a title. A day with only slides and podcast fits on one line;
+# week 1 shows the long form. Papers in week 1: draft from Doug's wi18 syllabus, confirm with Doug.
 days:
-  "2027-01-05": { slides: "", podcast: "", readings: "" }
-  "2027-01-07": { slides: "", podcast: "", readings: "" }
-  "2027-01-12": { slides: "", podcast: "", readings: "" }
-  "2027-01-14": { slides: "", podcast: "", readings: "" }
-  "2027-01-19": { slides: "", podcast: "", readings: "" }
-  "2027-01-21": { slides: "", podcast: "", readings: "" }
-  "2027-01-26": { slides: "", podcast: "", readings: "" }
-  "2027-01-28": { slides: "", podcast: "", readings: "" }
-  "2027-02-02": { slides: "", podcast: "", readings: "" }
-  "2027-02-04": { slides: "", podcast: "", readings: "" }
-  "2027-02-09": { slides: "", podcast: "", readings: "" }
-  "2027-02-11": { slides: "", podcast: "", readings: "" }
-  "2027-02-16": { slides: "", podcast: "", readings: "" }
-  "2027-02-18": { slides: "", podcast: "", readings: "" }
-  "2027-02-23": { slides: "", podcast: "", readings: "" }
-  "2027-02-25": { slides: "", podcast: "", readings: "" }
-  "2027-03-02": { slides: "", podcast: "", readings: "" }
-  "2027-03-04": { slides: "", podcast: "", readings: "" }
-  "2027-03-09": { slides: "", podcast: "", readings: "" }
-  "2027-03-11": { slides: "", podcast: "", readings: "" }
+  "2027-01-05":
+    slides: ""
+    podcast: ""
+    required:
+      - type: review
+        name: "Eagleman 2008"
+        title: "Human time perception and its illusions"
+        journal: "Current Opinion in Neurobiology"
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2866156/"
+        read: []
+      - type: review
+        name: "Pouget & Driver 2000"
+        title: "Relating unilateral neglect to the neural coding of space"
+        journal: "Current Opinion in Neurobiology"
+        url: "https://doi.org/10.1016/s0959-4388(00)00077-5"
+        read: []
+    suggested: []
+  "2027-01-07":
+    slides: ""
+    podcast: ""
+    required:
+      - type: review
+        name: "Driver & Mattingley 1998"
+        title: "Parietal neglect and visual awareness"
+        journal: "Nature Neuroscience"
+        url: "https://doi.org/10.1038/217"
+        read: []
+      - type: experimental
+        name: "Karnath et al. 1993"
+        title: "Decrease of contralateral neglect by neck muscle vibration and spatial orientation of trunk midline"
+        journal: "Brain"
+        url: "https://doi.org/10.1093/brain/116.2.383"
+        read: []
+    suggested: []
+
+  "2027-01-12": { slides: "", podcast: "" }
+  "2027-01-14": { slides: "", podcast: "" }
+  "2027-01-19": { slides: "", podcast: "" }
+  "2027-01-21": { slides: "", podcast: "" }
+  "2027-01-26": { slides: "", podcast: "" }
+  "2027-01-28": { slides: "", podcast: "" }
+  "2027-02-02": { slides: "", podcast: "" }
+  "2027-02-04": { slides: "", podcast: "" }
+  "2027-02-09": { slides: "", podcast: "" }
+  "2027-02-11": { slides: "", podcast: "" }
+  "2027-02-16": { slides: "", podcast: "" }
+  "2027-02-18": { slides: "", podcast: "" }
+  "2027-02-23": { slides: "", podcast: "" }
+  "2027-02-25": { slides: "", podcast: "" }
+  "2027-03-02": { slides: "", podcast: "" }
+  "2027-03-04": { slides: "", podcast: "" }
+  "2027-03-09": { slides: "", podcast: "" }
+  "2027-03-11": { slides: "", podcast: "" }

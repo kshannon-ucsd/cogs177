@@ -34,7 +34,7 @@ class _DayLinks(HTMLParser):
             self.day = a["data-date"]
             self.days[self.day] = {}
         elif tag == "a" and "data-link" in a and self.day:
-            self.days[self.day][a["data-link"]] = a.get("href")
+            self.days[self.day][a["data-link"]] = a.get("href", "#")   # no href: not posted yet
         elif tag == "a" and "data-course-link" in a:
             self.course[a["data-course-link"]] = a.get("href")
 

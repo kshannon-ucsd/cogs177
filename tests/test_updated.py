@@ -14,9 +14,9 @@ from zoneinfo import ZoneInfo
 import pytest
 import yaml
 
-from conftest import DEMO, NOW_OPEN, build_copy, copy_site, is_open
+from conftest import DEMO, build_copy, copy_site, day_papers, is_open
 
-TODAY = NOW_OPEN
+TODAY = "2027-03-20"                  # every week open
 FIRST = "2026-12-01T12:00:00-08:00"   # everything as it is now
 LINK = "2027-01-11T20:00:00-08:00"    # a slides link (already Jan 12 in UTC: dates must be Pacific)
 OPEN = "2027-01-20T09:00:00-08:00"    # the demo week forced open: opening a week is not new material
@@ -41,12 +41,17 @@ def built(tmp_path_factory):
     tmp = tmp_path_factory.mktemp("updated")
     src = copy_site(tmp / "src")
     folder = src / "data" / yaml.safe_load((src / "hugo.yaml").read_text())["params"]["term"]
-    calendar = yaml.safe_load((folder / "calendar.yaml").read_text())
-    open_weeks = [w for w in calendar if is_open(w, TODAY)]
-    plain = [w for w in open_weeks if not w.get("notebook") and not any(d.get("demo") for d in w["days"])]
-    assert len(plain) >= 3, "needs three open weeks with no demo or notebook"
+    term = {n: yaml.safe_load((folder / f"{n}.yaml").read_text()) for n in ("calendar", "links")}
+    open_weeks = [w for w in term["calendar"] if is_open(w, TODAY)]
+    def has_papers(w):
+        return any(any(day_papers(term, d["date"]).values()) for d in w["days"])
+
+    plain = [w for w in open_weeks if not w.get("notebook") and not has_papers(w)
+             and not any(d.get("demo") for d in w["days"])]
+    assert len(plain) >= 3, "needs three open weeks with no demo, notebook or papers"
     weeks = {"untouched": plain[0], "link": plain[1], "uncommitted": plain[2],
-             "demo": next(w for w in open_weeks if any(d.get("demo") == DEMO for d in w["days"]))}
+             "demo": next(w for w in open_weeks if any(d.get("demo") == DEMO for d in w["days"])),
+             "papers": next((w for w in open_weeks if has_papers(w)), None)}
 
     subprocess.run(["git", "init", "-q"], cwd=src, check=True)
     _commit(src, FIRST, "everything")
@@ -58,8 +63,7 @@ def built(tmp_path_factory):
           f'release: "{demo_week["release"]}"\n  visible: true')
     _commit(src, OPEN, "force the demo week open")
     day = weeks["uncommitted"]["days"][0]["date"]
-    _edit(folder / "links.yaml", f'"{day}": {{ slides: "", podcast: "", readings: ""',
-          f'"{day}": {{ slides: "", podcast: "", readings: "https://example.test/readings"')
+    _edit(folder / "links.yaml", f'"{day}": {{ slides: ""', f'"{day}": {{ slides: "https://example.test/slides"')
 
     subprocess.run([sys.executable, "scripts/updated.py"], cwd=src, check=True)
     html = build_copy(src, tmp / "out", TODAY)
@@ -84,6 +88,13 @@ def test_a_new_link_dates_its_week_in_pacific_time(built):
 def test_opening_a_week_is_not_an_update(built):
     weeks, found = built
     assert found[weeks["demo"]["week"]] == ("2026-12-01", "Dec 1")
+
+
+def test_papers_without_links_count_as_material(built):
+    weeks, found = built
+    if weeks["papers"] is None:
+        pytest.skip("no week has papers in links.yaml yet")
+    assert found[weeks["papers"]["week"]] == ("2026-12-01", "Dec 1")
 
 
 def test_uncommitted_edits_count_as_today(built):

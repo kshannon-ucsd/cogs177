@@ -77,6 +77,7 @@ def data_consistency():
         problems.append(f"{lnk}: no days entry for class day {date} (add a line for it)")
     for date in sorted(link_dates - set(dates)):
         problems.append(f"{lnk}: days entry {date} is not a class day in {cal}")
+    problems += _readings(load_yaml(data / "links.yaml") or {}, lnk)
 
     for w in calendar:
         week = f"week {w.get('week')}"
@@ -89,6 +90,46 @@ def data_consistency():
             if not (ROOT / "notebooks" / f"{slug}.ipynb").exists():
                 problems.append(f"{cal}: {week} uses notebook {slug!r}, "
                                 f"but notebooks/{slug}.ipynb does not exist")
+    return problems
+
+
+DAY_KEYS = ("slides", "podcast", "required", "suggested")
+PAPER_KEYS = ("type", "name", "title", "journal", "url", "read")
+PAPER_TYPES = ("review", "experimental")
+
+
+def _readings(links, lnk):
+    """links.yaml's class days and their papers use only the known keys and types, every paper filled in has a
+    title (the site leaves out one without), and read is a list of lines. Catches typos the site would
+    silently skip, like `- Pages: 2-6` (a colon makes the bullet a mapping)."""
+    problems = []
+    for date, entry in (links.get("days") or {}).items():
+        where = f"{lnk}: {date}"
+        if not isinstance(entry, dict):
+            problems.append(f"{where}: expected {', '.join(DAY_KEYS)}")
+            continue
+        for key in sorted(set(entry) - set(DAY_KEYS)):
+            problems.append(f"{where}: unknown key {key!r} (expected one of {', '.join(DAY_KEYS)})")
+        for key in ("required", "suggested"):
+            papers = entry.get(key) or []
+            if not isinstance(papers, list):
+                problems.append(f"{where}: {key} should be a list of papers (each starts with '- ')")
+                continue
+            for n, paper in enumerate(papers, 1):
+                what = f"{where}: {key} paper {n}"
+                if not isinstance(paper, dict):
+                    problems.append(f"{what} should have {', '.join(PAPER_KEYS)}")
+                    continue
+                for k in sorted(set(paper) - set(PAPER_KEYS)):
+                    problems.append(f"{what} has unknown key {k!r} (expected one of {', '.join(PAPER_KEYS)})")
+                if any(paper.get(k) for k in PAPER_KEYS) and not paper.get("title"):
+                    problems.append(f"{what} has no title, so the site leaves it out")
+                if paper.get("type") and str(paper["type"]).lower() not in PAPER_TYPES:
+                    problems.append(f"{what} has type {paper['type']!r} (expected {' or '.join(PAPER_TYPES)})")
+                read = paper.get("read")
+                if any(isinstance(line, (dict, list)) for line in (read if isinstance(read, list) else [read])):
+                    problems.append(f"{what}: read should be a list of lines, one per bullet "
+                                    "(put a line with a colon in quotes)")
     return problems
 
 

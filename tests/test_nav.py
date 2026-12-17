@@ -1,4 +1,5 @@
-"""Every page has the main nav and the four course links. Course links are "#" until links.yaml has a URL."""
+"""Every page has the main nav and the four course links. A course link has no href until links.yaml has its URL,
+and no page links to "#"."""
 
 from urllib.parse import urljoin
 
@@ -33,7 +34,14 @@ def test_course_links_on_every_page(site, term, pages):
     for page in pages:
         links = _links(page, "data-course-link")
         for key in COURSE_LINKS:
-            expected = (course.get(key) or "").strip() or "#"
+            expected = (course.get(key) or "").strip() or None
             assert key in links, f"{page.relative_to(site.root)}: no a[data-course-link={key}]"
             assert links[key] == expected, (
                 f"{page.relative_to(site.root)}: {key} link is {links[key]!r}, links.yaml says {expected!r}")
+
+
+def test_nothing_links_to_hash(site, pages):
+    """Links not posted yet have no href at all, so a click never jumps to the top of the page."""
+    for page in pages:
+        bad = [attrs for tag, attrs in elements(page) if tag == "a" and attrs.get("href") == "#"]
+        assert not bad, f"{page.relative_to(site.root)}: links to '#': {bad}"

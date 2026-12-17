@@ -2,12 +2,19 @@
    Layout and colours are Tailwind classes in layouts/_partials/schedule/; this file holds what
    depends on state (posted vs not-yet-posted links, the current week), the wave, and print. */
 @layer components {
-  /* Day and notebook links: a blue chip once posted, a grey one while links.yaml still has "" (href="#"). */
+  /* Day and notebook links: a blue chip once posted, a grey one with no href while links.yaml still has "". */
   [data-schedule] a[data-link] {
-    @apply rounded-md bg-white px-2.5 py-1 text-sm font-medium text-brand-700 ring-1 ring-brand-200 ring-inset hover:bg-brand-50;
+    @apply rounded-md bg-white px-2 py-1 text-xs font-semibold text-brand-700 ring-1 ring-brand-200 ring-inset hover:bg-brand-50;
   }
-  [data-schedule] a[data-link][href="#"] {
+  [data-schedule] a[data-link]:not([href]) {
     @apply cursor-default bg-transparent text-slate-400 ring-slate-200 hover:bg-transparent;
+  }
+  /* A paper's PDF button, the same way: blue once its url is posted, grey with no href until then. */
+  [data-schedule] a[data-pdf] {
+    @apply inline-flex shrink-0 items-center gap-1 rounded-md bg-white px-2 py-1 text-xs font-semibold text-brand-700 ring-1 ring-brand-200 ring-inset hover:bg-brand-50;
+  }
+  [data-schedule] a[data-pdf]:not([href]) {
+    @apply cursor-default text-slate-400 ring-slate-200 hover:bg-transparent;
   }
   [data-schedule] a[data-link="demo"],
   [data-schedule] a[data-link="notebook"] {
@@ -55,7 +62,8 @@
   .wave {
     display: none;
   }
-  [data-schedule] a[data-link] {
+  [data-schedule] a[data-link],
+  [data-schedule] a[data-pdf] {
     color: inherit;
     background: none;
     box-shadow: none;

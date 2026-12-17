@@ -53,5 +53,5 @@
 
 @media print {
   .no-print { display: none !important; }
-  a[href="#"] { text-decoration: none; }
+  a:not([href]) { text-decoration: none; }
 }

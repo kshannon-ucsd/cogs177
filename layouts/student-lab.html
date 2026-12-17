@@ -16,7 +16,7 @@
       <li><strong>Keep your answers:</strong> File ▸ Save As… with your name in it. Your copy opens in a new tab; if the old tab asks to save, click Discard and close it.
         Your copy stays in this browser, under <a data-lab-link="saved" href="{{ "lab/tree/index.html" | relURL }}">your saved notebooks</a>.</li>
       <li><strong>Turn it in:</strong> print the notebook (Ctrl + P, or ⌘ + P on a Mac), choose Save as PDF, and upload the PDF to
-        <a href="{{ $gradescope }}"{{ if ne $gradescope "#" }} target="_blank" rel="noopener"{{ end }}>Gradescope</a>.</li>
+        {{ if ne $gradescope "#" }}<a href="{{ $gradescope }}" target="_blank" rel="noopener">Gradescope</a>{{ else }}Gradescope{{ end }}.</li>
     </ol>
     </div>
   </section>

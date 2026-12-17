@@ -1,17 +1,19 @@
 """The home schedule as Hugo built it (JavaScript off), checked against calendar.yaml and links.yaml.
 
-Open weeks have slides, podcast and readings links on every day (exam days: only the ones filled in);
-closed weeks have no links at all. Runs on both builds, so both "today" dates are checked.
+Open weeks have slides and podcast links on every day, plus either the day's papers (required and
+suggested, each with a PDF button) or a "Readings" placeholder. A link not posted yet is a grey chip with
+no href; exam days show only what is posted. Closed weeks have no links or papers at all.
+Runs on both builds, so both "today" dates are checked.
 """
 
-from urllib.parse import urljoin
+from urllib.parse import unquote, urljoin
 
 import pytest
 from playwright.sync_api import expect
 
-from conftest import day_links, is_open
+from conftest import day_links, day_papers, is_open
 
-DAY_LINKS = ["slides", "podcast", "readings"]
+DAY_LINKS = ["slides", "podcast"]
 
 
 @pytest.fixture
@@ -50,18 +52,39 @@ def test_links_only_in_open_weeks(home, any_site, term):
             expect(section).to_have_attribute("data-open", "true")
             for d in w["days"]:
                 day = section.locator(f'article[data-date="{d["date"]}"]')
+                exam = d["type"] == "exam"
                 for kind in DAY_LINKS:
                     href = expected[d["date"]][kind]
-                    link = day.locator(f'a[data-link="{kind}"]')
-                    if d["type"] == "exam" and href == "#":
-                        expect(link).to_have_count(0)
-                        continue
-                    expect(link).to_have_count(1)
-                    expect(link).to_have_attribute("href", href)
+                    _check_chip(day.locator(f'a[data-link="{kind}"]'), href, exam)
+                papers = day_papers(term, d["date"])
+                for key in ("required", "suggested"):
+                    cards = day.locator(f'[data-reading-list="{key}"] [data-paper]')
+                    expect(cards).to_have_count(len(papers[key]))
+                    for n, paper in enumerate(papers[key]):
+                        url = (paper.get("url") or "").strip()
+                        pdf = cards.nth(n).locator("a[data-pdf]")
+                        if url:   # Hugo escapes some characters, e.g. ( ) as %28 %29
+                            assert unquote(pdf.get_attribute("href")) == unquote(url)
+                        else:
+                            assert pdf.get_attribute("href") is None, f"{d['date']}: {paper['title']} is not posted"
+                _check_chip(day.locator('a[data-link="readings"]'), "#", exam or papers["required"] or papers["suggested"])
         else:
             expect(section).to_have_attribute("data-open", "false")
             expect(section.locator("a[data-link]")).to_have_count(0)
+            expect(section.locator("[data-paper], [data-reading-list]")).to_have_count(0)
             expect(section.locator("[data-opens]")).not_to_have_count(0)
+
+
+def _check_chip(link, href, hidden_if_unposted):
+    """A posted link goes to its URL. An unposted one is a grey chip with no href, or absent if hidden_if_unposted."""
+    if href != "#":
+        expect(link).to_have_count(1)
+        expect(link).to_have_attribute("href", href)
+    elif hidden_if_unposted:
+        expect(link).to_have_count(0)
+    else:
+        expect(link).to_have_count(1)
+        assert link.get_attribute("href") is None, "a link not posted yet should go nowhere"
 
 
 def test_demo_and_notebook_links(static_page, site, term):

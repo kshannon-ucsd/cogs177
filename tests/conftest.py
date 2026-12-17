@@ -63,7 +63,7 @@ def is_open(week, today):
 
 
 def day_links(term, today):
-    """Expected slides/podcast/readings href of every class day, by date. Same rules as
+    """Expected slides and podcast href of every class day, by date ("#": not posted). Same rules as
     layouts/_partials/day-links.html: links.yaml wins; otherwise, once the day has come and the
     course podcast URL is set, podcast is <course podcast>/<n>, n counting recorded class days.
     Exam days get no automatic podcast link."""
@@ -74,13 +74,19 @@ def day_links(term, today):
         for d in week["days"]:
             date = str(d["date"])
             own = links["days"].get(date) or {}
-            hrefs = {kind: (own.get(kind) or "").strip() or "#" for kind in ("slides", "podcast", "readings")}
+            hrefs = {kind: (own.get(kind) or "").strip() or "#" for kind in ("slides", "podcast")}
             if d.get("recorded", True) is not False:
                 n += 1
                 if hrefs["podcast"] == "#" and base and d["type"] != "exam" and date <= today:
                     hrefs["podcast"] = f"{base}/{n}"
             expected[date] = hrefs
     return expected
+
+
+def day_papers(term, date):
+    """A class day's papers that the site shows ({"required": [...], "suggested": [...]}): the ones with a title."""
+    own = term["links"]["days"].get(str(date)) or {}
+    return {key: [p for p in own.get(key) or [] if str(p.get("title") or "").strip()] for key in ("required", "suggested")}
 
 
 # --- Building and serving ------------------------------------------------------------------------
