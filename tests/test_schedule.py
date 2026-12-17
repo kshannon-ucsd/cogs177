@@ -1,8 +1,8 @@
 """The home schedule as Hugo built it (JavaScript off), checked against calendar.yaml and links.yaml.
 
-Open weeks have slides and podcast links on every day, plus either the day's papers (required and
-suggested, each with a PDF button) or a "Readings" placeholder. A link not posted yet is a grey chip with
-no href; exam days show only what is posted. Closed weeks have no links or papers at all.
+Open weeks have slides and podcast links on every day, plus either the day's papers (one list, required
+then recommended, each with a PDF button) or a "Readings" placeholder. A link not posted yet is a grey chip
+with no href; exam days show only what is posted. Closed weeks have no links or papers at all.
 Runs on both builds, so both "today" dates are checked.
 """
 
@@ -57,8 +57,10 @@ def test_links_only_in_open_weeks(home, any_site, term):
                     href = expected[d["date"]][kind]
                     _check_chip(day.locator(f'a[data-link="{kind}"]'), href, exam)
                 papers = day_papers(term, d["date"])
-                for key in ("required", "suggested"):
-                    cards = day.locator(f'[data-reading-list="{key}"] [data-paper]')
+                expect(day.locator("[data-readings] [data-paper]")).to_have_count(
+                    len(papers["required"]) + len(papers["recommended"]))
+                for key in ("required", "recommended"):
+                    cards = day.locator(f'[data-paper][data-reading="{key}"]')
                     expect(cards).to_have_count(len(papers[key]))
                     for n, paper in enumerate(papers[key]):
                         url = (paper.get("url") or "").strip()
@@ -67,11 +69,11 @@ def test_links_only_in_open_weeks(home, any_site, term):
                             assert unquote(pdf.get_attribute("href")) == unquote(url)
                         else:
                             assert pdf.get_attribute("href") is None, f"{d['date']}: {paper['title']} is not posted"
-                _check_chip(day.locator('a[data-link="readings"]'), "#", exam or papers["required"] or papers["suggested"])
+                _check_chip(day.locator('a[data-link="readings"]'), "#", exam or papers["required"] or papers["recommended"])
         else:
             expect(section).to_have_attribute("data-open", "false")
             expect(section.locator("a[data-link]")).to_have_count(0)
-            expect(section.locator("[data-paper], [data-reading-list]")).to_have_count(0)
+            expect(section.locator("[data-paper], [data-readings]")).to_have_count(0)
             expect(section.locator("[data-opens]")).not_to_have_count(0)
 
 

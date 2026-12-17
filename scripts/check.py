@@ -93,7 +93,7 @@ def data_consistency():
     return problems
 
 
-DAY_KEYS = ("slides", "podcast", "required", "suggested")
+DAY_KEYS = ("slides", "podcast", "required", "recommended")
 PAPER_KEYS = ("type", "name", "title", "journal", "url", "read")
 PAPER_TYPES = ("review", "experimental")
 
@@ -110,7 +110,7 @@ def _readings(links, lnk):
             continue
         for key in sorted(set(entry) - set(DAY_KEYS)):
             problems.append(f"{where}: unknown key {key!r} (expected one of {', '.join(DAY_KEYS)})")
-        for key in ("required", "suggested"):
+        for key in ("required", "recommended"):
             papers = entry.get(key) or []
             if not isinstance(papers, list):
                 problems.append(f"{where}: {key} should be a list of papers (each starts with '- ')")

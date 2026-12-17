@@ -1,8 +1,8 @@
 {{- /* Links and readings for one class day. Input: one day from calendar.yaml. All of it comes from links.yaml.
        Returns a dict:
-         slides, podcast      a URL, or "#" until it is posted
-         required, suggested  the day's papers, the ones with a title: dicts of type, name, title, journal,
-                              url ("#" until posted) and read (a list of lines to show as bullets, in markdown).
+         slides, podcast        a URL, or "#" until it is posted
+         required, recommended  the day's papers, the ones with a title: dicts of type, name, title, journal,
+                                url ("#" until posted) and read (a list of lines to show as bullets, in markdown).
        Podcast: the day's own URL if links.yaml has one. If not, once the class day has come, it is
        <course.podcast>/<n>, n being the day's recording number (podcast-numbers.html). Exam days get none. */ -}}
 {{- $d := . -}}
@@ -19,7 +19,7 @@
   {{- end -}}
 {{- end -}}
 {{- $lists := dict -}}
-{{- range $key := slice "required" "suggested" -}}
+{{- range $key := slice "required" "recommended" -}}
   {{- $papers := slice -}}
   {{- range $p := index $day $key | default slice -}}
     {{- with trim (string ($p.title | default "")) " " -}}
@@ -39,4 +39,4 @@
   {{- $lists = merge $lists (dict $key $papers) -}}
 {{- end -}}
 {{- return dict "slides" (partial "href.html" $day.slides) "podcast" $podcast
-  "required" $lists.required "suggested" $lists.suggested -}}
+  "required" $lists.required "recommended" $lists.recommended -}}

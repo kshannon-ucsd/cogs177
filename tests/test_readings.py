@@ -1,7 +1,8 @@
-"""Each class day's papers (links.yaml days: required, suggested), with a PDF button and what to read in each.
+"""Each class day's papers (links.yaml days: required, recommended): one list, required first, each paper tagged,
+with a PDF button and what to read in it.
 
 Builds a copy of the site where week 1's first class day has four required papers (one posted with three
-bullets, one not posted yet with one, one with no title and one with nothing to read yet) and one suggested
+bullets, one not posted yet with one, one with no title and one with nothing to read yet) and one recommended
 paper, and its second class day has none. Then checks how week 1 renders.
 """
 
@@ -21,8 +22,8 @@ UNTITLED = {"type": "review", "name": "", "title": "", "journal": "", "url": "ht
             "read": ["Abstract"]}
 NOTHING_YET = {"type": "review", "name": "Cy 2002", "title": "Nothing to read in it yet", "journal": "Journal C",
                "url": "https://example.test/c.pdf", "read": []}
-SUGGESTED = {"type": "experimental", "name": "Di 2003", "title": "A suggested paper", "journal": "Journal D",
-             "url": "https://example.test/d.pdf", "read": ["Whole paper"]}
+RECOMMENDED = {"type": "", "name": "Di 2003", "title": "A recommended paper", "journal": "Journal D",
+               "url": "https://example.test/d.pdf", "read": ["Whole paper"]}
 
 
 @pytest.fixture(scope="module")
@@ -37,8 +38,8 @@ def week(tmp_path_factory, browser):
     w["visible"] = True
     first, second = (str(d["date"]) for d in w["days"][:2])
     links["days"][first] = {"slides": "", "podcast": "", "required": [POSTED, UNPOSTED, UNTITLED, NOTHING_YET],
-                            "suggested": [SUGGESTED]}
-    links["days"][second] = {"slides": "", "podcast": "", "required": [], "suggested": []}
+                            "recommended": [RECOMMENDED]}
+    links["days"][second] = {"slides": "", "podcast": "", "required": [], "recommended": []}
     for name, data in (("calendar", calendar), ("links", links)):
         (folder / f"{name}.yaml").write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False))
 
@@ -50,19 +51,29 @@ def week(tmp_path_factory, browser):
     page.close()
 
 
-def test_required_papers_in_order_without_the_untitled_one(week):
+def test_one_list_required_first_without_the_untitled_one(week):
     _, first, _ = week
-    papers = first.locator('[data-reading-list="required"] [data-paper]')
-    expect(papers).to_have_count(3)
-    for n, paper in enumerate((POSTED, UNPOSTED, NOTHING_YET)):
-        expect(papers.nth(n)).to_have_attribute("data-paper", paper["type"])
+    papers = first.locator("[data-readings] [data-paper]")
+    expect(papers).to_have_count(4)
+    for n, (paper, tag) in enumerate(((POSTED, "Required"), (UNPOSTED, "Required"), (NOTHING_YET, "Required"),
+                                      (RECOMMENDED, "Recommended"))):
+        expect(papers.nth(n)).to_have_attribute("data-reading", tag.lower())
+        expect(papers.nth(n).locator("[data-tag]")).to_have_text(tag)
         expect(papers.nth(n).locator("[data-paper-title]")).to_have_text(paper["title"])
-        expect(papers.nth(n)).to_contain_text(f'{paper["name"]} · {paper["journal"]} · {paper["type"].capitalize()}')
+        expect(papers.nth(n)).to_contain_text(f'{tag} {paper["name"]} · {paper["journal"]}')
+
+
+def test_the_paper_type_follows_its_journal(week):
+    _, first, _ = week
+    posted, unposted, _, recommended = (first.locator("[data-readings] [data-paper]").nth(n) for n in range(4))
+    expect(posted).to_contain_text("Ada 2000 · Journal A · Review")
+    expect(unposted).to_contain_text("Bea et al. 2001 · Journal B · Experimental")
+    expect(recommended).not_to_contain_text("Journal D ·")   # no type, no trailing dot
 
 
 def test_the_pdf_button_is_the_only_link_and_waits_for_its_url(week):
     _, first, _ = week
-    posted, unposted = (first.locator('[data-reading-list="required"] [data-paper]').nth(n) for n in (0, 1))
+    posted, unposted = (first.locator("[data-readings] [data-paper]").nth(n) for n in (0, 1))
     expect(posted.locator("a")).to_have_count(1)   # the title is not a link: the PDF button is
     pdf = posted.locator("a[data-pdf]")
     expect(pdf).to_have_text("PDF")
@@ -75,26 +86,18 @@ def test_the_pdf_button_is_the_only_link_and_waits_for_its_url(week):
 
 def test_what_to_read_is_one_bullet_per_line(week):
     _, first, _ = week
-    posted, unposted, nothing_yet = (first.locator('[data-reading-list="required"] [data-paper]').nth(n)
-                                     for n in (0, 1, 2))
+    posted, unposted, nothing_yet, recommended = (first.locator("[data-readings] [data-paper]").nth(n) for n in range(4))
     expect(posted.locator("[data-read] li")).to_have_text(["Abstract", "Pages 3–6", "Figures 3, 5a–d"])
     expect(posted.locator("[data-read] li strong")).to_have_text("Abstract")
     expect(unposted.locator("[data-read] li")).to_have_text(["Whole paper"])
     expect(nothing_yet.locator("[data-read]")).to_have_count(0)
+    expect(recommended.locator("[data-read] li")).to_have_text(["Whole paper"])
 
 
-def test_suggested_papers_have_their_own_list(week):
-    _, first, _ = week
-    papers = first.locator('[data-reading-list="suggested"] [data-paper]')
-    expect(papers).to_have_count(1)
-    expect(papers.locator("[data-paper-title]")).to_have_text(SUGGESTED["title"])
-    expect(papers.locator("[data-read] li")).to_have_text(["Whole paper"])
-
-
-def test_a_day_without_papers_has_a_readings_chip_and_no_lists(week):
+def test_a_day_without_papers_has_a_readings_chip_and_no_list(week):
     _, first, second = week
     expect(first.locator('a[data-link="readings"]')).to_have_count(0)
-    expect(second.locator("[data-reading-list]")).to_have_count(0)
+    expect(second.locator("[data-readings]")).to_have_count(0)
     chip = second.locator('a[data-link="readings"]')
     expect(chip).to_have_count(1)
     assert chip.get_attribute("href") is None

@@ -84,9 +84,9 @@ def day_links(term, today):
 
 
 def day_papers(term, date):
-    """A class day's papers that the site shows ({"required": [...], "suggested": [...]}): the ones with a title."""
+    """A class day's papers that the site shows ({"required": [...], "recommended": [...]}): the ones with a title."""
     own = term["links"]["days"].get(str(date)) or {}
-    return {key: [p for p in own.get(key) or [] if str(p.get("title") or "").strip()] for key in ("required", "suggested")}
+    return {key: [p for p in own.get(key) or [] if str(p.get("title") or "").strip()] for key in ("required", "recommended")}
 
 
 # --- Building and serving ------------------------------------------------------------------------
@@ -143,7 +143,7 @@ def copy_site(dest):
 def build_copy(src, out, today):
     """Build a copied site as of today into out, failing on any error or warning. Returns the home page HTML."""
     env = {**os.environ, "HUGO_PARAMS_NOW": today}
-    env.pop("HUGO_PARAMS_REVEALALL", None)
+    env["HUGO_PARAMS_REVEALALL"] = "false"   # test the week-by-week opening, whatever hugo.yaml says
     result = subprocess.run(["hugo", "build", "--baseURL", "http://example.test/cogs177/", "--destination", str(out)],
                             cwd=src, env=env, capture_output=True, text=True)
     log = result.stdout + result.stderr
@@ -166,7 +166,7 @@ def _serve_build(tmp, today):
     server = _Server(("127.0.0.1", 0), functools.partial(_Handler, directory=str(served)))
     url = f"http://127.0.0.1:{server.server_address[1]}{BASE_PATH}"
     env = {**os.environ, "HUGO_PARAMS_NOW": today}
-    env.pop("HUGO_PARAMS_REVEALALL", None)
+    env["HUGO_PARAMS_REVEALALL"] = "false"   # test the week-by-week opening, whatever hugo.yaml says
     result = subprocess.run(
         ["hugo", "build", "--minify", "--baseURL", url, "--destination", str(served / BASE_PATH.strip("/"))],
         cwd=ROOT, env=env, capture_output=True, text=True,

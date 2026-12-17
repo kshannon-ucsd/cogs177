@@ -11,7 +11,7 @@
 {{- range $w.days -}}
   {{- with .demo }}{{ $has = true }}{{ end -}}
   {{- $l := partial "day-links.html" . -}}
-  {{- if or (ne $l.slides "#") $l.required $l.suggested }}{{ $has = true }}{{ end -}}
+  {{- if or (ne $l.slides "#") $l.required $l.recommended }}{{ $has = true }}{{ end -}}
   {{- if ne $l.podcast "#" -}}
     {{- $has = true -}}
     {{- $day := time.AsTime .date -}}

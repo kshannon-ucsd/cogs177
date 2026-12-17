@@ -35,12 +35,33 @@ def _edit(path, old, new):
     path.write_text(text.replace(old, new))
 
 
+def _papers_in_one_week(path, calendar):
+    """Rewrite the copy's links.yaml so only the first week with papers keeps its class days as they are.
+    Every other day becomes one line with nothing posted (the form _edit changes), so there are plenty of
+    empty weeks however full the real links.yaml gets."""
+    links = yaml.safe_load(path.read_text())
+    days = links.get("days") or {}
+    keep = next(([str(d["date"]) for d in w["days"]] for w in calendar
+                 if any((days.get(str(d["date"])) or {}).get(k) for d in w["days"] for k in ("required", "recommended"))), [])
+    lines = [yaml.safe_dump({k: v for k, v in links.items() if k != "days"}, allow_unicode=True, sort_keys=False).rstrip(),
+             "days:"]
+    for date, entry in days.items():
+        if date in keep:
+            lines.append(f'  "{date}":')
+            lines += ["    " + line for line in
+                      yaml.safe_dump(entry, allow_unicode=True, sort_keys=False, width=1000).splitlines()]
+        else:
+            lines.append(f'  "{date}": {{ slides: "", podcast: "" }}')
+    path.write_text("\n".join(lines) + "\n")
+
+
 @pytest.fixture(scope="module")
 def built(tmp_path_factory):
     """Returns (weeks by role, {week number: data-updated or None} for the open weeks)."""
     tmp = tmp_path_factory.mktemp("updated")
     src = copy_site(tmp / "src")
     folder = src / "data" / yaml.safe_load((src / "hugo.yaml").read_text())["params"]["term"]
+    _papers_in_one_week(folder / "links.yaml", yaml.safe_load((folder / "calendar.yaml").read_text()))
     term = {n: yaml.safe_load((folder / f"{n}.yaml").read_text()) for n in ("calendar", "links")}
     open_weeks = [w for w in term["calendar"] if is_open(w, TODAY)]
     def has_papers(w):

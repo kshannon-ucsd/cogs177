@@ -1,22 +1,16 @@
-{{- /* What to read for one class day: Required reading and Suggested reading, each a short list beside a
-       coloured rule, one paper per item (schedule/paper.html). Input: dict "links" (from day-links.html).
-       Papers come from links.yaml days: required and suggested. A list with no papers is left out. */ -}}
-{{- $lists := slice
-  (dict "key" "required" "name" "Required reading" "papers" .links.required
-        "rule" "border-brand-300" "head" "text-brand-700" "bullet" "marker:text-brand-400")
-  (dict "key" "suggested" "name" "Suggested reading" "papers" .links.suggested
-        "rule" "border-slate-200" "head" "text-slate-500" "bullet" "marker:text-slate-300")
--}}
-{{- range $lists }}
-  {{- $list := . }}
-  {{- with .papers }}
-<div data-reading-list="{{ $list.key }}" class="mt-4 border-l-2 pl-3.5 {{ $list.rule }}">
-  <h5 class="text-[0.6875rem] font-semibold tracking-wider uppercase {{ $list.head }}">{{ $list.name }}</h5>
+{{- /* What to read for one class day: one list, the required papers first and then the recommended ones,
+       each tagged and with the parts to read as bullets (schedule/paper.html).
+       Input: dict "links" (from day-links.html), whose required and recommended come from links.yaml. */ -}}
+{{- $items := slice -}}
+{{- range .links.required }}{{ $items = $items | append (dict "paper" . "required" true) }}{{ end -}}
+{{- range .links.recommended }}{{ $items = $items | append (dict "paper" . "required" false) }}{{ end -}}
+{{- with $items }}
+<div data-readings class="mt-4 border-l-2 border-brand-200 pl-3.5">
+  <h5 class="text-[0.6875rem] font-semibold tracking-wider text-brand-700 uppercase">Readings</h5>
   <ul class="mt-2 space-y-3">
     {{- range . }}
-    {{ partial "schedule/paper.html" (dict "paper" . "bullet" $list.bullet) }}
+    {{ partial "schedule/paper.html" . }}
     {{- end }}
   </ul>
 </div>
-  {{- end }}
 {{- end }}

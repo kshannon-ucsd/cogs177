@@ -20,7 +20,7 @@
     (dict "key" "slides" "name" "Slides" "url" $links.slides "later" "Not posted yet")
     (dict "key" "podcast" "name" "Podcast" "url" $links.podcast "later" "Posted after class")
   }}
-  {{- if not (or $links.required $links.suggested) }}{{ $chips = $chips | append (dict "key" "readings" "name" "Readings" "url" "#" "later" "Not posted yet") }}{{ end }}
+  {{- if not (or $links.required $links.recommended) }}{{ $chips = $chips | append (dict "key" "readings" "name" "Readings" "url" "#" "later" "Not posted yet") }}{{ end }}
   <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
     <div class="min-w-0">
       <p class="text-xs font-medium text-slate-500"><time datetime="{{ $iso }}">{{ $date.Format "Mon, Jan 2" }}</time></p>
