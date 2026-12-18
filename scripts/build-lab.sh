@@ -31,10 +31,12 @@ rm -rf "$out"
 (cd "$tmp" && jupyter lite build --lite-dir "$root/lite" --contents "$tmp/contents" --output-dir "$root/$out")
 chmod -R u+w "$out"   # the read-only flag is already recorded; let Hugo and rm overwrite the files
 
-# Printing: link lite/print.css from the Notebook page so Ctrl+P prints every cell, not just the screen.
-cp lite/print.css "$out/print.css"
-sed 's#</head>#<link rel="stylesheet" href="../print.css"></head>#' "$out/notebooks/index.html" > "$tmp/index.html"
-grep -q 'print.css' "$tmp/index.html" || { echo "build-lab: no </head> in notebooks/index.html to add print.css" >&2; exit 1; }
+# Link two stylesheets from the Notebook page: lite/print.css so Ctrl+P prints every cell, not just the screen,
+# and lite/notebook.css, which colours the boxes students type and set things in.
+cp lite/print.css lite/notebook.css "$out/"
+sed 's#</head>#<link rel="stylesheet" href="../print.css"><link rel="stylesheet" href="../notebook.css"></head>#' \
+  "$out/notebooks/index.html" > "$tmp/index.html"
+grep -q 'notebook.css' "$tmp/index.html" || { echo "build-lab: no </head> in notebooks/index.html to add the stylesheets" >&2; exit 1; }
 cp "$tmp/index.html" "$out/notebooks/index.html"
 
 echo "$hash" > "$out/.build-hash"

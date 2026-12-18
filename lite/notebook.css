@@ -1,0 +1,25 @@
+/* Student boxes in the extra-credit notebooks. build-lab.sh links this from the Notebook page.
+   A notebook marks the cell a student works in by ending the cell just before it with a level-4 heading
+   ("#### ✏️ Your answer goes in the box below", "#### 🎛️ Your settings are in the box below"). The cell right
+   after that heading gets a colour: yellow for a text cell they type in, blue for a settings cell they edit.
+   This works however the student fills the box in, and while they are typing. */
+.jp-RenderedMarkdown h4 {
+  margin: 1rem 0 0 !important;
+  font-size: 0.95rem !important;
+  color: #92400e;
+}
+.jp-MarkdownCell:has(.jp-RenderedMarkdown h4) + .jp-MarkdownCell {
+  margin: 0.25rem 0 0.75rem;
+  border: 2px solid #f59e0b;
+  border-radius: 8px;
+  background: #fffbeb;
+}
+.jp-MarkdownCell:has(.jp-RenderedMarkdown h4) + .jp-CodeCell {
+  margin: 0.25rem 0 0.75rem;
+  border: 2px solid #3b82f6;
+  border-radius: 8px;
+  background: #eff6ff;
+}
+.jp-MarkdownCell:has(.jp-RenderedMarkdown h4) + .jp-MarkdownCell .jp-RenderedMarkdown {
+  min-height: 3.5rem;
+}
