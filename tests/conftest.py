@@ -27,7 +27,8 @@ from playwright.sync_api import sync_playwright
 NOW = "2027-01-20"          # "today" for the test build: week 3 (podcast links exist up to here, not after)
 JUMP_CASES = [("2027-02-17", 7), ("2026-12-01", 1), ("2027-04-01", 10)]  # ?today= -> current week
 DEMO = "rat-in-a-box"       # the demo the browser tests drive
-NOTEBOOK = "place-cells"    # the notebook the Student Lab and JupyterLite tests use
+NOTEBOOKS = ["extra-credit-notebook-1", "extra-credit-notebook-2"]   # the JupyterLite test runs each
+NOTEBOOK = NOTEBOOKS[0]     # the notebook the Student Lab tests use
 # -------------------------------------------------------------------------------------------------
 
 ROOT = Path(__file__).resolve().parent.parent

@@ -1,7 +1,7 @@
 ---
 title: "Rat on a track: phase precession"
 summary: "As a rat runs through a place field, the cell fires a little earlier in each cycle of the hippocampus's theta rhythm, so the timing of a spike tells you how far through the field the rat is."
-notebook: ""        # no Student Lab notebook yet
+notebook: extra-credit-notebook-2     # Student Lab notebook for "Go further"
 
 # Starting values. Presets and sliders change these. Names are lower_snake_case.
 defaults:

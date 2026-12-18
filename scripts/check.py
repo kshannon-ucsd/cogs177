@@ -142,6 +142,15 @@ def notebooks():
     from nbclient.exceptions import CellExecutionError
 
     problems = []
+    setups = {}   # the shared 🔒 Setup cell must be the same in every notebook that has one
+    for path in paths:
+        nb = nbformat.read(path, as_version=4)
+        setup = next((c.source for c in nb.cells if c.source.startswith("# 🔒 Setup")), None)
+        if setup is not None:
+            setups[path.name] = setup
+    if len(set(setups.values())) > 1:
+        problems.append("notebooks/: the 🔒 Setup cell differs between " + ", ".join(sorted(setups))
+                        + " (keep it identical)")
     for path in paths:
         print(f"    running {path.relative_to(ROOT)} ...", flush=True)
         nb = nbformat.read(path, as_version=4)

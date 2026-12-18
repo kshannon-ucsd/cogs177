@@ -1,7 +1,7 @@
 ---
 title: "Rat in a box: place cells"
 summary: "A rat explores a box. Each place cell fires only when the rat is in one spot, its place field."
-notebook: place-cells     # Student Lab notebook for "Go further"
+notebook: extra-credit-notebook-1     # Student Lab notebook for "Go further"
 
 # Starting values. Presets and sliders change these. Names are lower_snake_case.
 defaults:

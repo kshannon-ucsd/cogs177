@@ -1,7 +1,7 @@
 ---
 title: "Rat in a wheel: time cells"
 summary: "A rat runs in place in a wheel, yet its hippocampal cells fire one after another, each at its own moment of the wait."
-notebook: ""
+notebook: extra-credit-notebook-2     # Student Lab notebook for "Go further"
 
 # Starting values. Presets and sliders change these. Names are lower_snake_case.
 defaults:

@@ -1,7 +1,7 @@
 ---
 title: "Rat in a box: grid cells"
 summary: "The same rat in a box. Each grid cell fires at many spots, and the spots form a repeating pattern of triangles that covers the whole box."
-notebook: ""
+notebook: extra-credit-notebook-1     # Student Lab notebook for "Go further"
 
 # Starting values. Presets and sliders change these. Names are lower_snake_case.
 defaults:
