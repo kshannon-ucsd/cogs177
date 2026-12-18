@@ -1,7 +1,7 @@
 /* Student boxes in the extra-credit notebooks. build-lab.sh links this from the Notebook page.
    A notebook marks the cell a student works in by ending the cell just before it with a level-4 heading
    ("#### ✏️ Your answer goes in the box below", "#### 🎛️ Your settings are in the box below"). The cell right
-   after that heading gets a colour: yellow for a text cell they type in, blue for a settings cell they edit.
+   after that heading gets a colour: yellow for a text cell they type in, blue around the code of a settings cell they edit.
    This works however the student fills the box in, and while they are typing. */
 .jp-RenderedMarkdown h4 {
   margin: 1rem 0 0 !important;
@@ -14,8 +14,10 @@
   border-radius: 8px;
   background: #fffbeb;
 }
-.jp-MarkdownCell:has(.jp-RenderedMarkdown h4) + .jp-CodeCell {
-  margin: 0.25rem 0 0.75rem;
+/* Only the settings code gets the blue frame, not its figures: a frame around a tall output would leave an empty
+   blue box behind when printing moves a figure to the next page. */
+.jp-MarkdownCell:has(.jp-RenderedMarkdown h4) + .jp-CodeCell .jp-Cell-inputWrapper {
+  margin: 0.25rem 0 0.5rem;
   border: 2px solid #3b82f6;
   border-radius: 8px;
   background: #eff6ff;
