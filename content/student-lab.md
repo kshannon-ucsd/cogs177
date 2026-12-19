@@ -3,4 +3,4 @@ title: Student Lab
 layout: student-lab
 ---
 
-Two optional extra-credit notebooks, one for each exam. Each is a set of small experiments on a simulated rat: you predict what will happen, run it, look, and write what you saw. Each takes about an hour. They run in your browser, so there's nothing to install, and you don't need to know how to code.
+These are the two optional assignments that can be completed as outlined in the syllabus. Each should take about an hour and a half and is run from inside your browser. These are meant to help you get some experience with the scientific process and reinforce some of the more difficult concepts introduced in class. They will also help you reinforce essential knowledge needed for the midterm and final.
