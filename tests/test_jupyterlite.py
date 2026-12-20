@@ -29,8 +29,11 @@ DONE_JS = """() => {
 def _open_url(site, notebook):
     page = site.root / "student-lab" / "index.html"
     for tag, attrs in elements(page):
-        if tag == "a" and attrs.get("data-action") == "open" and attrs.get("data-notebook") == notebook:
-            return urljoin(site.url + "student-lab/", attrs["href"])
+        if attrs.get("data-action") == "open" and attrs.get("data-notebook") == notebook:
+            if tag == "a":
+                return urljoin(site.url + "student-lab/", attrs["href"])
+            if attrs.get("aria-disabled") == "true":   # a WIP notebook: test it anyway, from the lab directly
+                return f"{site.url}lab/notebooks/index.html?path={notebook}.ipynb"
     pytest.fail(f"no Open link for {notebook} on the Student Lab page")
 
 

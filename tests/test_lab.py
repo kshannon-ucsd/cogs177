@@ -5,7 +5,7 @@ from urllib.request import urlopen
 
 from playwright.sync_api import expect
 
-from conftest import BASE_PATH, NOTEBOOK
+from conftest import BASE_PATH, NOTEBOOK, elements
 
 
 def test_open_notebook_card(static_page, site):
@@ -30,3 +30,14 @@ def test_open_notebook_card(static_page, site):
     with urlopen(download_url) as response:
         assert response.status == 200
         assert b'"cells"' in response.read()
+
+
+def test_wip_notebook_card(site, term):
+    """A notebook marked notebook_wip in calendar.yaml says WIP and has no links to open or download it."""
+    wip = [w["notebook"] for w in term["calendar"] if w.get("notebook_wip")]
+    page = site.root / "student-lab" / "index.html"
+    html = page.read_text()
+    for slug in wip:
+        assert f"WIP -- {slug.replace('-', ' ').capitalize()} -- WIP" in html, f"{slug} is not titled WIP"
+        links = [a for tag, a in elements(page) if tag == "a" and a.get("data-notebook") == slug]
+        assert not links, f"WIP notebook {slug} still has links: {links}"

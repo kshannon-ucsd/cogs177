@@ -73,7 +73,7 @@ Edit the top of this table weekly, the bottom almost never.
 - **Podcast links:** once you know the course's page on podcast.ucsd.edu (e.g. `https://podcast.ucsd.edu/watch/wi27/cogs177_a00`), put it in `course.podcast` in `links.yaml`. Each class day then links to `<that URL>/1`, `/2`, `/3`... in calendar order, from the day of the class. Exam days get none. If a class isn't recorded, add `recorded: false` to it in `calendar.yaml`; a day's own `podcast:` URL always wins.
 - **A staff member:** add them to `data/<term>/staff.yaml` and put their photo in `assets/images/staff/`.
 - **A demo:** run `pixi run new-demo head-direction`, then edit `content/demos/head-direction/index.md` and `demo.ts`. Put `demo: head-direction` on the class day in `calendar.yaml` that uses it. Each teaching week has one already (`content/demos/`).
-- **A notebook:** edit it with `pixi run lab` and strip its outputs before committing. Put `notebook: <name>` on its week in `calendar.yaml`. The extra-credit notebooks share one format: 🔒 cells students just run (locked), one 🎛️ settings cell per experiment, 🔮 prediction and ✏️ answer cells. Their 🔒 Setup cell must stay the same in every notebook; `pixi run check` compares them.
+- **A notebook:** edit it with `pixi run lab` and strip its outputs before committing. Put `notebook: <name>` on its week in `calendar.yaml`, and `notebook_wip: true` to show it as WIP, with Open and Download turned off, while it's being written. The extra-credit notebooks share one format: 🔒 cells students just run (locked), one 🎛️ settings cell per experiment, 🔮 prediction and ✏️ answer cells. Their 🔒 Setup cell must stay the same in every notebook; `pixi run check` compares them.
 
 ## Publishing
 
