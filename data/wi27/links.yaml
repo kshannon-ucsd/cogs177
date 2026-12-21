@@ -122,70 +122,46 @@ days:
         title: "Dynamics of the Hippocampal Ensemble Code for Space"
         journal: "Science"
         url: "https://doi.org/10.1126/science.8351520"
-        read: []
+        read: The whole paper. Figure 3 shows that the more place cells they used, the better they could tell where the rat was.
       - type: review
         name: "McNaughton et al. 2006"
         title: "Path integration and the neural basis of the 'cognitive map'"
         journal: "Nature Reviews Neuroscience"
         url: "https://doi.org/10.1038/nrn1932"
-        read: []
-    recommended:
-      - type: ""
-        name: "Doeller et al. 2010"
-        title: "Evidence for grid cells in a human memory network"
-        journal: "Nature"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3173857/pdf/ukmss-36325.pdf"
-        read: []
-      - type: ""
-        name: "Blair & Sharp 1995"
-        title: "Anticipatory head direction signals in anterior thalamus: evidence for a thalamocortical circuit that integrates angular head motion to compute head direction"
-        journal: "Journal of Neuroscience"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6577663/pdf/jneuro_15_9_6260.pdf"
-        read: []
-      - type: ""
-        name: "Hartley et al. 2000"
-        title: "Modeling place fields in terms of the cortical inputs to the hippocampus"
-        journal: "Hippocampus"
-        url: "https://doi.org/10.1002/1098-1063(2000)10:4<369::aid-hipo3>3.0.co;2-0"
-        read: []
-      - type: ""
-        name: "Eichenbaum et al. 1999"
-        title: "The Hippocampus, Memory, and Place Cells: Is it spatial memory or a memory space?"
-        journal: "Neuron"
-        url: "https://www.cell.com/article/S0896627300807734/pdf"
-        read: []
-      - type: ""
-        name: "Solstad et al. 2008"
-        title: "Representation of Geometric Borders in the Entorhinal Cortex"
-        journal: "Science"
-        url: "https://doi.org/10.1126/science.1166466"
-        read: []
+        read:
+          - "Abstract"
+          - "The introduction and Box 1"
+          - "*Neural network models for path integration*, with Figures 1 and 2"
+    recommended: []
 
   # Week 3: Head direction cells
   "2027-01-21":
     slides: ""
     podcast: ""
     required:
+      # Doug made this required in su20.
       - type: experimental
-        name: "Peyrache et al. 2015"
-        title: "Internally organized mechanisms of the head direction sense"
+        name: "Valerio & Taube 2012"
+        title: "Path integration: how the head direction signal maintains and corrects spatial orientation"
         journal: "Nature Neuroscience"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4376557/pdf/nihms662316.pdf"
-        read: []
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3458173/pdf/nihms-400950.pdf"
+        read:
+          - "Abstract and introduction"
+          - "Results: from the start through *Is the cell's PFD reset after each foraging trip?*, with Figures 1, 2 and 3"
+          - "Discussion: the first paragraph"
+    recommended:
       - type: review
         name: "Taube 2007"
         title: "The Head Direction Signal: Origins and Sensory-Motor Integration"
         journal: "Annual Review of Neuroscience"
         url: "https://doi.org/10.1146/annurev.neuro.29.051605.112854"
         read: []
-      # required in su20, related in wi18
       - type: experimental
-        name: "Valerio & Taube 2012"
-        title: "Path integration: how the head direction signal maintains and corrects spatial orientation"
+        name: "Peyrache et al. 2015"
+        title: "Internally organized mechanisms of the head direction sense"
         journal: "Nature Neuroscience"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3458173/pdf/nihms-400950.pdf"
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4376557/pdf/nihms662316.pdf"
         read: []
-    recommended: []
 
   # Week 4: Grid cells
   "2027-01-26":
@@ -197,13 +173,17 @@ days:
         title: "Microstructure of a spatial map in the entorhinal cortex"
         journal: "Nature"
         url: "https://doi.org/10.1038/nature03721"
-        read: []
+        read: The whole paper. Figure 2 shows that neighboring grid cells have the same spacing, and that the spacing grows from the top of the entorhinal cortex to the bottom.
       - type: review
         name: "Derdikman & Moser 2010"
         title: "A manifold of spatial maps in the brain"
         journal: "Trends in Cognitive Sciences"
         url: "https://doi.org/10.1016/j.tics.2010.09.004"
-        read: []
+        read:
+          - "*Spatial maps in the brain* through *Relation between entorhinal and hippocampal maps*, with Figure 1 and Box 3"
+          - "*The manifold of entorhinal and hippocampal maps*, with Figure 2"
+          - "*Dynamic maps*: the first paragraph"
+          - "*Concluding remarks*"
     recommended: []
 
   # Week 4: Object-centered space
@@ -211,26 +191,17 @@ days:
     slides: ""
     podcast: ""
     required:
-      # low-confidence match for Doug's "Freedman and Assad - task rules define reference frame in LIP": check; alternative: Assad & Maunsell 1995 Nature
-      - type: experimental
-        name: "Freedman & Assad 2006"
-        title: "Experience-dependent representation of visual categories in parietal cortex"
-        journal: "Nature"
-        url: "https://doi.org/10.1038/nature05078"
-        read: []
       - type: review
         name: "Olson 2003"
         title: "Brain representation of object-centered space in monkeys and humans"
         journal: "Annual Review of Neuroscience"
         url: "https://doi.org/10.1146/annurev.neuro.26.041002.131405"
-        read: []
+        read:
+          - "Abstract and Introduction"
+          - "*Object-Centered Spatial Selectivity in the SEF*, with Figures 1, 3 and 4"
+          - "*Object-Centered Neglect*, *Possible Mechanisms of Object-Centered Neglect* and *Object-Aligned Neglect*, with Figures 6 and 7"
+          - "Conclusion"
     recommended:
-      - type: ""
-        name: "Froehler & Duffy 2002"
-        title: "Cortical Neurons Encoding Path and Place: Where You Go Is Where You Are"
-        journal: "Science"
-        url: "https://doi.org/10.1126/science.1067426"
-        read: []
       - type: ""
         name: "Nitz 2006"
         title: "Tracking Route Progression in the Posterior Parietal Cortex"
@@ -238,29 +209,10 @@ days:
         url: "https://www.cell.com/article/S0896627306001279/pdf"
         read: []
       - type: ""
-        name: "Pouget & Sejnowski 2001"
-        title: "Simulating a lesion in a basis function model of spatial representations: Comparison with hemineglect."
-        journal: "Psychological Review"
-        url: "https://doi.org/10.1037/0033-295x.108.3.653"
-        read: []
-      - type: ""
         name: "Denève & Pouget 2003"
         title: "Basis Functions for Object-Centered Representations"
         journal: "Neuron"
         url: "https://www.cell.com/article/S0896627302011844/pdf"
-        read: []
-      - type: ""
-        name: "Brozović et al. 2007"
-        title: "Gain Mechanisms for Contextually Guided Visuomotor Transformations"
-        journal: "Journal of Neuroscience"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6673148/pdf/zns10588.pdf"
-        read: []
-      # low-confidence match for Doug's "Pasupathy and Connor - 'parts' of objects in area V4": check; alternative: Pasupathy & Connor 2002 Nat Neurosci
-      - type: ""
-        name: "Pasupathy & Connor 2001"
-        title: "Shape Representation in Area V4: Position-Specific Tuning for Boundary Conformation"
-        journal: "Journal of Neurophysiology"
-        url: "https://doi.org/10.1152/jn.2001.86.5.2505"
         read: []
 
   "2027-02-02": { slides: "", podcast: "" }     # Week 5: Midterm review
@@ -271,20 +223,25 @@ days:
     slides: ""
     podcast: ""
     required:
-      # medium-confidence match for Doug's "Crowe, Averbeck, Chafee - object centered activity dynamics": check; alternative: Crowe, Averbeck & Chafee 2010 J Neurosci
+      # Not sure this is the Crowe paper Doug meant ("Crowe, Averbeck, Chafee - object centered activity dynamics").
+      # Crowe, Averbeck & Chafee 2010, J Neurosci (PMC3020896), fits his label too. Ask Doug.
       - type: experimental
         name: "Crowe et al. 2008"
         title: "Neural Ensemble Decoding Reveals a Correlate of Viewer- to Object-Centered Spatial Transformation in Monkey Parietal Cortex"
         journal: "Journal of Neuroscience"
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3844802/pdf/zns5218.pdf"
-        read: []
+        read:
+          - "Abstract and Introduction"
+          - "Materials and Methods: *Object construction task*, and Figure 1"
+          - "Results: the opening paragraphs and *Temporal order of spatial representation*, with Figures 3 and 4"
+          - "Discussion: the first paragraph"
+    recommended:
       - type: review
         name: "Johnson & Redish 2007"
         title: "Neural Ensembles in CA3 Transiently Encode Paths Forward of the Animal at a Decision Point"
         journal: "Journal of Neuroscience"
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6673267/pdf/zns12176.pdf"
         read: []
-    recommended: []
 
   # Week 6: Numerosity
   "2027-02-11":
@@ -296,13 +253,17 @@ days:
         title: "Temporal and Spatial Enumeration Processes in the Primate Parietal Cortex"
         journal: "Science"
         url: "https://doi.org/10.1126/science.1130308"
-        read: []
+        read: The whole paper. Figure 4 shows a neuron that holds the number 3 in memory, whether the dots came one at a time or all at once.
       - type: review
         name: "Núñez 2017"
         title: "Is There Really an Evolved Capacity for Number?"
         journal: "Trends in Cognitive Sciences"
         url: "https://doi.org/10.1016/j.tics.2017.03.005"
-        read: []
+        read:
+          - "Abstract"
+          - "*Overinterpretation of Animal Data*, and Box 2"
+          - "*Towards an Alternative Proposal*, and Figure 2"
+          - "*Concluding Remarks and Future Perspectives*"
     recommended: []
 
   # Week 7: Phase precession and theta waves
@@ -315,39 +276,21 @@ days:
         title: "Phase relationship between hippocampal place units and the EEG theta rhythm"
         journal: "Hippocampus"
         url: "https://doi.org/10.1002/hipo.450030307"
-        read: []
+        read:
+          - "Abstract"
+          - "Results: *Phase correlate of the place cells*, and Figures 5, 6 and 7"
+          - "Discussion: *Mechanism underlying the phase shift*, and Figure 10"
       - type: review
         name: "Fernández-Ruiz et al. 2017"
         title: "Entorhinal-CA3 Dual-Input Control of Spike Timing in the Hippocampus by Theta-Gamma Coupling"
         journal: "Neuron"
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5373668/pdf/nihms851712.pdf"
-        read: []
-    recommended:
-      - type: ""
-        name: "Robbe et al. 2006"
-        title: "Cannabinoids reveal importance of spike timing coordination in hippocampal function"
-        journal: "Nature Neuroscience"
-        url: "https://doi.org/10.1038/nn1801"
-        read: []
-      - type: ""
-        name: "Harvey et al. 2009"
-        title: "Intracellular dynamics of hippocampal place cells during virtual navigation"
-        journal: "Nature"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2771429/pdf/nihms146109.pdf"
-        read: []
-      - type: ""
-        name: "Lubenov & Siapas 2009"
-        title: "Hippocampal theta oscillations are travelling waves"
-        journal: "Nature"
-        url: "https://authors.library.caltech.edu/14755/1/Lubenov2009p4508Nature.pdf"
-        read: []
-      # medium-confidence match for Doug's "Yamaguchi - phase precession review": check
-      - type: ""
-        name: "Yamaguchi et al. 2007"
-        title: "A unified view of theta-phase coding in the entorhinal–hippocampal system"
-        journal: "Current Opinion in Neurobiology"
-        url: "https://doi.org/10.1016/j.conb.2007.03.007"
-        read: []
+        read:
+          - "Summary"
+          - "Introduction: the last paragraph, and Figure 1"
+          - "Results: *Phase segregation of driving inputs determines theta phase-precession*, and Figure 2"
+          - "Discussion: the first paragraph"
+    recommended: []
 
   # Week 7: Models of phase precession
   "2027-02-18":
@@ -355,18 +298,24 @@ days:
     podcast: ""
     required:
       - type: experimental
-        name: "Kjelstrup et al. 2008"
-        title: "Finite Scale of Spatial Representation in the Hippocampus"
-        journal: "Science"
-        url: "https://doi.org/10.1126/science.1157086"
-        read: []
+        name: "Harvey et al. 2009"
+        title: "Intracellular dynamics of hippocampal place cells during virtual navigation"
+        journal: "Nature"
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2771429/pdf/nihms146109.pdf"
+        read: The whole paper. Figure 1 shows what each model of phase precession predicts inside a place cell.
+    recommended:
       - type: review
         name: "Maurer & McNaughton 2007"
         title: "Network and intrinsic cellular mechanisms underlying theta phase precession of hippocampal neurons"
         journal: "Trends in Neurosciences"
         url: "https://doi.org/10.1016/j.tins.2007.05.002"
         read: []
-    recommended: []
+      - type: experimental
+        name: "Kjelstrup et al. 2008"
+        title: "Finite Scale of Spatial Representation in the Hippocampus"
+        journal: "Science"
+        url: "https://doi.org/10.1126/science.1157086"
+        read: []
 
   # Week 8: Interval timing
   "2027-02-23":
@@ -378,66 +327,17 @@ days:
         title: "Neural dynamics of in vitro cortical networks reflects experienced temporal patterns"
         journal: "Nature Neuroscience"
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2910842/pdf/nihms-206669.pdf"
-        read: []
-      # medium-confidence match for Doug's "Meck - interval timing in corticostriatal circuits": check; alternative: Coull, Cheng & Meck 2011 Neuropsychopharmacology
+        read: The whole paper. Figure 2 shows the key result. A single pulse sets off later activity in the slice, and when that activity comes depends on the interval the slice was trained with.
+    recommended:
+      # Not sure this is the Meck paper Doug meant ("Meck - interval timing in corticostriatal circuits").
+      # Coull, Cheng & Meck 2011, Neuropsychopharmacology, is the other candidate. Ask Doug.
       - type: review
         name: "Meck et al. 2008"
         title: "Cortico-striatal representation of time in animals and humans"
         journal: "Current Opinion in Neurobiology"
         url: "https://doi.org/10.1016/j.conb.2008.08.002"
         read: []
-    recommended:
-      - type: ""
-        name: "Jin et al. 2009"
-        title: "Neural representation of time in cortico-basal ganglia circuits"
-        journal: "Proceedings of the National Academy of Sciences"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2776432/pdf/zpq19156.pdf"
-        read: []
-      # Doug's "Nitz - cerebellar pacemakers" (wi18) is not identified yet: ask Doug
-      - type: ""
-        name: "Averbeck et al. 2002"
-        title: "Parallel processing of serial movements in prefrontal cortex"
-        journal: "Proceedings of the National Academy of Sciences"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC130605/pdf/pq2002013172.pdf"
-        read: []
-      # medium-confidence match for Doug's "Oshio - PFC neurons and duration": check; alternative: Oshio 2011 Front Integr Neurosci
-      - type: ""
-        name: "Chiba et al. 2008"
-        title: "Striatal neurons encoded temporal information in duration discrimination task"
-        journal: "Experimental Brain Research"
-        url: "https://doi.org/10.1007/s00221-008-1347-3"
-        read: []
-      - type: ""
-        name: "Leon & Shadlen 2003"
-        title: "Representation of Time by Neurons in the Posterior Parietal Cortex of the Macaque"
-        journal: "Neuron"
-        url: "https://www.cell.com/article/S0896627303001855/pdf"
-        read: []
-      - type: ""
-        name: "Matell & Meck 2004"
-        title: "Cortico-striatal circuits and interval timing: coincidence detection of oscillatory processes"
-        journal: "Cognitive Brain Research"
-        url: "https://doi.org/10.1016/j.cogbrainres.2004.06.012"
-        read: []
-      # low-confidence match for Doug's "Tanji - premotor binary coding of sequence": check; alternative: Shima & Tanji 2000 J Neurophysiol
-      - type: ""
-        name: "Tanji & Shima 1994"
-        title: "Role for supplementary motor area cells in planning several movements ahead"
-        journal: "Nature"
-        url: "https://doi.org/10.1038/371413a0"
-        read: []
-      - type: ""
-        name: "Genovesio et al. 2006"
-        title: "Neuronal Activity Related to Elapsed Time in Prefrontal Cortex"
-        journal: "Journal of Neurophysiology"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1475947/pdf/nihms-10358.pdf"
-        read: []
-      - type: ""
-        name: "Seidemann et al. 1996"
-        title: "Simultaneously recorded single units in the frontal cortex go through sequences of discrete and stable states in monkeys performing a delayed localization task"
-        journal: "Journal of Neuroscience"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6578656/pdf/jneuro_16_2_752.pdf"
-        read: []
+      # Doug's wi18 syllabus also lists "Nitz - cerebellar pacemakers". We haven't found it yet, so ask Doug.
 
   # Week 8: Sequences
   "2027-02-25":
@@ -449,51 +349,23 @@ days:
         title: "Internally Generated Cell Assembly Sequences in the Rat Hippocampus"
         journal: "Science"
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2570043/pdf/nihms-66830.pdf"
-        read: []
+        read:
+          - "Abstract"
+          - "*Internally generated cell assembly sequences*: the first three paragraphs, and Figure 1"
+          - "*Body cues are not sufficient to generate assembly sequences*, and Figure 3A"
+          - "*Assembly sequences depend on memory load*, and Figures 4 and 5"
       - type: review
         name: "Foster & Knierim 2012"
         title: "Sequence learning and the role of the hippocampus in rodent navigation"
         journal: "Current Opinion in Neurobiology"
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3338858/pdf/nihms-346050_Revised.pdf"
-        read: []
+        read:
+          - "Abstract and Introduction"
+          - "*Evidence for encoding and expression of spatial sequences during active movement*, and Figure 1"
+          - "*Expression of entire navigational sequences during navigation tasks*"
+          - "Conclusions"
     recommended:
-      - type: ""
-        name: "Averbeck et al. 2002"
-        title: "Parallel processing of serial movements in prefrontal cortex"
-        journal: "Proceedings of the National Academy of Sciences"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC130605/pdf/pq2002013172.pdf"
-        read: []
-      - type: ""
-        name: "Fujii & Graybiel 2003"
-        title: "Representation of Action Sequence Boundaries by Macaque Prefrontal Cortical Neurons"
-        journal: "Science"
-        url: "https://doi.org/10.1126/science.1086872"
-        read: []
-      - type: ""
-        name: "Averbeck & Lee 2007"
-        title: "Prefrontal Neural Correlates of Memory for Sequences"
-        journal: "Journal of Neuroscience"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6673483/pdf/zns2204.pdf"
-        read: []
-      - type: ""
-        name: "Ferbinteanu & Shapiro 2003"
-        title: "Prospective and Retrospective Memory Coding in the Hippocampus"
-        journal: "Neuron"
-        url: "https://www.cell.com/article/S0896627303007529/pdf"
-        read: []
-      - type: ""
-        name: "Graybiel 2000"
-        title: "The basal ganglia"
-        journal: "Current Biology"
-        url: "https://www.cell.com/article/S0960982200005935/pdf"
-        read: []
-      - type: ""
-        name: "Chiba et al. 1997"
-        title: "Memory for temporal order of new and familiar spatial location sequences: role of the medial prefrontal cortex."
-        journal: "Learning & Memory"
-        url: "https://learnmem.cshlp.org/content/4/4/311.full.pdf"
-        read: []
-      - type: ""
+      - type: experimental
         name: "Nitz 2011"
         title: "Path shape impacts the extent of CA1 pattern recurrence both within and across environments"
         journal: "Journal of Neurophysiology"
@@ -510,7 +382,12 @@ days:
         title: "Feature- and Order-Based Timing Representations in the Frontal Cortex"
         journal: "Neuron"
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2803114/pdf/nihms131147.pdf"
-        read: []
+        read:
+          - "Summary"
+          - "Results: *Behavior*, and Figure 1"
+          - "Results: *Encoding S1 duration*, and Figure 2"
+          - "Results: *Analysis of variance*, under *Encoding relative duration*, and Figure 4"
+          - "Discussion: the first four paragraphs, and Figure 7"
       - type: review
         name: "Mita et al. 2009"
         title: "Interval time coding by neurons in the presupplementary and supplementary motor areas"
@@ -518,25 +395,18 @@ days:
         url: "https://doi.org/10.1038/nn.2272"
         read: []
     recommended:
-      - type: ""
+      # This was on the week 8 interval timing day. It fits prefrontal timing better.
+      - type: experimental
+        name: "Genovesio et al. 2006"
+        title: "Neuronal Activity Related to Elapsed Time in Prefrontal Cortex"
+        journal: "Journal of Neurophysiology"
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1475947/pdf/nihms-10358.pdf"
+        read: []
+      - type: experimental
         name: "Ghose & Maunsell 2002"
         title: "Attentional modulation in visual cortex depends on task timing"
         journal: "Nature"
         url: "https://doi.org/10.1038/nature01057"
-        read: []
-      # medium-confidence match for Doug's "Shadlen - time bounded information": check; alternative: Janssen & Shadlen 2005 Nat Neurosci (hazard rate in LIP)
-      - type: ""
-        name: "Kiani et al. 2008"
-        title: "Bounded Integration in Parietal Cortex Underlies Decisions Even When Viewing Duration Is Dictated by the Environment"
-        journal: "Journal of Neuroscience"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6670720/pdf/zns3017.pdf"
-        read: []
-      # medium-confidence match for Doug's "Deweese - reliability in auditory processing": check
-      - type: ""
-        name: "DeWeese et al. 2003"
-        title: "Binary Spiking in Auditory Cortex"
-        journal: "Journal of Neuroscience"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6740590/pdf/0237940.pdf"
         read: []
 
   # Week 9: Dopamine and time
@@ -549,7 +419,7 @@ days:
         title: "Optogenetic Stimulation of Frontal D1 Neurons Compensates for Impaired Temporal Control of Action in Dopamine-Depleted Mice"
         journal: "Current Biology"
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5225083/pdf/nihms836097.pdf"
-        read: []
+        read: The whole paper. Figure 5 is the key result. In mice that have lost midbrain dopamine, driving frontal D1 neurons at 2 Hz improves their timing, but 20 Hz does not.
     recommended: []
 
   "2027-03-09": { slides: "", podcast: "" }     # Week 10: Final review
