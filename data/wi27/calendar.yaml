@@ -47,7 +47,7 @@
   release: "2027-02-07"
   days:
     - { date: "2027-02-09", type: lecture, title: "Object-based mapping" }
-    - { date: "2027-02-11", type: lecture, title: "Numerosity", demo: number-neurons }
+    - { date: "2027-02-11", type: lecture, title: "Numerosity" }
 
 - week: 7
   release: "2027-02-14"
