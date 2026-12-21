@@ -1,8 +1,8 @@
-{{- /* One demo. The page bundle content/demos/<slug>/ holds everything that changes:
-       index.md (text, defaults, sliders, presets, run sheet) and demo.ts (the simulation). */ -}}
+{{- /* The page for one demo. Everything specific to a demo is in its page bundle, content/demos/<slug>/.
+       index.md has the text, defaults, sliders, presets and run sheet, and demo.ts has the simulation. */ -}}
 
 {{ define "head" }}
-{{- /* Presenter mode before first paint, so the site chrome never flashes on the projector. */}}
+{{- /* Turn on presenter mode before the first paint so the sidebar and top bar don't flash on the projector. */}}
 <script>if (new URLSearchParams(location.search).get("present") === "1") document.documentElement.dataset.present = "true";</script>
 {{ end }}
 

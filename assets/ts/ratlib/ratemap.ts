@@ -1,6 +1,6 @@
-// Rate maps: how fast a cell fires in each part of the box.
-// Split the box into bins, add up time spent (occupancy) and spikes in each bin, smooth both
-// a little, then divide. Bins the rat never visited stay NaN (drawn as blank).
+// A rate map shows how fast a cell fires in each part of the box. The box is split into bins, and
+// each bin adds up the time the rat spent there, called occupancy, and the spikes. Both are smoothed
+// a little and then divided. Bins the rat never visited stay NaN and are drawn blank.
 
 import type { Arena } from "./arena";
 
@@ -8,7 +8,7 @@ export class RateMap {
   readonly bins: number;
   /** Seconds spent in each bin. */
   readonly occupancy: Float64Array;
-  /** Spike counts: cell c, bin b at [c * bins * bins + b]. */
+  /** Spike counts. Cell c, bin b is at [c * bins * bins + b]. */
   readonly spikes: Float64Array;
   private readonly arena: Arena;
 
@@ -19,7 +19,7 @@ export class RateMap {
     this.spikes = new Float64Array(nCells * bins * bins);
   }
 
-  /** Index of the bin under (x, y); row 0 is the bottom of the box. */
+  /** Index of the bin under (x, y). Row 0 is the bottom of the box. */
   binAt(x: number, y: number): number {
     const n = this.bins;
     const col = Math.min(n - 1, Math.max(0, Math.floor((x / this.arena.width) * n)));
@@ -27,7 +27,7 @@ export class RateMap {
     return row * n + col;
   }
 
-  /** Records dt seconds at (x, y) and which cells spiked meanwhile. */
+  /** Records dt seconds spent at (x, y) and which cells spiked during that time. */
   add(x: number, y: number, dt: number, spiked: Uint8Array): void {
     const b = this.binAt(x, y);
     const size = this.bins * this.bins;
@@ -37,7 +37,7 @@ export class RateMap {
     }
   }
 
-  /** One cell's firing rate per bin, Hz, smoothed with a Gaussian `smooth` bins wide. */
+  /** One cell's firing rate in each bin in Hz, smoothed by a Gaussian whose standard deviation is `smooth` bins. */
   rates(cell: number, smooth = 1): Float64Array {
     const size = this.bins * this.bins;
     const spikes = this.spikes.subarray(cell * size, (cell + 1) * size);

@@ -1,23 +1,23 @@
-// The rat's path: a smooth random walk that turns away from walls.
-// Like RatInABox's Agent: speed and turning rate each drift randomly (Ornstein-Uhlenbeck),
-// and the rat steers away from a wall as it gets close. Simplified: speed is kept positive
-// by clamping instead of RatInABox's Rayleigh transform.
+// The rat's path, a smooth random walk that turns away from walls. As in RatInABox's Agent, speed
+// and turning rate each drift randomly as Ornstein-Uhlenbeck processes, and the rat steers away
+// from a wall as it gets close. RatInABox keeps speed positive with a Rayleigh transform, and this
+// simpler version clamps it instead.
 
 import { type Arena, wallsFrom } from "./arena";
 import type { Rng } from "./rng";
 
 export interface Motion {
-  /** Mean running speed, m/s (RatInABox speed_mean 0.08). */
+  /** Mean running speed in m/s. RatInABox's speed_mean defaults to 0.08. */
   speedMean: number;
-  /** How much the speed varies, m/s. */
+  /** How much the speed varies, in m/s. */
   speedStd: number;
-  /** How long a speed lasts, s (RatInABox speed_coherence_time 0.7). */
+  /** How long a speed lasts, in seconds. RatInABox's speed_coherence_time defaults to 0.7. */
   speedTau: number;
-  /** How hard it turns, rad/s (RatInABox rotational_velocity_std 120 deg/s). */
+  /** How hard the rat turns, in rad/s. RatInABox's rotational_velocity_std defaults to 120 deg/s. */
   turnStd: number;
-  /** How long a turn lasts, s (RatInABox rotational_velocity_coherence_time 0.08). */
+  /** How long a turn lasts, in seconds. RatInABox's rotational_velocity_coherence_time defaults to 0.08. */
   turnTau: number;
-  /** Start turning away this close to a wall, m (RatInABox wall_repel_distance 0.1). */
+  /** The rat starts turning away when it's this close to a wall, in meters. RatInABox's wall_repel_distance defaults to 0.1. */
   wallRange: number;
 }
 
@@ -33,14 +33,14 @@ export const defaultMotion: Motion = {
 export interface Rat {
   x: number;
   y: number;
-  /** Direction of travel, radians (0 = east, counter-clockwise). */
+  /** Direction of travel in radians. 0 points east, and angles increase counter-clockwise. */
   heading: number;
   speed: number;
-  /** Rotational velocity, rad/s. */
+  /** Rotational velocity in rad/s. */
   turn: number;
 }
 
-/** A rat at a random spot, facing a random way. */
+/** Puts a rat at a random spot, facing a random direction. */
 export function startRat(arena: Arena, motion: Motion, rng: Rng): Rat {
   const m = motion.wallRange;
   return {
@@ -52,12 +52,12 @@ export function startRat(arena: Arena, motion: Motion, rng: Rng): Rat {
   };
 }
 
-/** One Ornstein-Uhlenbeck step: drift back toward `mean` and add noise of size `std`. */
+/** One Ornstein-Uhlenbeck step, which drifts back toward `mean` and adds noise of size `std`. */
 function ou(x: number, mean: number, std: number, tau: number, dt: number, rng: Rng): number {
   return x + ((mean - x) * dt) / tau + std * Math.sqrt((2 * dt) / tau) * rng.normal();
 }
 
-/** How sharply the rat turns away from walls. 3 spreads its time evenly over the box. */
+/** How sharply the rat turns away from walls. A value of 3 spreads its time evenly over the box. */
 const WALL_TURN = 3;
 
 /** Moves the rat forward by dt seconds. */
@@ -66,13 +66,13 @@ export function stepRat(rat: Rat, arena: Arena, motion: Motion, rng: Rng, dt: nu
   rat.speed = Math.max(0.2 * motion.speedMean, ou(rat.speed, motion.speedMean, motion.speedStd, motion.speedTau, dt, rng));
   rat.heading += rat.turn * dt;
 
-  // Near a wall: turn back toward the middle the short way round, harder the closer it is
-  // and the more it faces the wall. Running alongside a wall still bends away from it.
+  // Near a wall, the rat turns back toward the middle the short way round. It turns harder the
+  // closer it is and the more it faces the wall, and it still bends away when running alongside one.
   for (const wall of wallsFrom(arena, rat.x, rat.y)) {
     if (wall.distance >= motion.wallRange) continue;
     const hx = Math.cos(rat.heading);
     const hy = Math.sin(rat.heading);
-    const facing = (1 - (hx * wall.nx + hy * wall.ny)) / 2; // 1 facing the wall, 0 facing away
+    const facing = (1 - (hx * wall.nx + hy * wall.ny)) / 2; // 1 when facing the wall, 0 when facing away
     const closeness = 1 - wall.distance / motion.wallRange;
     const side = hx * wall.ny - hy * wall.nx >= 0 ? 1 : -1;
     rat.heading += side * facing * closeness * (rat.speed / motion.wallRange) * WALL_TURN * dt;
@@ -83,7 +83,7 @@ export function stepRat(rat: Rat, arena: Arena, motion: Motion, rng: Rng, dt: nu
   bounce(rat, arena);
 }
 
-/** Backstop: if the rat still crosses a wall, reflect it back in. */
+/** If the rat still crosses a wall, this reflects it back inside. */
 function bounce(rat: Rat, arena: Arena): void {
   if (rat.x < 0) { rat.x = -rat.x; rat.heading = Math.PI - rat.heading; }
   if (rat.x > arena.width) { rat.x = 2 * arena.width - rat.x; rat.heading = Math.PI - rat.heading; }

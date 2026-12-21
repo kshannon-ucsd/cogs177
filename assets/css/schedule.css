@@ -1,33 +1,38 @@
-/* Styles for the home page: the welcome wave, the weeks and the days. Owned by that part of the site.
-   Layout and colours are Tailwind classes in layouts/_partials/schedule/; this file holds what
-   depends on state (posted vs not-yet-posted links, the current week), the wave, and print. */
+/* Styles for the home page only. Most of its layout and color is set with Tailwind classes in
+   layouts/_partials/schedule/. This file has the styles that depend on state, such as whether a link is
+   posted and which week is current, plus the waving hand and the print styles. */
 @layer components {
-  /* Day and notebook links: a blue chip once posted, a grey one with no href while links.yaml still has "". */
-  [data-schedule] a[data-link] {
-    @apply rounded-md bg-white px-2 py-1 text-xs font-semibold text-brand-700 ring-1 ring-brand-200 ring-inset hover:bg-brand-50;
+  /* The label at the start of each row: LEC 1, REVIEW, EXAM, LAB, REQUIRED or OPTIONAL. The templates add its colors.
+     On a phone it sits on its own line, above the text. */
+  [data-schedule] .chip {
+    @apply mt-px inline-block w-auto shrink-0 rounded-md px-2 py-0.5 text-center sm:w-20 sm:px-0 text-[0.6875rem] font-semibold tracking-wide uppercase;
   }
-  [data-schedule] a[data-link]:not([href]) {
-    @apply cursor-default bg-transparent text-slate-400 ring-slate-200 hover:bg-transparent;
-  }
-  /* A paper's PDF button, the same way: blue once its url is posted, grey with no href until then. */
-  [data-schedule] a[data-pdf] {
+  /* A class day's Slides, Podcast and Demo buttons and a paper's PDF button are blue once posted, and gray
+     with no href while links.yaml still has "". */
+  [data-schedule] a[data-pdf],
+  [data-schedule] a[data-link]:not([data-link="notebook"]) {
     @apply inline-flex shrink-0 items-center gap-1 rounded-md bg-white px-2 py-1 text-xs font-semibold text-brand-700 ring-1 ring-brand-200 ring-inset hover:bg-brand-50;
   }
-  [data-schedule] a[data-pdf]:not([href]) {
+  [data-schedule] a[data-pdf]:not([href]),
+  [data-schedule] a[data-link]:not([href]) {
     @apply cursor-default text-slate-400 ring-slate-200 hover:bg-transparent;
   }
-  [data-schedule] a[data-link="demo"],
+  /* On a phone, the PDF button sits at the right of the paper's chip. */
+  [data-schedule] a[data-pdf] {
+    @apply ml-auto sm:ml-0;
+  }
+  /* The notebook link in a week's LAB row is part of a sentence, so it's a plain link. */
   [data-schedule] a[data-link="notebook"] {
-    @apply bg-brand-600 text-white ring-brand-600 hover:bg-brand-700;
+    @apply font-semibold text-brand-700 underline decoration-brand-200 underline-offset-2 hover:text-brand-900 hover:decoration-brand-500;
   }
 
-  /* The current week, marked data-current="true" by assets/ts/jump.ts. */
+  /* assets/ts/jump.ts marks the current week with data-current="true". */
   [data-schedule] section[data-current="true"] {
     @apply border-brand-300 shadow-md ring-2 ring-brand-500;
   }
 }
 
-/* The waving hand from the COGS 9 site (https://jarv.is/notes/css-waving-hand-emoji/). */
+/* The waving hand, as on the COGS 9 site. See https://jarv.is/notes/css-waving-hand-emoji/. */
 .wave {
   display: inline-block;
   transform-origin: 70% 70%;
@@ -46,8 +51,8 @@
   .wave { animation: none; }
 }
 
-/* Print: black on white, no highlight, and keep each week on one page when it fits. */
-/* Outside any layer, so these beat the Tailwind classes in the templates. */
+/* When printing, use black on white, drop the current-week highlight, and keep each week on one page if it fits.
+   These rules are outside any layer so that they override the Tailwind classes in the templates. */
 @media print {
   [data-schedule] section[data-week] {
     break-inside: avoid;

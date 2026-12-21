@@ -1,18 +1,28 @@
-{{- /* One Student Lab notebook. Input: the calendar week whose `notebook:` names it.
-       "Open" (JupyterLite Notebook UI) and "Download .ipynb", or "Coming soon" until the file exists. */ -}}
+{{- /* One notebook card on the Student Lab page. Input: the calendar week whose `notebook:` names it.
+       The card has an Open button, which opens the notebook in JupyterLite, and a Download .ipynb button.
+       It says "Coming soon" until the file is in notebooks/. If the week has `notebook_wip: true` in
+       calendar.yaml, the title says WIP and both buttons are turned off. */ -}}
 {{- $w := . -}}
 {{- $slug := string $w.notebook -}}
 {{- $file := printf "%s.ipynb" $slug -}}
 {{- $ready := fileExists (printf "notebooks/%s" $file) -}}
+{{- $wip := $w.notebook_wip -}}
 {{- if not $ready }}{{ warnf "calendar.yaml week %v uses notebook %q, but notebooks/%s does not exist yet" $w.week $slug $file }}{{ end -}}
 <div id="nb-{{ $slug }}" data-notebook-card="{{ $slug }}"
      class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 p-4">
   <div>
-    <h3 class="text-lg font-semibold text-brand-950">{{ replaceRE `^\d+-` "" $slug | humanize }}</h3>
+    <h3 class="text-lg font-semibold text-brand-950">{{ if $wip }}WIP -- {{ end }}{{ replaceRE `^\d+-` "" $slug | humanize }}{{ if $wip }} -- WIP{{ end }}</h3>
     <p class="text-sm text-slate-600">Week {{ $w.week }}</p>
   </div>
   {{- if not $ready }}
   <p class="text-sm text-slate-500">Coming soon</p>
+  {{- else if $wip }}
+  <div class="flex flex-wrap gap-2">
+    <span data-action="open" data-notebook="{{ $slug }}" aria-disabled="true"
+          class="cursor-not-allowed rounded bg-slate-300 px-4 py-2 text-sm font-semibold text-white">Open</span>
+    <span data-action="download" data-notebook="{{ $slug }}" aria-disabled="true"
+          class="cursor-not-allowed rounded border border-slate-200 px-4 py-2 text-sm font-medium text-slate-400">Download .ipynb</span>
+  </div>
   {{- else }}
   <div class="flex flex-wrap gap-2">
     <a data-action="open" data-notebook="{{ $slug }}" href="{{ "lab/notebooks/index.html" | relURL }}?path={{ $file }}" target="_blank" rel="noopener"

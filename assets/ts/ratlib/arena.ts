@@ -1,13 +1,13 @@
-// The environment: a square box with four walls. Units are metres, origin bottom-left, y up
-// (the same as RatInABox's default 1 m x 1 m Environment).
-// Later: a rectangle you can stretch (grid-cell demo) or walls inside the box go here.
+// The box the rat runs in, with four walls. Units are meters, with the origin at the bottom left and
+// y pointing up, the same as RatInABox's default 1 m x 1 m Environment.
+// A stretchable rectangle for the grid-cell demo, or walls inside the box, would be added here.
 
 export interface Arena {
   width: number;
   height: number;
 }
 
-/** A wall seen from a point: how far away it is, and its normal pointing into the box. */
+/** How far a wall is from a point, and the wall's normal, which points into the box. */
 export interface WallView {
   distance: number;
   nx: number;

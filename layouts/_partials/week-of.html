@@ -1,5 +1,5 @@
-{{- /* Finds the calendar week that uses a demo or notebook. Input: dict "demo" <slug> or dict "notebook" <slug>.
-       Returns that week, or nil when nothing in the calendar uses it. */ -}}
+{{- /* Returns the calendar week that uses a demo or notebook, or false if no week uses it.
+       Input: dict "demo" <slug> or dict "notebook" <slug>. */ -}}
 {{- $found := false -}}
 {{- range (partial "term.html" .).calendar -}}
   {{- $w := . -}}

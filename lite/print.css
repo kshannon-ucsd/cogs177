@@ -1,6 +1,6 @@
-/* Print the whole notebook (Ctrl+P or Cmd+P, then Save as PDF). build-lab.sh links this from the Notebook page.
-   On screen, Jupyter lays the page out in fixed-height boxes that scroll, so the browser would print only what
-   fits on the screen. When printing, let every box grow to fit its content, and hide the menus and toolbars. */
+/* Lets students print the whole notebook with Ctrl+P or Cmd+P and Save as PDF. scripts/build-lab.sh links this file
+   from the Notebook page. On screen, Jupyter puts the page in fixed-height boxes that scroll, so the browser would
+   print only what fits on the screen. When printing, every box grows to fit its content and the menus and toolbars are hidden. */
 @media print {
   html, body { height: auto !important; overflow: visible !important; }
 
@@ -18,4 +18,10 @@
   #jp-left-stack, #jp-right-stack, #jp-down-stack, .lm-SplitPanel-handle, .jp-Notification-Status {
     display: none !important;
   }
+
+  /* Keep each code cell, figure and table on one page, keep each heading with what follows it, and shrink figures
+     to fit the page. Text cells are allowed to split so that a long one doesn't leave a blank page before it. */
+  .jp-CodeCell .jp-InputArea, .jp-OutputArea-child, table { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  .jp-OutputArea-output img { max-width: 100% !important; height: auto !important; }
 }

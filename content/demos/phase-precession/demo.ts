@@ -1,24 +1,24 @@
-// Rat on a track: phase precession. A rat runs laps of a track through one or more place
-// fields while the hippocampus's theta rhythm ticks along. Each cell fires at an earlier theta
-// phase the farther the rat is through its field. Left: the track, the theta wave and the
-// spikes as they happen. Right: every spike's phase against where the rat was, which builds up
-// the diagonal band O'Keefe & Recce (1993) found. The numbers live in index.md.
+// The phase precession demo. A rat runs laps of a track through one or more place fields while the
+// hippocampal theta rhythm keeps going. Each cell fires at an earlier theta phase the farther the rat
+// is through its field. The left canvas shows the track, the theta wave and the spikes as they
+// happen. The right canvas plots each spike's theta phase against where the rat was, which builds up
+// the diagonal band O'Keefe & Recce (1993) found. Defaults, sliders and presets are set in index.md.
 
 import { colors, makeRng, runDemo, seedFrom, squareBox, viewFor, type Canvases, type Params, type Sim } from "ts/ratlib";
 
-const DT = 0.001; // s per step: an 8 Hz cycle is 125 steps, so spike phases come out smooth
-const WINDOW = 1.25; // s of theta rhythm shown on the left, newest at the right
-const HIST = 2048; // steps of theta kept for drawing (more than WINDOW / DT)
+const DT = 0.001; // seconds per step. An 8 Hz cycle is 125 steps, so spike phases come out smooth.
+const WINDOW = 1.25; // seconds of theta shown on the left, with the newest at the right
+const HIST = 2048; // steps of theta kept for drawing. This must be more than WINDOW / DT.
 const CAP = 8000; // spikes kept for the plots
-const TRACK = 100; // cm, one lap
-const KAPPA = 3; // how tightly spikes lock to the preferred phase (von Mises concentration)
+const TRACK = 100; // length of one lap in cm
+const KAPPA = 3; // von Mises concentration, which sets how tightly spikes lock to the preferred phase
 const TAU = 2 * Math.PI;
-const UNIT = squareBox(1); // viewFor sizes and clears a canvas; we draw in CSS pixels
+const UNIT = squareBox(1); // only passed to viewFor so it sizes and clears the canvas. This demo draws in CSS pixels.
 const CELL_COLORS = [colors.spike, "#d97706", "#16a34a", "#0891b2", "#7c3aed", "#db2777"];
 const SLATE = { 100: "#f1f5f9", 200: "#e2e8f0", 300: "#cbd5e1", 400: "#94a3b8", 500: "#64748b", 600: "#475569" };
 
-// Average of exp(KAPPA (cos - 1)) over a cycle, I0(KAPPA) e^-KAPPA. Dividing by it means phase
-// locking only moves spikes around within each cycle; it doesn't change how many there are.
+// The average of exp(KAPPA (cos - 1)) over a cycle, which is I0(KAPPA) e^-KAPPA. Dividing by it means
+// phase locking only moves spikes around within each cycle and doesn't change how many there are.
 let i0 = 0;
 for (let m = 0, term = 1; m < 30; m++, term *= (KAPPA / 2) ** 2 / (m * m)) i0 += term;
 const LOCK_MEAN = i0 * Math.exp(-KAPPA);
@@ -43,7 +43,7 @@ function line(ctx: Ctx, color: string, width: number, ax: number, ay: number, bx
   ctx.stroke();
 }
 
-/** Fills the current path see-through. */
+/** Fills the current path with a see-through color. */
 function shade(ctx: Ctx, color: string, alpha: number) {
   ctx.fillStyle = color;
   ctx.globalAlpha = alpha;
@@ -55,17 +55,17 @@ function makeSim(p: Params, canvases: Canvases): Sim {
   const { field_length: len = 40, n_cells = 1, max_rate = 25, seed = 177 } = p;
   let { speed = 30, theta_freq: freq = 8, precession: advance = 300 } = p;
 
-  // Fields of equal length around the middle of the track, a third of a field apart, so the rat
-  // is in up to three at once.
+  // The fields are all the same length and centerd on the middle of the track. They're a third of a
+  // field apart, or closer if they wouldn't fit, so the rat can be in up to three at once.
   const n = Math.max(1, Math.min(CELL_COLORS.length, Math.round(n_cells)));
   const sigma = len / 5; // the field's edges are 2.5 standard deviations out
   const spacing = n > 1 ? Math.min(len / 3, (TRACK - len) / (n - 1)) : 0;
   const centres = Array.from({ length: n }, (_, i) => TRACK / 2 + (i - (n - 1) / 2) * spacing);
-  const peakRate = max_rate / LOCK_MEAN; // the most a cell fires: mid-field, at its phase
+  const peakRate = max_rate / LOCK_MEAN; // the highest rate a cell reaches, mid-field at its preferred phase
   const rng = makeRng(seedFrom(seed, 1));
 
   let x = Math.max(0, centres[0] - len / 2 - 10); // start just before the first field
-  let [lap, t, theta, cycle, steps, count] = [1, 0, 0, 0, 0, 0]; // theta in radians, 0 = trough
+  let [lap, t, theta, cycle, steps, count] = [1, 0, 0, 0, 0, 0]; // theta is in radians, with 0 at the trough
   const histTheta = new Float32Array(HIST);
   const histCycle = new Int32Array(HIST);
   const histRate = new Float32Array(HIST * n); // each cell's firing rate, for the shading
@@ -81,7 +81,8 @@ function makeSim(p: Params, canvases: Canvases): Sim {
     const [x0, x1] = [fs * 1.2, W - fs * 1.2];
     const tx = (pos: number) => x0 + (pos / TRACK) * (x1 - x0);
 
-    // The track, each field as a bump (higher = fires faster), this lap's spikes and the rat.
+    // Draw the track, each field as a bump that's taller where the cell fires faster, this lap's
+    // spikes, and the rat.
     const trackY = H * 0.25;
     label(ctx, "Track: the rat runs laps →", x0, fs * 1.3, fs);
     for (let c = 0; c < n; c++) {
@@ -109,7 +110,8 @@ function makeSim(p: Params, canvases: Canvases): Sim {
     ctx.arc(tx(x), trackY, fs * 0.5, 0, TAU);
     ctx.fill();
 
-    // The last WINDOW seconds of theta, one stripe per cycle (trough to trough), and the spikes.
+    // Draw the last WINDOW seconds of theta. Every other cycle is shaded from trough to trough so the
+    // cycles are easy to tell apart.
     const [wTop, wBot, rTop, rBot] = [H * 0.42, H * 0.58, H * 0.66, H * 0.88];
     const [mid, amp, rowH] = [(wTop + wBot) / 2, (wBot - wTop) / 2, (rBot - rTop) / n];
     const indexAt = (px: number) => steps - 1 - Math.round(((x1 - px) / (x1 - x0)) * (WINDOW / DT));
@@ -131,8 +133,9 @@ function makeSim(p: Params, canvases: Canvases): Sim {
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // Under the wave, a row per cell: its firing rate shaded (a bump in each cycle, sliding
-    // earlier cycle by cycle) and its spikes as ticks. The spikes are dots on the wave too.
+    // Under the wave, each cell gets a row with its firing rate shaded and its spikes as ticks. The
+    // rate has a bump in each cycle that slides earlier from one cycle to the next. Each spike is
+    // also drawn as a dot on the wave.
     label(ctx, n > 1 ? "Spikes and firing rate, a row per cell" : "Spikes and firing rate", x0 + 2, rTop - fs * 0.35, fs * 0.9, "left", SLATE[500]);
     for (let c = 0; c < n; c++) {
       const base = rTop + (c + 0.95) * rowH;
@@ -167,7 +170,7 @@ function makeSim(p: Params, canvases: Canvases): Sim {
     const px = (pos: number) => left + (pos / TRACK) * (right - left);
     const py = (deg: number) => bottom - (deg / 360) * (bottom - top);
 
-    // Grid, axes, and each field's extent as a bar above the plot.
+    // Draw the grid and axes, and show each field's extent as a bar above the plot.
     for (let d = 90; d < 360; d += 90) line(ctx, SLATE[200], 1, left, py(d), right, py(d));
     for (let pos = 20; pos < TRACK; pos += 20) line(ctx, SLATE[200], 1, px(pos), top, px(pos), bottom);
     for (const d of [0, 180, 360]) label(ctx, `${d}°`, left - fs * 0.4, py(d), fs, "right", SLATE[500]);
@@ -188,7 +191,7 @@ function makeSim(p: Params, canvases: Canvases): Sim {
     }
     label(ctx, n > 1 ? "fields" : "field", left - fs * 0.4, fs * 0.65 + ((n - 1) * fs * 0.5) / 2, fs * 0.9, "right", SLATE[500]);
 
-    // Every spike: this lap's dark, earlier laps faint.
+    // Draw every spike, with this lap's dark and earlier laps' faint.
     const r = Math.max(2, Math.min(4, W * 0.0065));
     for (const now of [false, true]) {
       for (let c = 0; c < n; c++) {
@@ -203,9 +206,9 @@ function makeSim(p: Params, canvases: Canvases): Sim {
       }
     }
 
-    // Where the rat is now, and the frame.
+    // A dashed line where the rat is now, and the plot's frame.
     ctx.setLineDash([4, 4]);
-    line(ctx, "rgba(28, 57, 142, 0.5)", 1, px(x), top, px(x), bottom); // colors.brand, half see-through
+    line(ctx, "rgba(28, 57, 142, 0.5)", 1, px(x), top, px(x), bottom); // colors.brand at half opacity
     ctx.setLineDash([]);
     ctx.strokeStyle = SLATE[400];
     ctx.strokeRect(left, top, right - left, bottom - top);
@@ -215,7 +218,7 @@ function makeSim(p: Params, canvases: Canvases): Sim {
     step(dt) {
       t += dt;
       x += speed * dt;
-      if (x >= TRACK) [x, lap] = [x - TRACK, lap + 1]; // a loop: off the right end, back on at the left
+      if (x >= TRACK) [x, lap] = [x - TRACK, lap + 1]; // the track is a loop, so the rat leaves the right end and comes back on at the left
       theta += TAU * freq * dt;
       if (theta >= TAU) [theta, cycle] = [theta - TAU, cycle + 1];
       const slot = steps++ % HIST;
@@ -223,10 +226,10 @@ function makeSim(p: Params, canvases: Canvases): Sim {
       histCycle[slot] = cycle;
       for (let c = 0; c < n; c++) {
         const d = x - centres[c];
-        let rate = 0; // far outside the field: silent
+        let rate = 0; // silent when far outside the field
         if (Math.abs(d) < 0.75 * len) {
-          // A bump over the field, times a pull towards the preferred phase, which slides from
-          // late in the cycle (entering the field) to early (leaving it).
+          // The rate is a bump over the field times a pull toward the preferred phase. The preferred
+          // phase slides from late in the cycle as the rat enters the field to early as it leaves.
           const through = Math.min(1, Math.max(0, d / len + 0.5));
           const pref = ((180 + advance / 2 - advance * through) * Math.PI) / 180;
           rate = peakRate * Math.exp(-(d * d) / (2 * sigma * sigma)) * Math.exp(KAPPA * (Math.cos(theta - pref) - 1));
@@ -243,7 +246,7 @@ function makeSim(p: Params, canvases: Canvases): Sim {
       drawRight();
     },
 
-    // Speed, theta frequency and precession change live; field length starts over.
+    // Speed, theta frequency and precession update the running sim. Field length starts it over.
     setParam(name, value) {
       if (name === "speed") speed = value;
       else if (name === "theta_freq") freq = value;

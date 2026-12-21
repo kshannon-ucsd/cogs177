@@ -6,19 +6,19 @@
 /_build/
 /_test/
 
-# Tools (rebuilt from pixi.lock and package-lock.json)
+# Tools, which pixi and npm reinstall from pixi.lock and package-lock.json
 /.pixi/
 /node_modules/
 
-# Local notes, never published
+# Local notes that are never published
 /notes/
 
-# Old syllabus PDFs in the root: they hold personal contact details, so keep them out of this public repo
+# Old syllabus PDFs in the root folder have personal contact details, so keep them out of this public repo.
 /*.pdf
 
 .DS_Store
 
-# Claude Code agent worktrees (temporary)
+# Temporary Claude Code agent worktrees
 /.claude/worktrees/
 
 # Python caches

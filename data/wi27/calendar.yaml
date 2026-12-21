@@ -1,21 +1,25 @@
-# Winter 2027 schedule. Set once per term. No URLs here: every link lives in links.yaml.
+# The Winter 2027 schedule, set once per term. All links go in links.yaml, not here.
+# Every week is on the site all quarter and shows whatever it has. To hide a demo or a notebook until
+# it's ready, leave it out or comment out its line with #.
 #
-# Every week shows on the site all quarter, with whatever it has. To hold back a demo or a notebook, leave it
-# out (or comment the line out with #) until it's ready.
+# Each week has:
+#   release        the Sunday before the week starts. The site uses it for the week's dates and for
+#                  "Jump to this week".
+#   days           the class days. Each has a date, a type (lecture, review or exam), a title and, if
+#                  there is one, a demo, which is a folder name in content/demos/.
+#   notebook       optional. One Student Lab notebook, given as its file name in notebooks/ without .ipynb.
+#   notebook_wip   optional. Set it to true while the notebook is being written. The site then marks it
+#                  WIP and turns off Open and Download.
+# Write dates as quoted strings, "YYYY-MM-DD", and keep the class days in date order.
 #
-# `release` is the Sunday before the week starts: it sets the week's dates and "Jump to this week".
-# Each class day has a date, a type (lecture | review | exam), a title, and optionally a demo
-# (a folder name in content/demos/). A week can have one Student Lab notebook (a file name in
-# notebooks/, without .ipynb). Dates are quoted strings, YYYY-MM-DD, in order.
-#
-# Podcast links number the class days 1, 2, 3... in this order (see links.yaml). If a class is not
-# recorded, add `recorded: false` to that day so the days after it keep the right numbers.
+# The podcast links number the class days 1, 2, 3 and so on in this order. If a class isn't recorded,
+# add `recorded: false` to that day so the days after it keep the right numbers.
 
 - week: 1
   release: "2027-01-03"
   days:
     - { date: "2027-01-05", type: lecture, title: "Overview: space and time in the brain" }
-    - { date: "2027-01-07", type: lecture, title: "Parietal cortex: hemineglect", demo: neglect }
+    - { date: "2027-01-07", type: lecture, title: "Parietal cortex: hemineglect" }
 
 - week: 2
   release: "2027-01-10"
@@ -25,7 +29,6 @@
 
 - week: 3
   release: "2027-01-17"
-  notebook: place-cells
   days:
     - { date: "2027-01-19", type: lecture, title: "Place cells", demo: rat-in-a-box }
     - { date: "2027-01-21", type: lecture, title: "Head direction cells" }
@@ -38,6 +41,7 @@
 
 - week: 5
   release: "2027-01-31"
+  notebook: extra-credit-notebook-1
   days:
     - { date: "2027-02-02", type: review, title: "Midterm review" }
     - { date: "2027-02-04", type: exam, title: "Midterm" }
@@ -46,7 +50,7 @@
   release: "2027-02-07"
   days:
     - { date: "2027-02-09", type: lecture, title: "Object-based mapping" }
-    - { date: "2027-02-11", type: lecture, title: "Numerosity", demo: number-neurons }
+    - { date: "2027-02-11", type: lecture, title: "Numerosity" }
 
 - week: 7
   release: "2027-02-14"
@@ -58,16 +62,18 @@
   release: "2027-02-21"
   days:
     - { date: "2027-02-23", type: lecture, title: "Interval timing" }
-    - { date: "2027-02-25", type: lecture, title: "Sequences", demo: time-cells }
+    - { date: "2027-02-25", type: lecture, title: "Sequences" }
 
 - week: 9
   release: "2027-02-28"
   days:
     - { date: "2027-03-02", type: lecture, title: "Prefrontal time estimation" }
-    - { date: "2027-03-04", type: lecture, title: "Dopamine and time", demo: brain-clock }
+    - { date: "2027-03-04", type: lecture, title: "Dopamine and time" }
 
 - week: 10
   release: "2027-03-07"
+  notebook: extra-credit-notebook-2
+  notebook_wip: true
   days:
     - { date: "2027-03-09", type: review, title: "Final review" }
     - { date: "2027-03-11", type: exam, title: "Final (weeks 6–9)" }

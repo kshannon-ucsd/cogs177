@@ -1,12 +1,12 @@
-// Seeded random numbers, so a demo looks the same every time it runs.
-// mulberry32: tiny, fast and good enough for pictures (not for cryptography).
+// Seeded random numbers, so a demo looks the same every time it runs. The generator is mulberry32,
+// which is small and fast. It's good enough for pictures but not for cryptography.
 
 export interface Rng {
   /** Uniform in [0, 1). */
   next(): number;
   /** Uniform in [lo, hi). */
   uniform(lo: number, hi: number): number;
-  /** Standard normal (mean 0, std 1). */
+  /** Standard normal, with mean 0 and std 1. */
   normal(): number;
 }
 
@@ -22,7 +22,7 @@ export function makeRng(seed: number): Rng {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 
-  // Box-Muller makes two normals at a time; keep the second for the next call.
+  // Box-Muller makes two normals at a time, so the second is saved for the next call.
   const normal = (): number => {
     if (spare !== null) {
       const s = spare;
@@ -39,7 +39,7 @@ export function makeRng(seed: number): Rng {
   return { next, uniform: (lo, hi) => lo + (hi - lo) * next(), normal };
 }
 
-/** Mixes a few numbers into one seed, so separate streams (path, spikes, room) don't overlap. */
+/** Mixes a few numbers into one seed, so that separate streams such as the path, spikes and room don't overlap. */
 export function seedFrom(...parts: number[]): number {
   let h = 2166136261;
   for (const p of parts) {

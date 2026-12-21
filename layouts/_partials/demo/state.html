@@ -1,4 +1,4 @@
-{{- /* A demo page's slug and the calendar week that uses it. Input: the page. Returns dict slug, week (or false). */ -}}
+{{- /* Returns dict "slug" and "week" for a demo page. Week is false if no calendar week uses the demo. Input: the page. */ -}}
 {{- $slug := .File.ContentBaseName -}}
 {{- $week := partial "week-of.html" (dict "demo" $slug) -}}
 {{- return dict "slug" $slug "week" $week -}}

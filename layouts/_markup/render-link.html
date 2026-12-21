@@ -1,4 +1,4 @@
-{{- /* Markdown links. Links to other sites (http, https) open in a new tab; links within the site and mailto: don't. */ -}}
+{{- /* Links in markdown. Links to other sites open in a new tab. Links within the site and mailto: links don't. */ -}}
 {{- $external := in (slice "http" "https") (urls.Parse .Destination).Scheme -}}
 <a href="{{ .Destination | safeURL }}"
   {{- with .Title }} title="{{ . }}"{{ end }}

@@ -1,9 +1,9 @@
-// Runs a demo: finds its container on the page, wires the shared controls, and steps and draws
-// the simulation every animation frame. A demo's own demo.ts only says how to build its
-// simulation from params (see archetypes/demos/demo.ts for the smallest example).
+// Runs a demo. It finds the demo's container on the page, wires up the shared controls, and steps
+// and draws the simulation on every animation frame. Each demo's demo.ts only has to say how to
+// build its simulation from params. archetypes/demos/demo.ts is the smallest example.
 //
-// Test hooks it keeps up to date: html[data-demo-ready], and on the container data-sim-time,
-// data-active-preset and whatever the sim's status() returns.
+// For tests, it keeps these attributes up to date: html[data-demo-ready], and on the container,
+// data-sim-time, data-active-preset and whatever the sim's status() returns.
 
 import { bindKeys, bindSliders, presenterMode, readConfig, type Params, type Preset } from "./controls";
 
@@ -14,19 +14,19 @@ export interface Sim {
   step(dt: number): void;
   /** Redraws every canvas. */
   draw(): void;
-  /** A slider moved. Return true if the sim took the change live; otherwise it is rebuilt. */
+  /** Called when a slider moves. Return true if the sim applied the change itself. Otherwise it's rebuilt. */
   setParam?(name: string, value: number): boolean;
-  /** Extra data-* attributes for the container, e.g. { "spike-count": 12 }. */
+  /** Extra data-* attributes for the container, for example { "spike-count": 12 }. */
   status?(): Record<string, string | number>;
   /** One short line of text for [data-readout]. */
   readout?(time: number): string;
 }
 
-/** Builds a fresh simulation from params. Called on load, reset, presets and some slider moves. */
+/** Builds a new simulation from params. It's called on load, on reset, for presets, and for slider changes the sim can't apply itself. */
 export type MakeSim = (params: Params, canvases: Canvases) => Sim;
 
 export interface RunOptions {
-  /** Simulation time step, seconds. */
+  /** Simulation time step in seconds. The default is 0.02. */
   dt?: number;
 }
 
@@ -53,7 +53,7 @@ export function runDemo(make: MakeSim, opts: RunOptions = {}): void {
   let playing = true;
   let dirty = true;
 
-  // Test hooks and the readout. Called every frame, and straight after a rebuild.
+  // Updates the test attributes and the readout. It runs every frame and right after a rebuild.
   const publish = () => {
     root.dataset.simTime = time.toFixed(1);
     for (const [k, v] of Object.entries(sim.status?.() ?? {})) root.setAttribute(`data-${k}`, String(v));
@@ -83,13 +83,13 @@ export function runDemo(make: MakeSim, opts: RunOptions = {}): void {
 
   const sliders = bindSliders(root, (name, value) => {
     params = { ...params, [name]: value };
-    if (active && name in active.params) setActive(undefined); // no longer what the preset set
+    if (active && name in active.params) setActive(undefined); // the sliders no longer match the preset
     if (!sim.setParam?.(name, value)) return rebuild();
     dirty = true;
     publish();
   });
 
-  // A preset starts from the front matter defaults, applies its own params on top, and plays.
+  // A preset starts from the front matter defaults, applies its own params on top, and starts playing.
   const applyPreset = (key: string): boolean => {
     const preset = config.presets.find((p) => p.key === key);
     if (!preset) return false;

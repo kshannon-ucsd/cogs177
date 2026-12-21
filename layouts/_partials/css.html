@@ -1,4 +1,4 @@
-{{- /* Builds assets/css/main.css with Tailwind. Deferred so it runs after every page has rendered. */ -}}
+{{- /* Builds assets/css/main.css with Tailwind. It waits until every page has rendered so Tailwind sees every class. */ -}}
 {{- with (templates.Defer (dict "key" "global")) }}
   {{- with resources.Get "css/main.css" }}
     {{- $opts := dict "minify" (not hugo.IsDevelopment) }}

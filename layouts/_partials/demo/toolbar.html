@@ -1,4 +1,4 @@
-{{- /* Preset buttons (from front matter presets), reset and play/pause. ratlib/runner.ts wires them up. */ -}}
+{{- /* The preset buttons from the presets front matter, plus Reset and the play and pause button. assets/ts/ratlib/runner.ts makes them work. */ -}}
 <div class="flex flex-wrap items-center gap-2 rounded-lg bg-slate-100 p-3">
   {{- range .Params.presets }}
   <button type="button" data-preset="{{ .key }}" aria-pressed="false"

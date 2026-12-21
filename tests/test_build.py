@@ -1,4 +1,4 @@
-"""The site builds without Hugo errors or warnings (the site fixture fails otherwise), and the key pages exist."""
+"""The site builds and the key pages exist. The site fixture already fails on any Hugo error or warning."""
 
 from urllib.request import urlopen
 

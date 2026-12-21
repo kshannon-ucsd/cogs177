@@ -1,7 +1,7 @@
-"""Slow: open the notebook from the Student Lab in JupyterLite, run every cell, and print it to PDF.
+"""Open each notebook from the Student Lab in JupyterLite, run every cell and print it to PDF.
 
-Needs the network (Pyodide and RatInABox download in the browser) and takes up to a few minutes.
-Skip it with: pixi run -e test test -m "not slow"
+This test is slow. It takes up to a few minutes and needs the network, because Pyodide and RatInABox
+download in the browser. Skip it with: pixi run -e test test -m "not slow"
 """
 
 import json
@@ -12,9 +12,9 @@ import pytest
 from playwright.sync_api import expect
 from pypdf import PdfReader
 
-from conftest import ARTIFACTS, NOTEBOOK, elements
+from conftest import ARTIFACTS, NOTEBOOKS, elements
 
-RUN_TIMEOUT = 240_000  # ms for every cell to finish, including installing RatInABox
+RUN_TIMEOUT = 240_000  # Milliseconds for every cell to finish, including the RatInABox install.
 
 # True once every non-empty code cell has run, or as soon as any output shows a traceback.
 DONE_JS = """() => {
@@ -26,26 +26,30 @@ DONE_JS = """() => {
 }"""
 
 
-def _open_url(site):
+def _open_url(site, notebook):
     page = site.root / "student-lab" / "index.html"
     for tag, attrs in elements(page):
-        if tag == "a" and attrs.get("data-action") == "open" and attrs.get("data-notebook") == NOTEBOOK:
-            return urljoin(site.url + "student-lab/", attrs["href"])
-    pytest.fail(f"no Open link for {NOTEBOOK} on the Student Lab page")
+        if attrs.get("data-action") == "open" and attrs.get("data-notebook") == notebook:
+            if tag == "a":
+                return urljoin(site.url + "student-lab/", attrs["href"])
+            if attrs.get("aria-disabled") == "true":   # A WIP notebook has no Open link, so go straight to the lab.
+                return f"{site.url}lab/notebooks/index.html?path={notebook}.ipynb"
+    pytest.fail(f"no Open link for {notebook} on the Student Lab page")
 
 
 def _last_markdown_words(notebook_file, count=8):
-    """The last few words of the notebook's last markdown cell, letters and digits only."""
+    """Return the last few words of the notebook's last markdown cell, keeping only letters and digits."""
     cells = json.loads(notebook_file.read_text())["cells"]
     source = "".join(next(c for c in reversed(cells) if c["cell_type"] == "markdown")["source"])
-    source = re.sub(r"\$[^$]*\$", " ", source)                 # math renders differently
-    source = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", source)   # [text](url) -> text
+    source = re.sub(r"\$[^$]*\$", " ", source)                 # Drop math, since it renders differently.
+    source = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", source)   # Keep only the text of [text](url) links.
     return "".join(re.findall(r"[A-Za-z0-9]+", source)[-count:]).lower()
 
 
 @pytest.mark.slow
-def test_notebook_runs_and_prints(page, site):
-    open_url = _open_url(site)
+@pytest.mark.parametrize("notebook", NOTEBOOKS)
+def test_notebook_runs_and_prints(page, site, notebook):
+    open_url = _open_url(site, notebook)
     page.goto(open_url)
     page.locator(".jp-Notebook").wait_for(timeout=120_000)
     page.wait_for_timeout(2000)
@@ -56,13 +60,13 @@ def test_notebook_runs_and_prints(page, site):
     page.locator(".jp-OutputArea-output img").first.wait_for(timeout=RUN_TIMEOUT)
     page.wait_for_function(DONE_JS, timeout=RUN_TIMEOUT)
 
-    errors = [t for t in page.locator(".jp-OutputArea-output").all_text_contents() if "Traceback" in t]
-    assert not errors, "a cell raised an error:\n" + errors[0][-2000:]
+    errors = [t for t in page.locator(".jp-OutputArea-output").all_text_contents() if "Traceback" in t or "🛑" in t]
+    assert not errors, "a cell raised an error or a 🛑 settings message:\n" + errors[0][-2000:]
 
     ARTIFACTS.mkdir(exist_ok=True)
-    pdf = ARTIFACTS / f"{NOTEBOOK}.pdf"
+    pdf = ARTIFACTS / f"{notebook}.pdf"
     page.pdf(path=pdf)
     text = re.sub(r"[^A-Za-z0-9]", "", "".join(p.extract_text() for p in PdfReader(pdf).pages)).lower()
-    path = parse_qs(urlsplit(open_url).query).get("path", [f"{NOTEBOOK}.ipynb"])[0]
+    path = parse_qs(urlsplit(open_url).query).get("path", [f"{notebook}.ipynb"])[0]
     words = _last_markdown_words(site.root / "lab" / "files" / path)
     assert words in text, f"the printed PDF ({pdf}) is missing the last markdown cell: printing cut the notebook short"

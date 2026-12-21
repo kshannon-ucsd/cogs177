@@ -1,5 +1,6 @@
-{{- /* Student Lab page (content/student-lab.md): how it works, then one card per notebook in calendar.yaml, in week order.
-       To add a notebook: put the file in notebooks/ and give its week `notebook: <name>` in calendar.yaml. */ -}}
+{{- /* The Student Lab page, content/student-lab.md. It explains how the lab works, then shows one card per notebook
+       in calendar.yaml, in week order. To add a notebook, put the file in notebooks/ and give its week
+       `notebook: <name>` in calendar.yaml. */ -}}
 {{ define "main" }}
 {{- $gradescope := partial "course-link.html" "gradescope" }}
 <article>
@@ -10,14 +11,13 @@
     <h2 id="how-it-works" class="text-xl font-bold text-brand-950">How it works</h2>
     <div class="content">
     <ol>
-      <li><strong>Open</strong> a notebook below. It runs Python right in your browser, so the first run can take a minute to load.</li>
-      <li><strong>Play:</strong> click Run ▸ Run All Cells, change a number in the 🎛️ cell, and run it again.</li>
-      <li><strong>Start over</strong> any time: close the tab and click Open again. You always get a fresh copy.</li>
-      <li><strong>Keep your answers:</strong> File ▸ Save As… with your name in it. Your copy opens in a new tab; if the old tab asks to save, click Discard and close it.
-        Your copy stays in this browser, under <a data-lab-link="saved" href="{{ "lab/tree/index.html" | relURL }}">your saved notebooks</a>.</li>
-      <li><strong>Turn it in:</strong> print the notebook (Ctrl + P, or ⌘ + P on a Mac), choose Save as PDF, and upload the PDF to
+      <li><strong>Open</strong> a notebook below. It opens in a new tab and runs in your browser, so the first cell can take a minute or two.</li>
+      <li><strong>Make your own copy:</strong> File ▸ Save Notebook As…, with your name in it. Your copy opens in a new tab: work there.</li>
+      <li><strong>Save as you go</strong> (⌘ + S, or Ctrl + S). Your copy stays in this browser, under <a data-lab-link="saved" href="{{ "lab/tree/index.html" | relURL }}">your saved notebooks</a>. File ▸ Download it too, in case you clear your browser or switch computers.</li>
+      <li><strong>Turn it in:</strong> Run ▸ Run All Cells, print (⌘ + P, or Ctrl + P), choose Save as PDF, and upload the PDF to
         {{ if ne $gradescope "#" }}<a href="{{ $gradescope }}" target="_blank" rel="noopener">Gradescope</a>{{ else }}Gradescope{{ end }}.</li>
     </ol>
+    <p class="text-sm text-slate-600">Know Python? Download the .ipynb and run it yourself instead.</p>
     </div>
   </section>
 

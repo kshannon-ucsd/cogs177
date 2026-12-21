@@ -1,5 +1,5 @@
-{{- /* One person on the Staff page. Input: one entry from staff.yaml. Empty fields are left out.
-       The photo is cropped square from assets/images/staff/<photo>. */ -}}
+{{- /* One person's card on the Staff page. Input: one entry from staff.yaml. Empty fields are left out.
+       The photo comes from assets/images/staff/<photo> and is cropped square. */ -}}
 {{- $s := . -}}
 {{- $slug := anchorize $s.name -}}
 <section id="{{ $slug }}" data-staffer aria-labelledby="{{ $slug }}-name"

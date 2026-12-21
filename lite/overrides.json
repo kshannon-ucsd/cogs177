@@ -1,5 +1,154 @@
 {
-  "@jupyterlab/notebook-extension:tracker": {
-    "windowingMode": "none"
-  }
+ "@jupyterlab/notebook-extension:tracker": {
+  "windowingMode": "none"
+ },
+ "@jupyterlab/shortcuts-extension:shortcuts": {
+  "shortcuts": [
+   {
+    "command": "notebook:change-cell-to-markdown",
+    "keys": [
+     "M"
+    ],
+    "selector": ".jp-Notebook.jp-mod-commandMode:not(.jp-mod-readWrite) :focus",
+    "disabled": true
+   },
+   {
+    "command": "notebook:change-cell-to-raw",
+    "keys": [
+     "R"
+    ],
+    "selector": ".jp-Notebook.jp-mod-commandMode:not(.jp-mod-readWrite) :focus",
+    "disabled": true
+   },
+   {
+    "command": "notebook:change-cell-to-code",
+    "keys": [
+     "Y"
+    ],
+    "selector": ".jp-Notebook.jp-mod-commandMode:not(.jp-mod-readWrite) :focus",
+    "disabled": true
+   },
+   {
+    "command": "notebook:insert-cell-above",
+    "keys": [
+     "A"
+    ],
+    "selector": ".jp-Notebook.jp-mod-commandMode:not(.jp-mod-readWrite) :focus",
+    "disabled": true
+   },
+   {
+    "command": "notebook:insert-cell-below",
+    "keys": [
+     "B"
+    ],
+    "selector": ".jp-Notebook.jp-mod-commandMode:not(.jp-mod-readWrite) :focus",
+    "disabled": true
+   },
+   {
+    "command": "notebook:cut-cell",
+    "keys": [
+     "X"
+    ],
+    "selector": ".jp-Notebook.jp-mod-commandMode:not(.jp-mod-readWrite) :focus",
+    "disabled": true
+   },
+   {
+    "command": "notebook:paste-cell-below",
+    "keys": [
+     "V"
+    ],
+    "selector": ".jp-Notebook.jp-mod-commandMode:not(.jp-mod-readWrite) :focus",
+    "disabled": true
+   },
+   {
+    "command": "notebook:delete-cell",
+    "keys": [
+     "D",
+     "D"
+    ],
+    "selector": ".jp-Notebook.jp-mod-commandMode:not(.jp-mod-readWrite) :focus",
+    "disabled": true
+   },
+   {
+    "command": "notebook:merge-cells",
+    "keys": [
+     "Shift M"
+    ],
+    "selector": ".jp-Notebook.jp-mod-commandMode:not(.jp-mod-readWrite) :focus",
+    "disabled": true
+   },
+   {
+    "command": "notebook:toggle-cell-outputs",
+    "keys": [
+     "O"
+    ],
+    "selector": ".jp-Notebook.jp-mod-commandMode:not(.jp-mod-readWrite) :focus",
+    "disabled": true
+   },
+   {
+    "command": "notebook:insert-heading-above",
+    "keys": [
+     "Shift A"
+    ],
+    "selector": ".jp-Notebook.jp-mod-commandMode:not(.jp-mod-readWrite) :focus",
+    "disabled": true
+   },
+   {
+    "command": "notebook:insert-heading-below",
+    "keys": [
+     "Shift B"
+    ],
+    "selector": ".jp-Notebook.jp-mod-commandMode:not(.jp-mod-readWrite) :focus",
+    "disabled": true
+   },
+   {
+    "command": "notebook:change-cell-to-heading-1",
+    "keys": [
+     "1"
+    ],
+    "selector": ".jp-Notebook.jp-mod-commandMode:not(.jp-mod-readWrite) .jp-MarkdownCell:focus",
+    "disabled": true
+   },
+   {
+    "command": "notebook:change-cell-to-heading-2",
+    "keys": [
+     "2"
+    ],
+    "selector": ".jp-Notebook.jp-mod-commandMode:not(.jp-mod-readWrite) .jp-MarkdownCell:focus",
+    "disabled": true
+   },
+   {
+    "command": "notebook:change-cell-to-heading-3",
+    "keys": [
+     "3"
+    ],
+    "selector": ".jp-Notebook.jp-mod-commandMode:not(.jp-mod-readWrite) .jp-MarkdownCell:focus",
+    "disabled": true
+   },
+   {
+    "command": "notebook:change-cell-to-heading-4",
+    "keys": [
+     "4"
+    ],
+    "selector": ".jp-Notebook.jp-mod-commandMode:not(.jp-mod-readWrite) .jp-MarkdownCell:focus",
+    "disabled": true
+   },
+   {
+    "command": "notebook:change-cell-to-heading-5",
+    "keys": [
+     "5"
+    ],
+    "selector": ".jp-Notebook.jp-mod-commandMode:not(.jp-mod-readWrite) .jp-MarkdownCell:focus",
+    "disabled": true
+   },
+   {
+    "command": "notebook:change-cell-to-heading-6",
+    "keys": [
+     "6"
+    ],
+    "selector": ".jp-Notebook.jp-mod-commandMode:not(.jp-mod-readWrite) .jp-MarkdownCell:focus",
+    "disabled": true
+   }
+  ]
+ }
 }

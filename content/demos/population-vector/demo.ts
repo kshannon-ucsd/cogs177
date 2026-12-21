@@ -1,21 +1,21 @@
-// Reaching: the population vector. A monkey reaches from the centre to one of 8 targets while
-// n motor cortex neurons fire, each cosine-tuned around its own preferred direction
-// (Georgopoulos et al. 1982). Their population vector, the sum of preferred directions weighted
-// by firing above baseline, is drawn on the left and steers a cursor on the right, as in a
-// brain-computer interface. The numbers live in index.md; this file is the simulation.
+// The population vector demo. A monkey reaches from the center to one of 8 targets while n motor
+// cortex neurons fire, each cosine-tuned around its own preferred direction (Georgopoulos et al.
+// 1982). The population vector is the sum of the preferred directions, each weighted by how far that
+// neuron fires above baseline. It's drawn on the left, and on the right it steers a cursor the way a
+// brain-computer interface would. Defaults, sliders and presets are set in index.md.
 
 import { colors, makeRng, runDemo, seedFrom, squareBox, viewFor, type Canvases, type Params, type Sim } from "ts/ratlib";
 
-const MAX_NEURONS = 200; // preferred directions made up front; the Neurons slider uses the first n
-const BIN = 0.1; // s, how often the neurons' rates (and their noise) are redrawn
-const SPEED = 1; // target distances per second, for a perfect population vector
-const PAUSE = 0.6; // s at the end of each reach before the next target
-const TIMEOUT = 3; // s, a reach that never gets out to the targets ends anyway
+const MAX_NEURONS = 200; // preferred directions made up front. The Neurons slider uses the first n, and its max in index.md should match.
+const BIN = 0.1; // seconds between new random draws of the neurons' rates and noise
+const SPEED = 1; // cursor speed in target distances per second when the population vector is perfect
+const PAUSE = 0.6; // seconds to wait after each reach before the next target
+const TIMEOUT = 3; // seconds before a reach that never gets out to the targets ends anyway
 const HIT = 0.2; // target radius, in target distances
-const HISTORY = 8; // earlier reaches still drawn
-const HALF = 1.5; // the reach canvas spans -HALF..HALF target distances
-// The neuron canvas, in its own units: a spoke is 1 unit at 45 Hz and never longer; the target
-// dot sits at 1, a perfect population vector reaches 0.85, lost neurons are crosses at 1.12.
+const HISTORY = 8; // how many earlier reaches stay drawn
+const HALF = 1.5; // the reach canvas spans -HALF to HALF target distances
+// The neuron canvas has its own units. A spoke is 1 unit long at 45 Hz and is never longer. The
+// target dot sits at 1, a perfect population vector reaches 0.85, and lost neurons are crosses at 1.12.
 const HALF_N = 1.6, HZ = 1 / 45, TARGET_AT = 1, PV_LEN = 0.85, LOST_AT = 1.12;
 
 const C = {
@@ -32,7 +32,7 @@ type Ctx = CanvasRenderingContext2D;
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 const deg = (a: number) => Math.round((Math.abs(wrap(a)) * 180) / Math.PI);
 
-/** An arrow from (x0, y0) to (x1, y1), with a white outline so it stands out over the spokes. */
+/** Draws an arrow from (x0, y0) to (x1, y1) with a white outline, so it stands out over the spokes. */
 function arrow(ctx: Ctx, x0: number, y0: number, x1: number, y1: number, color: string, width: number): void {
   const len = Math.hypot(x1 - x0, y1 - y0);
   if (len < 1) return;
@@ -57,7 +57,7 @@ function dot(ctx: Ctx, x: number, y: number, r: number, fill: string | null, str
 }
 
 type Key = "line" | "faint" | "dash" | "arrow" | "dot" | "cross";
-/** A small legend: one swatch and label per line, from (x, y) downward. */
+/** Draws a small legend down from (x, y), with one swatch and label per line. */
 function legend(ctx: Ctx, x: number, y: number, fs: number, items: [Key, string, string][]): void {
   ctx.font = `${fs}px system-ui, sans-serif`; ctx.textBaseline = "middle"; ctx.textAlign = "left";
   const sw = 1.4 * fs, lh = 1.35 * fs;
@@ -88,12 +88,12 @@ function makeSim(p: Params, canvases: Canvases): Sim {
   let { n_neurons = 50, noise = 10, lost = 0 } = p;
   const arena = squareBox(2 * HALF), neuronArena = squareBox(2 * HALF_N);
 
-  // Separate seeded streams: the neurons, their noise, and the order of the targets.
+  // The neurons, their noise and the order of the targets each get their own seeded stream.
   const cellRng = makeRng(seedFrom(seed, 1));
   const noiseRng = makeRng(seedFrom(seed, 2));
   const trialRng = makeRng(seedFrom(seed, 3));
   const prefX = new Float64Array(MAX_NEURONS), prefY = new Float64Array(MAX_NEURONS);
-  const fragile = new Float64Array(MAX_NEURONS); // the lowest go first when neurons are lost
+  const fragile = new Float64Array(MAX_NEURONS); // neurons with the lowest values are lost first
   for (let i = 0; i < MAX_NEURONS; i++) {
     const a = cellRng.uniform(0, 2 * Math.PI);
     prefX[i] = Math.cos(a); prefY[i] = Math.sin(a);
@@ -111,7 +111,7 @@ function makeSim(p: Params, canvases: Canvases): Sim {
     nAlive = n - nLost;
   };
 
-  // Targets: all 8 directions once each in random order, then a new random order.
+  // Each round visits all 8 targets once in a random order, and then a new round starts.
   const queue: number[] = [];
   const nextTarget = () => {
     if (!queue.length) {
@@ -122,7 +122,7 @@ function makeSim(p: Params, canvases: Canvases): Sim {
   let target = 0, tx = 1, ty = 0;
   let pvX = 0, pvY = 0; // population vector, scaled so a perfect one has length 1
 
-  // Each living neuron: baseline + depth x cos(angle from its preferred direction) + noise.
+  // Each working neuron fires at baseline + depth x cos(angle from its preferred direction) + noise.
   const updateRates = () => {
     let sx = 0, sy = 0;
     for (let i = 0; i < n; i++) {
@@ -132,7 +132,7 @@ function makeSim(p: Params, canvases: Canvases): Sim {
       sx += (r - baseline) * prefX[i];
       sy += (r - baseline) * prefY[i];
     }
-    const perfect = Math.max(1e-9, (nAlive * depth) / 2); // what evenly spread, noiseless neurons add up to
+    const perfect = Math.max(1e-9, (nAlive * depth) / 2); // what evenly spread neurons with no noise would add up to
     pvX = sx / perfect; pvY = sy / perfect;
   };
 
@@ -177,7 +177,7 @@ function makeSim(p: Params, canvases: Canvases): Sim {
     },
 
     draw() {
-      // Left: one spoke per neuron toward its preferred direction, as long as its firing rate.
+      // The left canvas draws each neuron as a spoke toward its preferred direction, as long as its firing rate.
       const v = viewFor(canvases.neurons, neuronArena), ctx = v.ctx;
       const u = v.scale, ox = v.px(HALF_N), oy = v.py(HALF_N);
       const fs = Math.round(Math.min(18, Math.max(12, v.width / 28))), pad = 0.6 * fs;
@@ -212,7 +212,7 @@ function makeSim(p: Params, canvases: Canvases): Sim {
       ctx.font = `${fs}px system-ui, sans-serif`;
       legend(ctx, v.width - pad - 1.8 * fs - ctx.measureText("population vector").width, bottom(right.length), fs, right);
 
-      // Right: the 8 targets, earlier reaches, and the cursor steered by the population vector.
+      // The right canvas shows the 8 targets, earlier reaches, and the cursor the population vector steers.
       const w = viewFor(canvases.reach, arena), c2 = w.ctx;
       const X = (x: number) => w.px(x + HALF), Y = (y: number) => w.py(y + HALF), s = w.scale;
       for (let k = 0; k < 8; k++) dot(c2, X(Math.cos((k * Math.PI) / 4)), Y(Math.sin((k * Math.PI) / 4)), HIT * s, null, "#e2e8f0");
@@ -235,7 +235,7 @@ function makeSim(p: Params, canvases: Canvases): Sim {
       text(c2, `${hits} of ${reaches} on target`, w.width - p2, p2, f2, "right");
     },
 
-    // Every slider changes live; the score starts over so it describes the new settings.
+    // Every slider updates the running sim, and the score resets so it reflects the new settings.
     setParam(name, value) {
       if (name === "n_neurons") n_neurons = value;
       else if (name === "lost") lost = value;

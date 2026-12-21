@@ -1,13 +1,13 @@
-// A new demo: a rat random-walks the box. Replace this with your simulation.
-// The numbers live in index.md (defaults, sliders, presets). ratlib has the arena, the rat's
-// path, cells, rate maps and drawing; content/demos/rat-in-a-box/demo.ts is a full example.
+// This starter demo has a rat random-walking a box. Replace it with your own simulation.
+// Defaults, sliders and presets are set in index.md. ratlib has the arena, the rat's path, cells,
+// rate maps and drawing, and content/demos/rat-in-a-box/demo.ts is a complete example.
 
 import {
   defaultMotion, drawBox, drawPath, drawRat, makeRng, runDemo, seedFrom, squareBox, startRat,
   stepRat, viewFor, type Canvases, type Params, type Sim,
 } from "ts/ratlib";
 
-const TRAIL = 3000; // path points kept
+const TRAIL = 3000; // how many path points to keep
 
 function makeSim(p: Params, canvases: Canvases): Sim {
   const { speed = 20, seed = 1 } = p;

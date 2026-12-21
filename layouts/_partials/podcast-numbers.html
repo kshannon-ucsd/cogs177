@@ -1,5 +1,5 @@
-{{- /* The podcast.ucsd.edu recording number of each class day: dict "YYYY-MM-DD" -> 1, 2, 3...
-       Counts class days in calendar.yaml order, skipping any day marked `recorded: false`. */ -}}
+{{- /* Returns the podcast.ucsd.edu recording number of each class day, as a dict from "YYYY-MM-DD" to 1, 2, 3
+       and so on. Class days are counted in calendar.yaml order, skipping any day marked `recorded: false`. */ -}}
 {{- $n := 0 -}}
 {{- $numbers := dict -}}
 {{- range (partial "term.html" .).calendar -}}

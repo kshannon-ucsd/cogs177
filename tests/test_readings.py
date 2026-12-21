@@ -1,9 +1,9 @@
-"""Each class day's papers (links.yaml days: required, recommended): one list, required first, each paper tagged,
-with a PDF button and what to read in it.
+"""Each class day's papers from links.yaml. They show in one list, required first. Each has a tag, a PDF button
+and what to read in it.
 
-Builds a copy of the site where week 1's first class day has four required papers (one posted with three
-bullets, one not posted yet with one, one with no title and one with nothing to read yet) and one recommended
-paper, and its second class day has none. Then checks how week 1 renders.
+Builds a copy of the site where week 1's first class day has four required papers and one recommended paper.
+One required paper is posted and has three parts to read, one isn't posted yet and is read whole, one has no
+title, and one has nothing to read yet. The second class day has no papers. Then checks how week 1 renders.
 """
 
 import re
@@ -17,7 +17,7 @@ from conftest import NOW, build_copy, copy_site
 POSTED = {"type": "review", "name": "Ada 2000", "title": "A posted paper", "journal": "Journal A",
           "url": "https://example.test/a.pdf", "read": ["**Abstract**", "Pages 3–6", "Figures 3, 5a–d"]}
 UNPOSTED = {"type": "experimental", "name": "Bea et al. 2001", "title": "A paper not posted yet", "journal": "Journal B",
-            "url": "", "read": "Whole paper"}   # one line on its own is one bullet
+            "url": "", "read": "The whole paper"}
 UNTITLED = {"type": "review", "name": "", "title": "", "journal": "", "url": "https://example.test/untitled.pdf",
             "read": ["Abstract"]}
 NOTHING_YET = {"type": "review", "name": "Cy 2002", "title": "Nothing to read in it yet", "journal": "Journal C",
@@ -54,20 +54,21 @@ def test_one_list_required_first_without_the_untitled_one(week):
     _, first, _ = week
     papers = first.locator("[data-readings] [data-paper]")
     expect(papers).to_have_count(4)
-    for n, (paper, tag) in enumerate(((POSTED, "Required"), (UNPOSTED, "Required"), (NOTHING_YET, "Required"),
-                                      (RECOMMENDED, "Recommended"))):
-        expect(papers.nth(n)).to_have_attribute("data-reading", tag.lower())
+    for n, (paper, reading, tag) in enumerate(((POSTED, "required", "Required"), (UNPOSTED, "required", "Required"),
+                                               (NOTHING_YET, "required", "Required"),
+                                               (RECOMMENDED, "recommended", "Optional"))):
+        expect(papers.nth(n)).to_have_attribute("data-reading", reading)
         expect(papers.nth(n).locator("[data-tag]")).to_have_text(tag)
         expect(papers.nth(n).locator("[data-paper-title]")).to_have_text(paper["title"])
-        expect(papers.nth(n)).to_contain_text(f'{tag} {paper["name"]} · {paper["journal"]}')
+        expect(papers.nth(n)).to_contain_text(f'{paper["name"]} · {paper["title"]}')
 
 
-def test_the_paper_type_follows_its_journal(week):
+def test_journal_and_type_are_not_shown(week):
     _, first, _ = week
-    posted, unposted, _, recommended = (first.locator("[data-readings] [data-paper]").nth(n) for n in range(4))
-    expect(posted).to_contain_text("Ada 2000 · Journal A · Review")
-    expect(unposted).to_contain_text("Bea et al. 2001 · Journal B · Experimental")
-    expect(recommended).not_to_contain_text("Journal D ·")   # no type, no trailing dot
+    posted, unposted = (first.locator("[data-readings] [data-paper]").nth(n) for n in (0, 1))
+    expect(posted).not_to_contain_text("Journal A")
+    expect(posted).not_to_contain_text("Review")
+    expect(unposted).not_to_contain_text("Experimental")
 
 
 def test_the_pdf_button_is_the_only_link_and_waits_for_its_url(week):
@@ -83,12 +84,14 @@ def test_the_pdf_button_is_the_only_link_and_waits_for_its_url(week):
     assert pdf.get_attribute("href") is None
 
 
-def test_what_to_read_is_one_bullet_per_line(week):
+def test_what_to_read_is_one_line_or_a_list_of_parts(week):
     _, first, _ = week
     posted, unposted, nothing_yet, recommended = (first.locator("[data-readings] [data-paper]").nth(n) for n in range(4))
+    expect(posted.locator("[data-read]")).to_contain_text("Read these parts:")
     expect(posted.locator("[data-read] li")).to_have_text(["Abstract", "Pages 3–6", "Figures 3, 5a–d"])
     expect(posted.locator("[data-read] li strong")).to_have_text("Abstract")
-    expect(unposted.locator("[data-read] li")).to_have_text(["Whole paper"])
+    expect(unposted.locator("[data-read]")).to_have_text("Read: The whole paper")
+    expect(unposted.locator("[data-read] li")).to_have_count(0)
     expect(nothing_yet.locator("[data-read]")).to_have_count(0)
     expect(recommended.locator("[data-read] li")).to_have_text(["Whole paper"])
 

@@ -1,0 +1,26 @@
+/* Colors the boxes students fill in, in the extra-credit notebooks. scripts/build-lab.sh links this file from the Notebook page.
+   In a notebook, the cell before each box ends with a level-4 heading, such as "#### ✏️ Your answer goes in the box below"
+   or "#### 🎛️ Your settings are in the box below". The cell after that heading is outlined in yellow if it is a text cell
+   and in blue if it is a settings cell. The rules look at the heading, not the box, so the color stays while the student types. */
+.jp-RenderedMarkdown h4 {
+  margin: 1rem 0 0 !important;
+  font-size: 0.95rem !important;
+  color: #92400e;
+}
+.jp-MarkdownCell:has(.jp-RenderedMarkdown h4) + .jp-MarkdownCell {
+  margin: 0.25rem 0 0.75rem;
+  border: 2px solid #f59e0b;
+  border-radius: 8px;
+  background: #fffbeb;
+}
+/* Frame only the settings code, not its figures. When printing moves a tall figure to the next page, a frame
+   around the output would leave an empty blue box behind. */
+.jp-MarkdownCell:has(.jp-RenderedMarkdown h4) + .jp-CodeCell .jp-Cell-inputWrapper {
+  margin: 0.25rem 0 0.5rem;
+  border: 2px solid #3b82f6;
+  border-radius: 8px;
+  background: #eff6ff;
+}
+.jp-MarkdownCell:has(.jp-RenderedMarkdown h4) + .jp-MarkdownCell .jp-RenderedMarkdown {
+  min-height: 3.5rem;
+}

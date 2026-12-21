@@ -1,12 +1,12 @@
-/* Tailwind entry point. Each part of the site owns one imported file below.
-   Keep comments on their own lines: Hugo inlines @import lines itself. */
+/* The Tailwind entry point. Each part of the site has its own CSS file, imported below.
+   Keep each comment on its own line, because Hugo inlines the @import lines itself. */
 @import "tailwindcss";
 
-/* Where Tailwind looks for class names: templates (via Hugo's stats file) and TypeScript. */
+/* Tailwind looks for class names in the templates, through Hugo's stats file, and in the TypeScript. */
 @source "hugo_stats.json";
 @source "../ts/";
 
-/* Inter, served from static/fonts/ (SIL Open Font License, see static/fonts/Inter-LICENSE.txt). */
+/* The Inter font, served from static/fonts/. Its SIL Open Font License is in static/fonts/Inter-LICENSE.txt. */
 @font-face {
   font-family: "Inter";
   font-style: normal;
@@ -26,9 +26,9 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-/* The site's colours. Templates use brand-* (never blue-* directly), so the palette lives here.
-   To try another Tailwind stock palette, change "blue" on every line below (sky, indigo, cyan...).
-   The demo canvases have their own copy in assets/ts/ratlib/draw.ts. */
+/* The site's colors. Templates use brand-* and never blue-*, so the palette can be changed here.
+   To try another Tailwind palette, such as sky, indigo or cyan, change "blue" on every line below.
+   The demo canvases keep their own copy of the color in assets/ts/ratlib/draw.ts, so update that too. */
 @theme inline {
   --color-brand-50: var(--color-blue-50);
   --color-brand-100: var(--color-blue-100);
@@ -43,8 +43,7 @@
   --color-brand-950: var(--color-blue-950);
 }
 
-/* shell.css: sidebar and top bar. content.css: markdown pages. schedule.css: home page weeks.
-   demo.css: demos. lab.css: Student Lab. */
+/* One file each for the page frame, markdown pages, the home page, the demos and the Student Lab. */
 @import "./shell.css";
 @import "./content.css";
 @import "./schedule.css";

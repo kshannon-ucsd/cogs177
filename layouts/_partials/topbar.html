@@ -1,11 +1,12 @@
-{{- /* Top bar. Phones: a dark bar with the course code and a Menu that opens the main nav.
-       Everyone: the course-wide links from links.yaml (always shown; greyed out, with no href, until filled in). */ -}}
+{{- /* The top bar. On phones it starts with a dark bar that has the course code and a Menu button for the main nav.
+       Below that, everyone sees the course links from links.yaml, like the ones on the cogs9 site. A link that is
+       still empty is grayed out with no href. */ -}}
 {{- $c := (partial "term.html" .).course -}}
 {{- $courseLinks := slice
-  (dict "key" "canvas" "name" "Canvas")
-  (dict "key" "gradescope" "name" "Gradescope")
-  (dict "key" "piazza" "name" "Piazza")
-  (dict "key" "podcast" "name" "Podcast")
+  (dict "key" "canvas" "name" "Canvas" "emoji" "📚")
+  (dict "key" "gradescope" "name" "Gradescope" "emoji" "💯")
+  (dict "key" "piazza" "name" "Piazza" "emoji" "🙋")
+  (dict "key" "podcast" "name" "Podcast" "emoji" "🎙️")
 -}}
 <header class="no-print">
   <div class="relative flex items-center justify-between bg-brand-950 px-4 py-3 md:hidden">
@@ -16,11 +17,11 @@
     </details>
   </div>
   <div class="border-b border-slate-200 bg-white">
-    <nav aria-label="Course links" class="mx-auto flex max-w-4xl flex-wrap items-center gap-2 px-4 py-3 md:justify-end md:px-8">
+    <nav aria-label="Course links" class="mx-auto flex max-w-4xl flex-wrap items-center gap-x-5 gap-y-1 px-4 py-3 md:justify-end md:px-8">
       {{- range $courseLinks }}
         {{- $url := partial "course-link.html" .key }}
       <a data-course-link="{{ .key }}"
-         {{- if ne $url "#" }} href="{{ $url }}" target="_blank" rel="noopener"{{ else }} aria-disabled="true" title="Not posted yet"{{ end }}>{{ .name }}</a>
+         {{- if ne $url "#" }} href="{{ $url }}" target="_blank" rel="noopener"{{ else }} aria-disabled="true" title="Not posted yet"{{ end }}><span aria-hidden="true">{{ .emoji }}</span> {{ .name }}</a>
       {{- end }}
     </nav>
   </div>

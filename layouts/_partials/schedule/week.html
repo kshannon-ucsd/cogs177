@@ -1,7 +1,7 @@
-{{- /* One week of the schedule. Input: one week from calendar.yaml. Every week shows everything it has;
-       anything not ready yet is left out (or commented out) in data/<term>/.
-       data-start/data-end (Sunday to next Sunday) let assets/ts/jump.ts find the current week.
-       The header shows when the week's material last changed (schedule/updated.html). */ -}}
+{{- /* One week of the schedule. Input: one week from calendar.yaml.
+       Every week shows everything it has. To hide something until it's ready, leave it out or comment it out in data/<term>/.
+       assets/ts/jump.ts uses data-start and data-end, Sunday to the next Sunday, to find the current week.
+       The header shows when the week's material last changed, from schedule/updated.html. */ -}}
 {{- $w := . -}}
 {{- $release := time.AsTime $w.release -}}
 {{- $mon := $release.AddDate 0 0 1 -}}
@@ -24,17 +24,22 @@
     {{- end }}
   </header>
   <div class="divide-y divide-slate-100">
+    {{- with $w.notebook }}
+      {{- $slug := string . }}
+      {{- with site.GetPage "/student-lab" }}
+    <div class="week-notebook grid gap-x-6 gap-y-1.5 px-5 py-4 sm:grid-cols-[5.5rem_minmax(0,1fr)]">
+      <p class="hidden sm:block"></p>
+      <div class="flex flex-wrap items-start gap-x-3 gap-y-1.5 sm:flex-nowrap">
+        <span data-chip class="chip bg-emerald-100 text-emerald-800">Lab</span>
+        <p class="basis-full text-sm leading-snug text-slate-600 sm:basis-auto">
+          <a data-link="notebook" href="{{ .RelPermalink }}#nb-{{ $slug }}">{{ humanize $slug }}</a>, optional, in the Student Lab
+        </p>
+      </div>
+    </div>
+      {{- end }}
+    {{- end }}
     {{- range $w.days }}
     {{ partial "schedule/day.html" . }}
     {{- end }}
   </div>
-  {{- with $w.notebook }}
-    {{- $slug := string . }}
-    {{- with site.GetPage "/student-lab" }}
-  <p class="week-notebook flex flex-wrap items-center gap-2 border-t border-slate-100 bg-slate-50 px-5 py-2.5 text-sm">
-    <span class="font-medium text-slate-600">Student Lab notebook</span>
-    <a data-link="notebook" href="{{ .RelPermalink }}#nb-{{ $slug }}">{{ humanize $slug }}</a>
-  </p>
-    {{- end }}
-  {{- end }}
 </section>

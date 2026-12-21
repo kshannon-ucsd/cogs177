@@ -1,7 +1,7 @@
-{{- /* When this week's material last changed, as "YYYY-MM-DD", or "" if it has nothing in it yet
-       (no slides, podcast, papers, demo or notebook). Input: one week from calendar.yaml.
-       The date comes from git: pixi run updated writes _build/updated.json (see scripts/updated.py).
-       A podcast link counts as an update on its class day, since automatic ones appear with no commit. */ -}}
+{{- /* Returns when this week's material last changed, as "YYYY-MM-DD". Input: one week from calendar.yaml.
+       It returns "" if the week has no slides, podcast, papers, demo or notebook yet. The date comes from git,
+       through the _build/updated.json that scripts/updated.py writes when you run pixi run updated.
+       A podcast link counts as an update on its class day, because podcast links appear automatically without a commit. */ -}}
 {{- $w := . -}}
 {{- $dates := partialCached "schedule/updated-dates.html" . "updated-dates" -}}
 {{- $date := index $dates (string $w.week) | default "" -}}

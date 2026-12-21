@@ -1,4 +1,4 @@
-{{- /* Sliders on the left (front matter sliders), canvases on the right (front matter canvases). */ -}}
+{{- /* Puts the sliders on the left and the canvases on the right, from the sliders and canvases front matter. */ -}}
 {{- $params := .Params.defaults | default dict -}}
 {{- $canvases := .Params.canvases | default (slice (dict "name" "main" "label" "")) -}}
 <div class="grid gap-6 md:grid-cols-[14rem_1fr] present:md:grid-cols-[18rem_1fr]">
