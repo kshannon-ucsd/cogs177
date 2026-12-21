@@ -19,13 +19,13 @@ course:
 #                       title, journal   journal and type are for our records. The site doesn't show them.
 #                       url       the PDF, or the article's page until there is one. "" hides the button.
 #                       read      what to read. One line for the whole paper, or a list of parts:
-#                                   read: The whole paper (6 pages)
+#                                   read: The whole paper
 #                                   read:
 #                                     - Summary
 #                                     - Figures 1 and 2
 #                                 Leave it [] until it's decided. **Bold**, *italics* and links work.
 #   recommended       extra papers for students who want to go further, set up the same way. The site marks
-#                     them Optional.
+#                     them Optional. They don't need read.
 # A paper only shows up once it has a title.
 #
 # The papers come from Doug's wi18 and su20 syllabi. The full list is in planning/readings/.
@@ -53,24 +53,20 @@ days:
         title: "Parietal neglect and visual awareness"
         journal: "Nature Neuroscience"
         url: "https://doi.org/10.1038/217"
-        read: The whole paper (6 pages).
+        read: The whole paper.
       - type: review
         name: "Pouget & Driver 2000"
         title: "Relating unilateral neglect to the neural coding of space"
         journal: "Current Opinion in Neurobiology"
         url: "https://doi.org/10.1016/s0959-4388(00)00077-5"
-        read: The whole paper (8 pages). It explains neglect by how neurons in parietal cortex code space.
+        read: The whole paper. It explains neglect by how neurons in parietal cortex code space.
     recommended:
       - type: experimental
         name: "Karnath et al. 1993"
         title: "Decrease of contralateral neglect by neck muscle vibration and spatial orientation of trunk midline"
         journal: "Brain"
         url: "https://doi.org/10.1093/brain/116.2.383"
-        read:
-          - Summary
-          - "Methods: *Procedure*, the five test conditions, and Figure 1"
-          - "Results: *Patients with neglect*, and Figure 2 (Figures 3 and 4 show the other two patients)"
-          - "Discussion: the first page"
+        read: []
 
   # Week 2: Parietal gain fields
   "2027-01-12":
