@@ -1,10 +1,13 @@
 /* Styles for the sidebar, top bar and footer that depend on state rather than on a template. */
 @layer components {
-  /* Course links in the top bar are a pill once posted, and grayed out with no href while links.yaml still has "". */
+  /* The links at the top, with an emoji each like on the cogs9 site. A course link is gray with no href while links.yaml still has "". */
   a[data-course-link] {
-    @apply rounded-full px-3 py-1 text-sm font-medium text-brand-700 ring-1 ring-brand-200 ring-inset hover:bg-brand-50;
+    @apply text-sm font-medium whitespace-nowrap text-brand-700 underline-offset-4 hover:text-brand-900 hover:underline;
   }
   a[data-course-link]:not([href]) {
-    @apply cursor-default text-slate-400 ring-slate-200 hover:bg-transparent;
+    @apply cursor-default text-slate-400 hover:no-underline;
+  }
+  a[data-course-link]:not([href]) span {
+    @apply opacity-50 grayscale;
   }
 }
