@@ -65,7 +65,7 @@
   release: "2027-02-28"
   days:
     - { date: "2027-03-02", type: lecture, title: "Prefrontal time estimation" }
-    - { date: "2027-03-04", type: lecture, title: "Dopamine and time", demo: brain-clock }
+    - { date: "2027-03-04", type: lecture, title: "Dopamine and time" }
 
 - week: 10
   release: "2027-03-07"
