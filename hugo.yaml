@@ -11,6 +11,9 @@ params:
 
 markup:
   goldmark:
+    parser:
+      attribute:
+        block: true   # Lets a line like {.important} under a paragraph turn it into a callout.
     renderer:
       unsafe: true    # Allows plain HTML in markdown pages.
 

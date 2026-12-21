@@ -11,4 +11,22 @@
   .content th, .content td { @apply border border-slate-200 px-3 py-2 text-left; }
   .content th { @apply bg-slate-50 font-semibold; }
   .content code { @apply rounded bg-slate-100 px-1 py-0.5 text-sm; }
+
+  /* Callouts, like the ones on the cogs9 site. Put {.note}, {.important}, {.caution} or {.warning} on the
+     line under a paragraph. The class sets the color and the title. */
+  .content :is(.note, .important, .caution, .warning) {
+    @apply my-4 rounded-r-lg border-l-4 px-4 py-3 text-sm leading-relaxed text-slate-700;
+  }
+  .content :is(.note, .important, .caution, .warning)::before {
+    @apply mb-1 block text-[0.6875rem] font-semibold tracking-wide uppercase;
+  }
+  .content .note { @apply border-violet-400 bg-violet-50; }
+  .content .note::before { content: "Note"; @apply text-violet-700; }
+  .content .important { @apply border-brand-500 bg-brand-50; }
+  .content .important::before { content: "Important"; @apply text-brand-700; }
+  .content .caution { @apply border-amber-400 bg-amber-50; }
+  .content .caution::before { content: "Caution"; @apply text-amber-700; }
+  .content .warning { @apply border-red-500 bg-red-50; }
+  .content .warning::before { content: "Warning"; @apply text-red-700; }
+  .home-intro > p:first-child { @apply mt-1; }
 }
