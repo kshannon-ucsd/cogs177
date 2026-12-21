@@ -5,7 +5,7 @@
 # never in this public repo. Leave any field as "" to hide it.
 
 - name: Dr. Doug Nitz               # TODO: confirm email, office hours and bio with Doug
-  role: Professor
+  role: Most Excellent Professor
   pronouns: ""
   email: dnitz@ucsd.edu
   website: https://cogsci.ucsd.edu/people/faculty/douglas-a-nitz.html
