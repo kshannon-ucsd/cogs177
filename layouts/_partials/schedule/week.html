@@ -24,9 +24,6 @@
     {{- end }}
   </header>
   <div class="divide-y divide-slate-100">
-    {{- range $w.days }}
-    {{ partial "schedule/day.html" . }}
-    {{- end }}
     {{- with $w.notebook }}
       {{- $slug := string . }}
       {{- with site.GetPage "/student-lab" }}
@@ -40,6 +37,9 @@
       </div>
     </div>
       {{- end }}
+    {{- end }}
+    {{- range $w.days }}
+    {{ partial "schedule/day.html" . }}
     {{- end }}
   </div>
 </section>
