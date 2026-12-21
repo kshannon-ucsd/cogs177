@@ -59,7 +59,7 @@
   release: "2027-02-21"
   days:
     - { date: "2027-02-23", type: lecture, title: "Interval timing" }
-    - { date: "2027-02-25", type: lecture, title: "Sequences", demo: time-cells }
+    - { date: "2027-02-25", type: lecture, title: "Sequences" }
 
 - week: 9
   release: "2027-02-28"
