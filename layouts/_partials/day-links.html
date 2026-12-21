@@ -1,10 +1,12 @@
-{{- /* Links and readings for one class day. Input: one day from calendar.yaml. All of it comes from links.yaml.
-       Returns a dict:
-         slides, podcast        a URL, or "#" until it is posted
-         required, recommended  the day's papers, the ones with a title: dicts of type, name, title, journal,
-                                url ("#" until posted) and read (a list of lines to show as bullets, in markdown).
-       Podcast: the day's own URL if links.yaml has one. If not, once the class day has come, it is
-       <course.podcast>/<n>, n being the day's recording number (podcast-numbers.html). Exam days get none. */ -}}
+{{- /* Links and readings for one class day, from links.yaml. Input: one day from calendar.yaml.
+       Returns a dict with:
+         slides, podcast        a URL, or "#" until it's posted
+         required, recommended  the day's papers that have a title. Each is a dict of type, name, title,
+                                journal, url ("#" until posted), readLine and read. readLine is set when
+                                links.yaml gives read as one line, like "The whole paper". read is set when it
+                                gives a list of parts.
+       The podcast is the day's own URL if links.yaml has one. If not, from the day of the class it's
+       <course.podcast>/<n>, where n is the day's number in podcast-numbers.html. Exam days get none. */ -}}
 {{- $d := . -}}
 {{- $date := time.AsTime $d.date -}}
 {{- $iso := $date.Format "2006-01-02" -}}
@@ -24,8 +26,13 @@
   {{- range $p := index $day $key | default slice -}}
     {{- with trim (string ($p.title | default "")) " " -}}
       {{- $read := slice -}}
-      {{- range cond (reflect.IsSlice $p.read) $p.read (slice $p.read) -}}
-        {{- with trim (string (. | default "")) " " }}{{ $read = $read | append . }}{{ end -}}
+      {{- $readLine := "" -}}
+      {{- if reflect.IsSlice $p.read -}}
+        {{- range $p.read -}}
+          {{- with trim (string (. | default "")) " " }}{{ $read = $read | append . }}{{ end -}}
+        {{- end -}}
+      {{- else -}}
+        {{- $readLine = trim (string ($p.read | default "")) " " -}}
       {{- end -}}
       {{- $papers = $papers | append (dict
         "type" (string ($p.type | default ""))
@@ -33,6 +40,7 @@
         "title" .
         "journal" (string ($p.journal | default ""))
         "url" (partial "href.html" $p.url)
+        "readLine" $readLine
         "read" $read) -}}
     {{- end -}}
   {{- end -}}

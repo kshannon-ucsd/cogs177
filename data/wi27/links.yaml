@@ -1,38 +1,33 @@
-# Every class link lives in this file. This is the one you edit during the quarter.
-# (Staff emails and websites are in staff.yaml.)
-# Paste a URL between the quotes and it goes live on the next build: every week is visible all quarter.
-# Leave it "" and the site shows a grey link that can't be clicked yet. To hold back anything else
-# (a paper, a reading), comment it out with # until it's ready.
+# Links for each class day: slides, podcast recordings and readings. Staff details are in staff.yaml.
+# Paste a URL between the quotes and it shows up on the next build. If it's left as "", the site shows a
+# gray link that can't be clicked. To hide something until it's ready, comment it out with #.
 
 course:
   canvas: ""
   gradescope: ""
   piazza: ""
-  podcast: ""        # the course page on podcast.ucsd.edu, copied from that site (e.g. .../watch/wi27/cogs177_a00)
+  podcast: ""        # the course page on podcast.ucsd.edu, like .../watch/wi27/cogs177_a00
 
-# Podcast links fill themselves in: once podcast above is set, each class day links to
-# <podcast>/1, /2, /3... (its number in calendar.yaml), starting on the day of that class.
-# Exam days get none. A day's own podcast URL below wins over the automatic one.
+# Once podcast is set, each class day links to <podcast>/1, /2, /3 and so on, in calendar.yaml order,
+# starting on the day of that class. Exam days don't get one. A podcast URL on a day below overrides it.
 
-# One entry per class day (the dates match calendar.yaml):
-#   slides, podcast  a URL each ("" until posted; podcast fills itself in once the course podcast is set)
-#   required         the papers to read for that class (the site tags them Required), each with:
-#                      type     review or experimental
-#                      name     its short citation: "Eagleman 2008", "Karnath et al. 1993"
-#                      title, journal
-#                      url      where its PDF button goes: the paper's PDF, or the article's page until
-#                               there is a PDF ("" hides the link)
-#                      read     what to read in it, one bullet per line (**bold** and [links](https://...) work):
-#                                 read:
-#                                   - Abstract
-#                                   - Pages 2–6
-#                                   - Figures 2, 3, 5a–c
-#                               or one line, read: Whole paper. [] until decided.
-#   recommended      optional extras, same as required
-# A paper shows once it has a title. A day with only slides and podcast fits on one line.
-# The papers come from Doug's wi18 syllabus (planning/readings/syllabus_readings.csv): required is its
-# experimental and review reading for that lecture (plus Valerio & Taube 2012, required in su20),
-# recommended its related readings. A draft: confirm with Doug. Free PDFs are linked where there is one.
+# One entry per class day, with the same dates as calendar.yaml.
+#   slides, podcast   a URL, or "" until it's posted
+#   required          the papers for that class. Each one has:
+#                       type      review or experimental
+#                       name      a short citation, like "Karnath et al. 1993"
+#                       title, journal
+#                       url       the PDF, or the article's page until there is one. "" hides the button.
+#                       read      what to read. One line for the whole paper, or a list of parts:
+#                                   read: The whole paper (6 pages)
+#                                   read:
+#                                     - Summary
+#                                     - Figures 1 and 2
+#                                 Leave it [] until it's decided. **Bold**, *italics* and links work.
+#   recommended       extra papers for students who want to go further, set up the same way
+# A paper only shows up once it has a title.
+#
+# The papers come from Doug's wi18 and su20 syllabi. The full list is in planning/readings/.
 days:
   # Week 1: Overview: space and time in the brain
   "2027-01-05":
@@ -57,9 +52,7 @@ days:
         title: "Parietal neglect and visual awareness"
         journal: "Nature Neuroscience"
         url: "https://doi.org/10.1038/217"
-        read:
-          - Whole paper (6 pages)
-          - "Focus on *Parietal neglect is not purely retinotopic*: its trunk-turning study is Karnath et al. 1993"
+        read: The whole paper (6 pages). Its section *Parietal neglect is not purely retinotopic* builds on Karnath et al. 1993.
       - type: experimental
         name: "Karnath et al. 1993"
         title: "Decrease of contralateral neglect by neck muscle vibration and spatial orientation of trunk midline"

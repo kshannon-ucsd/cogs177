@@ -1,6 +1,6 @@
-{{- /* One paper in a day's readings (schedule/readings.html): its title; a Required or Recommended tag, its
-       short name, journal and type; what to read in it, one bullet each; and a PDF button that opens it in a new
-       tab (grey and going nowhere until posted). Input: dict "paper" (from day-links.html) and "required". */ -}}
+{{- /* One paper in a day's readings: its title, a Required or Recommended tag, its name, journal and type,
+       what to read in it, and a PDF button. The button is gray until the paper has a URL.
+       Input: "paper" (a dict from day-links.html) and "required" (true or false). */ -}}
 {{- $p := .paper -}}
 {{- $types := dict
   "review" "text-brand-700"
@@ -16,12 +16,18 @@
       {{- with $p.journal }}{{ if $p.name }} · {{ else }} {{ end }}{{ . }}{{ end }}
       {{- with $p.type }} · <span class="font-medium {{ index $types (lower .) | default "text-slate-600" }}">{{ humanize . }}</span>{{ end -}}
     </p>
+    {{- with $p.readLine }}
+    <p data-read class="mt-1 text-sm leading-6 text-slate-600"><span class="font-medium text-slate-700">Read:</span> {{ . | markdownify }}</p>
+    {{- end }}
     {{- with $p.read }}
-    <ul data-read class="mt-1 list-disc pl-4 text-sm leading-6 text-slate-600 {{ if $.required }}marker:text-brand-400{{ else }}marker:text-slate-300{{ end }}">
-      {{- range . }}
-      <li>{{ . | markdownify }}</li>
-      {{- end }}
-    </ul>
+    <div data-read class="mt-1 text-sm leading-6 text-slate-600">
+      <p class="font-medium text-slate-700">Read these parts:</p>
+      <ul class="list-disc pl-4 {{ if $.required }}marker:text-brand-400{{ else }}marker:text-slate-300{{ end }}">
+        {{- range . }}
+        <li>{{ . | markdownify }}</li>
+        {{- end }}
+      </ul>
+    </div>
     {{- end }}
   </div>
   {{- if ne $p.url "#" }}
