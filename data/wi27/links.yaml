@@ -53,7 +53,14 @@ days:
         title: "Parietal neglect and visual awareness"
         journal: "Nature Neuroscience"
         url: "https://doi.org/10.1038/217"
-        read: The whole paper (6 pages). Its section *Parietal neglect is not purely retinotopic* builds on Karnath et al. 1993.
+        read: The whole paper (6 pages).
+      - type: review
+        name: "Pouget & Driver 2000"
+        title: "Relating unilateral neglect to the neural coding of space"
+        journal: "Current Opinion in Neurobiology"
+        url: "https://doi.org/10.1016/s0959-4388(00)00077-5"
+        read: The whole paper (8 pages). It explains neglect by how neurons in parietal cortex code space.
+    recommended:
       - type: experimental
         name: "Karnath et al. 1993"
         title: "Decrease of contralateral neglect by neck muscle vibration and spatial orientation of trunk midline"
@@ -64,13 +71,6 @@ days:
           - "Methods: *Procedure*, the five test conditions, and Figure 1"
           - "Results: *Patients with neglect*, and Figure 2 (Figures 3 and 4 show the other two patients)"
           - "Discussion: the first page"
-    recommended:
-      - type: ""
-        name: "Pouget & Driver 2000"
-        title: "Relating unilateral neglect to the neural coding of space"
-        journal: "Current Opinion in Neurobiology"
-        url: "https://doi.org/10.1016/s0959-4388(00)00077-5"
-        read: []
 
   # Week 2: Parietal gain fields
   "2027-01-12":
