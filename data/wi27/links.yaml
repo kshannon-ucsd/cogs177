@@ -208,11 +208,12 @@ days:
         journal: "Neuron"
         url: "https://www.cell.com/article/S0896627306001279/pdf"
         read: []
-      - type: ""
-        name: "Denève & Pouget 2003"
-        title: "Basis Functions for Object-Centered Representations"
-        journal: "Neuron"
-        url: "https://www.cell.com/article/S0896627302011844/pdf"
+      # Doug's wi18 pick for this class. His slides show this paper's figures.
+      - type: experimental
+        name: "Freedman & Assad 2006"
+        title: "Experience-dependent representation of visual categories in parietal cortex"
+        journal: "Nature"
+        url: "https://doi.org/10.1038/nature05078"
         read: []
 
   "2027-02-02": { slides: "", podcast: "" }     # Week 5: Midterm review
@@ -297,18 +298,18 @@ days:
     slides: ""
     podcast: ""
     required:
-      - type: experimental
-        name: "Harvey et al. 2009"
-        title: "Intracellular dynamics of hippocampal place cells during virtual navigation"
-        journal: "Nature"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2771429/pdf/nihms146109.pdf"
-        read: The whole paper. Figure 1 shows what each model of phase precession predicts inside a place cell.
-    recommended:
       - type: review
         name: "Maurer & McNaughton 2007"
         title: "Network and intrinsic cellular mechanisms underlying theta phase precession of hippocampal neurons"
         journal: "Trends in Neurosciences"
         url: "https://doi.org/10.1016/j.tins.2007.05.002"
+        read: []
+    recommended:
+      - type: experimental
+        name: "Harvey et al. 2009"
+        title: "Intracellular dynamics of hippocampal place cells during virtual navigation"
+        journal: "Nature"
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2771429/pdf/nihms146109.pdf"
         read: []
       - type: experimental
         name: "Kjelstrup et al. 2008"
@@ -328,7 +329,6 @@ days:
         journal: "Nature Neuroscience"
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2910842/pdf/nihms-206669.pdf"
         read: The whole paper. Figure 2 shows the key result. A single pulse sets off later activity in the slice, and when that activity comes depends on the interval the slice was trained with.
-    recommended:
       # Not sure this is the Meck paper Doug meant ("Meck - interval timing in corticostriatal circuits").
       # Coull, Cheng & Meck 2011, Neuropsychopharmacology, is the other candidate. Ask Doug.
       - type: review
@@ -337,23 +337,14 @@ days:
         journal: "Current Opinion in Neurobiology"
         url: "https://doi.org/10.1016/j.conb.2008.08.002"
         read: []
-      # Doug's wi18 syllabus also lists "Nitz - cerebellar pacemakers". We haven't found it yet, so ask Doug.
+    # Doug's wi18 syllabus also lists "Nitz - cerebellar pacemakers". We haven't found it yet, so ask Doug.
+    recommended: []
 
   # Week 8: Sequences
   "2027-02-25":
     slides: ""
     podcast: ""
     required:
-      - type: experimental
-        name: "Pastalkova et al. 2008"
-        title: "Internally Generated Cell Assembly Sequences in the Rat Hippocampus"
-        journal: "Science"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2570043/pdf/nihms-66830.pdf"
-        read:
-          - "Abstract"
-          - "*Internally generated cell assembly sequences*: the first three paragraphs, and Figure 1"
-          - "*Body cues are not sufficient to generate assembly sequences*, and Figure 3A"
-          - "*Assembly sequences depend on memory load*, and Figures 4 and 5"
       - type: review
         name: "Foster & Knierim 2012"
         title: "Sequence learning and the role of the hippocampus in rodent navigation"
@@ -365,6 +356,12 @@ days:
           - "*Expression of entire navigational sequences during navigation tasks*"
           - "Conclusions"
     recommended:
+      - type: experimental
+        name: "Pastalkova et al. 2008"
+        title: "Internally Generated Cell Assembly Sequences in the Rat Hippocampus"
+        journal: "Science"
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2570043/pdf/nihms-66830.pdf"
+        read: []
       - type: experimental
         name: "Nitz 2011"
         title: "Path shape impacts the extent of CA1 pattern recurrence both within and across environments"
