@@ -16,7 +16,7 @@ course:
 #   required          the papers for that class. Each one has:
 #                       type      review or experimental
 #                       name      a short citation, like "Karnath et al. 1993"
-#                       title, journal
+#                       title, journal   journal and type are for our records. The site doesn't show them.
 #                       url       the PDF, or the article's page until there is one. "" hides the button.
 #                       read      what to read. One line for the whole paper, or a list of parts:
 #                                   read: The whole paper (6 pages)

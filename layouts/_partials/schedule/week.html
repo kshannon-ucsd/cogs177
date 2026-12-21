@@ -27,14 +27,19 @@
     {{- range $w.days }}
     {{ partial "schedule/day.html" . }}
     {{- end }}
-  </div>
-  {{- with $w.notebook }}
-    {{- $slug := string . }}
-    {{- with site.GetPage "/student-lab" }}
-  <p class="week-notebook flex flex-wrap items-center gap-2 border-t border-slate-100 bg-slate-50 px-5 py-2.5 text-sm">
-    <span class="font-medium text-slate-600">Student Lab notebook</span>
-    <a data-link="notebook" href="{{ .RelPermalink }}#nb-{{ $slug }}">{{ humanize $slug }}</a>
-  </p>
+    {{- with $w.notebook }}
+      {{- $slug := string . }}
+      {{- with site.GetPage "/student-lab" }}
+    <div class="week-notebook grid gap-x-6 gap-y-1.5 px-5 py-4 sm:grid-cols-[5.5rem_minmax(0,1fr)]">
+      <p class="hidden sm:block"></p>
+      <div class="flex flex-wrap items-start gap-x-3 gap-y-1.5 sm:flex-nowrap">
+        <span data-chip class="chip bg-emerald-100 text-emerald-800">Lab</span>
+        <p class="basis-full text-sm leading-snug text-slate-600 sm:basis-auto">
+          <a data-link="notebook" href="{{ .RelPermalink }}#nb-{{ $slug }}">{{ humanize $slug }}</a>, optional, in the Student Lab
+        </p>
+      </div>
+    </div>
+      {{- end }}
     {{- end }}
-  {{- end }}
+  </div>
 </section>

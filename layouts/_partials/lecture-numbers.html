@@ -1,0 +1,13 @@
+{{- /* Returns each lecture's number, as a dict from "YYYY-MM-DD" to 1, 2, 3 and so on. Only lecture days are
+       counted, in calendar.yaml order. Review and exam days get no number. */ -}}
+{{- $n := 0 -}}
+{{- $numbers := dict -}}
+{{- range (partial "term.html" .).calendar -}}
+  {{- range .days -}}
+    {{- if eq (lower (string (.type | default "lecture"))) "lecture" -}}
+      {{- $n = add $n 1 -}}
+      {{- $numbers = merge $numbers (dict ((time.AsTime .date).Format "2006-01-02") $n) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $numbers -}}

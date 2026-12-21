@@ -1,21 +1,17 @@
-{{- /* One paper in a day's readings: its title, a Required or Recommended tag, its name, journal and type,
-       what to read in it, and a PDF button. The button is gray until the paper has a URL.
-       Input: "paper" (a dict from day-links.html) and "required" (true or false). */ -}}
+{{- /* One paper in a day's readings: a Required or Recommended chip, its name and title, what to read in it,
+       and a PDF button. The button is gray until the paper has a URL. The journal and type in links.yaml
+       aren't shown. Input: "paper" (a dict from day-links.html) and "required" (true or false). */ -}}
 {{- $p := .paper -}}
-{{- $types := dict
-  "review" "text-brand-700"
-  "experimental" "text-emerald-700"
--}}
-<li data-paper="{{ $p.type }}" data-reading="{{ cond .required "required" "recommended" }}" class="flex items-start justify-between gap-3">
-  <div class="min-w-0">
-    <p data-paper-title class="text-sm leading-snug font-medium text-slate-900">{{ $p.title }}</p>
-    <p class="mt-0.5 text-xs leading-5 text-slate-500">
-      {{- if .required }}<span data-tag class="rounded bg-brand-100 px-1.5 py-px text-[0.625rem] font-semibold tracking-wide text-brand-800 uppercase">Required</span>
-      {{- else }}<span data-tag class="rounded bg-slate-100 px-1.5 py-px text-[0.625rem] font-semibold tracking-wide text-slate-600 uppercase">Recommended</span>{{ end }}
-      {{- with $p.name }} <span class="font-medium text-slate-700">{{ . }}</span>{{ end }}
-      {{- with $p.journal }}{{ if $p.name }} · {{ else }} {{ end }}{{ . }}{{ end }}
-      {{- with $p.type }} · <span class="font-medium {{ index $types (lower .) | default "text-slate-600" }}">{{ humanize . }}</span>{{ end -}}
-    </p>
+<li data-paper="{{ $p.type }}" data-reading="{{ cond .required "required" "recommended" }}" class="flex flex-wrap items-start gap-x-3 gap-y-1.5 sm:flex-nowrap">
+  {{- if .required }}
+  <span data-tag class="chip bg-brand-100 text-brand-800">Required</span>
+  {{- else }}
+  <span data-tag class="chip bg-white text-slate-500 ring-1 ring-slate-200 ring-inset">Recommended</span>
+  {{- end }}
+  <div class="order-last min-w-0 basis-full sm:order-none sm:basis-auto sm:flex-1">
+    <p class="text-sm leading-snug text-slate-900">
+      {{- with $p.name }}<span class="font-semibold">{{ . }}</span> · {{ end -}}
+      <span data-paper-title>{{ $p.title }}</span></p>
     {{- with $p.readLine }}
     <p data-read class="mt-1 text-sm leading-6 text-slate-600"><span class="font-medium text-slate-700">Read:</span> {{ . | markdownify }}</p>
     {{- end }}

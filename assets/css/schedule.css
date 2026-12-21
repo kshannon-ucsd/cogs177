@@ -2,23 +2,28 @@
    layouts/_partials/schedule/. This file has the styles that depend on state, such as whether a link is
    posted and which week is current, plus the waving hand and the print styles. */
 @layer components {
-  /* Day and notebook links are blue once posted, and gray with no href while links.yaml still has "". */
+  /* The label at the start of each row: LEC 1, REVIEW, EXAM, LAB, REQUIRED or RECOMMENDED. The templates add its colors.
+     On a phone it sits on its own line, above the text. */
+  [data-schedule] .chip {
+    @apply mt-px inline-block w-auto shrink-0 rounded-md px-2 py-0.5 text-center sm:w-28 sm:px-0 text-[0.6875rem] font-semibold tracking-wide uppercase;
+  }
+  /* Day and notebook links are blue and underlined once posted, and gray with no href while links.yaml still has "". */
   [data-schedule] a[data-link] {
-    @apply rounded-md bg-white px-2 py-1 text-xs font-semibold text-brand-700 ring-1 ring-brand-200 ring-inset hover:bg-brand-50;
+    @apply font-medium text-brand-700 underline decoration-brand-200 underline-offset-2 hover:text-brand-900 hover:decoration-brand-500;
   }
   [data-schedule] a[data-link]:not([href]) {
-    @apply cursor-default bg-transparent text-slate-400 ring-slate-200 hover:bg-transparent;
-  }
-  /* A paper's PDF button is also blue once its URL is posted, and gray with no href until then. */
-  [data-schedule] a[data-pdf] {
-    @apply inline-flex shrink-0 items-center gap-1 rounded-md bg-white px-2 py-1 text-xs font-semibold text-brand-700 ring-1 ring-brand-200 ring-inset hover:bg-brand-50;
-  }
-  [data-schedule] a[data-pdf]:not([href]) {
-    @apply cursor-default text-slate-400 ring-slate-200 hover:bg-transparent;
+    @apply cursor-default text-slate-400 no-underline;
   }
   [data-schedule] a[data-link="demo"],
   [data-schedule] a[data-link="notebook"] {
-    @apply bg-brand-600 text-white ring-brand-600 hover:bg-brand-700;
+    @apply font-semibold;
+  }
+  /* A paper's PDF button is blue once its URL is posted, and gray with no href until then. */
+  [data-schedule] a[data-pdf] {
+    @apply ml-auto inline-flex shrink-0 items-center gap-1 rounded-md bg-white px-2 py-1 text-xs sm:ml-0 font-semibold text-brand-700 ring-1 ring-brand-200 ring-inset hover:bg-brand-50;
+  }
+  [data-schedule] a[data-pdf]:not([href]) {
+    @apply cursor-default text-slate-400 ring-slate-200 hover:bg-transparent;
   }
 
   /* assets/ts/jump.ts marks the current week with data-current="true". */

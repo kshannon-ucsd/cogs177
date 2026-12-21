@@ -1,16 +1,12 @@
-{{- /* The readings for one class day, in one list with the required papers first and the recommended ones after.
-       schedule/paper.html draws each paper. Input: dict "links" from day-links.html, whose required and
-       recommended lists come from links.yaml. */ -}}
+{{- /* The papers for one class day, required first and then recommended. schedule/paper.html draws each one.
+       Input: dict "links" from day-links.html. */ -}}
 {{- $items := slice -}}
 {{- range .links.required }}{{ $items = $items | append (dict "paper" . "required" true) }}{{ end -}}
 {{- range .links.recommended }}{{ $items = $items | append (dict "paper" . "required" false) }}{{ end -}}
 {{- with $items }}
-<div data-readings class="mt-4 border-l-2 border-brand-200 pl-3.5">
-  <h5 class="text-[0.6875rem] font-semibold tracking-wider text-brand-700 uppercase">Readings</h5>
-  <ul class="mt-2 space-y-3">
-    {{- range . }}
-    {{ partial "schedule/paper.html" . }}
-    {{- end }}
-  </ul>
-</div>
+<ul data-readings class="mt-3 space-y-3">
+  {{- range . }}
+  {{ partial "schedule/paper.html" . }}
+  {{- end }}
+</ul>
 {{- end }}

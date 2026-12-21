@@ -1,45 +1,51 @@
-{{- /* One class day. Input: a day from calendar.yaml.
-       The date goes above the title, the links on the right and the papers below, from schedule/readings.html.
+{{- /* One class day, in two columns like the cogs9 schedule. The date is on the left. On the right is a chip
+       (LEC 1, REVIEW or EXAM), the title, the day's links and then its papers, from schedule/readings.html.
        The slides and podcast links come from day-links.html, and the demo link shows once its page exists.
-       A link that isn't posted yet is a gray chip with no href, and so is Readings until the day has papers.
-       Exam days show only the links that are posted. */ -}}
+       A link that isn't posted yet is gray with no href, and so is Readings until the day has papers.
+       Exam days show only the links that are posted. Input: a day from calendar.yaml. */ -}}
 {{- $d := . -}}
 {{- $date := time.AsTime $d.date -}}
 {{- $iso := $date.Format "2006-01-02" -}}
 {{- $type := lower (string ($d.type | default "lecture")) -}}
-{{- $badges := dict
-  "review" (dict "label" "Review" "class" "bg-brand-100 text-brand-800")
-  "exam" (dict "label" "Exam" "class" "bg-brand-600 text-white")
+{{- $chip := dict "label" "Lec" "class" "bg-slate-100 text-slate-600" -}}
+{{- with index (partialCached "lecture-numbers.html" . "lecture-numbers") $iso -}}
+  {{- $chip = merge $chip (dict "label" (printf "Lec %d" .)) -}}
+{{- end -}}
+{{- if eq $type "review" }}{{ $chip = dict "label" "Review" "class" "bg-violet-100 text-violet-800" }}{{ end -}}
+{{- if eq $type "exam" }}{{ $chip = dict "label" "Exam" "class" "bg-slate-900 text-white" }}{{ end -}}
+{{- $links := partial "day-links.html" $d -}}
+{{- $chips := slice
+  (dict "key" "slides" "name" "Slides" "url" $links.slides "later" "Not posted yet")
+  (dict "key" "podcast" "name" "Podcast" "url" $links.podcast "later" "Posted after class")
 -}}
-{{- $badge := index $badges $type -}}
-<article data-date="{{ $iso }}" data-type="{{ $type }}" class="px-5 py-4 {{ if eq $type "exam" }}bg-brand-50/50{{ end }}">
-  {{- $links := partial "day-links.html" $d }}
-  {{- $chips := slice
-    (dict "key" "slides" "name" "Slides" "url" $links.slides "later" "Not posted yet")
-    (dict "key" "podcast" "name" "Podcast" "url" $links.podcast "later" "Posted after class")
-  }}
-  {{- if not (or $links.required $links.recommended) }}{{ $chips = $chips | append (dict "key" "readings" "name" "Readings" "url" "#" "later" "Not posted yet") }}{{ end }}
-  <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-    <div class="min-w-0">
-      <p class="text-xs font-medium text-slate-500"><time datetime="{{ $iso }}">{{ $date.Format "Mon, Jan 2" }}</time></p>
-      <h4 class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold text-slate-900">
-        {{- with $badge }}<span class="rounded px-1.5 py-px text-[0.6875rem] font-semibold tracking-wide uppercase {{ .class }}">{{ .label }}</span>{{ end -}}
-        <span>{{ $d.title }}</span></h4>
+{{- if not (or $links.required $links.recommended) }}{{ $chips = $chips | append (dict "key" "readings" "name" "Readings" "url" "#" "later" "Not posted yet") }}{{ end -}}
+{{- $show := slice -}}
+{{- range $chips }}{{ if or (ne .url "#") (ne $type "exam") }}{{ $show = $show | append . }}{{ end }}{{ end -}}
+{{- $demo := false -}}
+{{- with $d.demo }}{{ with site.GetPage (printf "/demos/%s" .) }}{{ $demo = . }}{{ end }}{{ end -}}
+<article data-date="{{ $iso }}" data-type="{{ $type }}" class="grid gap-x-6 gap-y-1.5 px-5 py-4 sm:grid-cols-[5.5rem_minmax(0,1fr)] {{ if eq $type "exam" }}bg-slate-50{{ end }}">
+  <p class="text-sm font-medium text-slate-500 sm:pt-0.5"><time datetime="{{ $iso }}">{{ $date.Format "Mon Jan 2" }}</time></p>
+  <div class="min-w-0">
+    <div class="flex flex-wrap items-start gap-x-3 gap-y-1.5 sm:flex-nowrap">
+      <span data-chip class="chip {{ $chip.class }}">{{ $chip.label }}</span>
+      <div class="min-w-0 basis-full sm:basis-auto">
+        <h4 class="leading-snug font-semibold text-slate-900">{{ $d.title }}</h4>
+        {{- if or $show $demo }}
+        <p class="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          {{- range $show }}
+            {{- if ne .url "#" }}
+          <a data-link="{{ .key }}" href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
+            {{- else }}
+          <a data-link="{{ .key }}" aria-disabled="true" title="{{ .later }}">{{ .name }}</a>
+            {{- end }}
+          {{- end }}
+          {{- with $demo }}
+          <a data-link="demo" href="{{ .RelPermalink }}">Demo: {{ .Title }}</a>
+          {{- end }}
+        </p>
+        {{- end }}
+      </div>
     </div>
-    <p class="flex flex-wrap gap-1.5">
-      {{- range $chips }}
-        {{- if ne .url "#" }}
-      <a data-link="{{ .key }}" href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
-        {{- else if ne $type "exam" }}
-      <a data-link="{{ .key }}" aria-disabled="true" title="{{ .later }}">{{ .name }}</a>
-        {{- end }}
-      {{- end }}
-      {{- with $d.demo }}
-        {{- with site.GetPage (printf "/demos/%s" .) }}
-      <a data-link="demo" href="{{ .RelPermalink }}">Demo: {{ .Title }}</a>
-        {{- end }}
-      {{- end }}
-    </p>
+    {{- partial "schedule/readings.html" (dict "links" $links) }}
   </div>
-  {{- partial "schedule/readings.html" (dict "links" $links) }}
 </article>

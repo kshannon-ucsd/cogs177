@@ -54,20 +54,21 @@ def test_one_list_required_first_without_the_untitled_one(week):
     _, first, _ = week
     papers = first.locator("[data-readings] [data-paper]")
     expect(papers).to_have_count(4)
-    for n, (paper, tag) in enumerate(((POSTED, "Required"), (UNPOSTED, "Required"), (NOTHING_YET, "Required"),
-                                      (RECOMMENDED, "Recommended"))):
-        expect(papers.nth(n)).to_have_attribute("data-reading", tag.lower())
+    for n, (paper, reading, tag) in enumerate(((POSTED, "required", "Required"), (UNPOSTED, "required", "Required"),
+                                               (NOTHING_YET, "required", "Required"),
+                                               (RECOMMENDED, "recommended", "Recommended"))):
+        expect(papers.nth(n)).to_have_attribute("data-reading", reading)
         expect(papers.nth(n).locator("[data-tag]")).to_have_text(tag)
         expect(papers.nth(n).locator("[data-paper-title]")).to_have_text(paper["title"])
-        expect(papers.nth(n)).to_contain_text(f'{tag} {paper["name"]} · {paper["journal"]}')
+        expect(papers.nth(n)).to_contain_text(f'{paper["name"]} · {paper["title"]}')
 
 
-def test_the_paper_type_follows_its_journal(week):
+def test_journal_and_type_are_not_shown(week):
     _, first, _ = week
-    posted, unposted, _, recommended = (first.locator("[data-readings] [data-paper]").nth(n) for n in range(4))
-    expect(posted).to_contain_text("Ada 2000 · Journal A · Review")
-    expect(unposted).to_contain_text("Bea et al. 2001 · Journal B · Experimental")
-    expect(recommended).not_to_contain_text("Journal D ·")   # no type, no trailing dot
+    posted, unposted = (first.locator("[data-readings] [data-paper]").nth(n) for n in (0, 1))
+    expect(posted).not_to_contain_text("Journal A")
+    expect(posted).not_to_contain_text("Review")
+    expect(unposted).not_to_contain_text("Experimental")
 
 
 def test_the_pdf_button_is_the_only_link_and_waits_for_its_url(week):
