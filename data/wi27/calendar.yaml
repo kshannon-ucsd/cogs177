@@ -16,7 +16,7 @@
   release: "2027-01-03"
   days:
     - { date: "2027-01-05", type: lecture, title: "Overview: space and time in the brain" }
-    - { date: "2027-01-07", type: lecture, title: "Parietal cortex: hemineglect", demo: neglect }
+    - { date: "2027-01-07", type: lecture, title: "Parietal cortex: hemineglect" }
 
 - week: 2
   release: "2027-01-10"
