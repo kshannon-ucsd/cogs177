@@ -78,62 +78,14 @@ days:
         title: "Head position signals used by parietal neurons to encode locations of visual stimuli"
         journal: "Nature"
         url: "https://doi.org/10.1038/375232a0"
-        read: []
+        read: The whole paper. Figure 2 shows a gain field. Turning the head changes how strongly the cell fires, but not where its receptive field is.
       - type: review
         name: "Cohen & Andersen 2002"
         title: "A common reference frame for movement plans in the posterior parietal cortex"
         journal: "Nature Reviews Neuroscience"
         url: "https://doi.org/10.1038/nrn873"
         read: []
-    recommended:
-      - type: ""
-        name: "Andersen & Cui 2009"
-        title: "Intention, Action Planning, and Decision Making in Parietal-Frontal Circuits"
-        journal: "Neuron"
-        url: "https://www.cell.com/article/S0896627309006394/pdf"
-        read: []
-      - type: ""
-        name: "Buneo et al. 2002"
-        title: "Direct visuomotor transformations for reaching"
-        journal: "Nature"
-        url: "https://doi.org/10.1038/416632a"
-        read: []
-      - type: ""
-        name: "Andersen 1997"
-        title: "Multimodal integration for the representation of space in the posterior parietal cortex"
-        journal: "Philosophical Transactions of the Royal Society B"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1692052/pdf/9368930.pdf"
-        read: []
-      - type: ""
-        name: "Pesaran et al. 2006"
-        title: "Dorsal Premotor Neurons Encode the Relative Position of the Hand, Eye, and Goal during Reach Planning"
-        journal: "Neuron"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3066049/pdf/nihms16712.pdf"
-        read: []
-      - type: ""
-        name: "Bernier & Grafton 2010"
-        title: "Human Posterior Parietal Cortex Flexibly Determines Reference Frames for Reaching Based on Sensory Context"
-        journal: "Neuron"
-        url: "https://www.cell.com/article/S0896627310009098/pdf"
-        read: []
-      - type: ""
-        name: "Avillac et al. 2005"
-        title: "Reference frames for representing visual and tactile locations in parietal cortex"
-        journal: "Nature Neuroscience"
-        url: "https://doi.org/10.1038/nn1480"
-        read: []
-      - type: ""
-        name: "Pouget et al. 2002"
-        title: "A computational perspective on the neural basis of multisensory spatial representations"
-        journal: "Nature Reviews Neuroscience"
-        url: "https://doi.org/10.1038/nrn914"
-        read: []
-      - type: ""
-        name: "Snyder et al. 1998"
-        title: "Separate body- and world-referenced representations of visual space in parietal cortex"
-        journal: "Nature"
-        url: "https://doi.org/10.1038/29777"
-        read: []
+    recommended: []
 
   # Week 2: Motor cortex: tuning and population vectors
   "2027-01-14":
@@ -145,69 +97,19 @@ days:
         title: "Differential Representation of Perception and Action in the Frontal Cortex"
         journal: "Science"
         url: "https://doi.org/10.1126/science.1087788"
+        read: The whole paper. Figures 3 and 4 use population vectors, like the class demo. Motor cortex follows the path the hand took, and premotor cortex follows the path the monkey saw.
+    recommended:
+      - type: experimental
+        name: "Velliste et al. 2008"
+        title: "Cortical control of a prosthetic arm for self-feeding"
+        journal: "Nature"
+        url: "https://doi.org/10.1038/nature06996"
         read: []
       - type: review
         name: "Omrani et al. 2017"
         title: "Perspectives on classical controversies about the motor cortex"
         journal: "Journal of Neurophysiology"
         url: "https://www.physiology.org/doi/pdf/10.1152/jn.00795.2016"
-        read: []
-    recommended:
-      - type: ""
-        name: "Velliste et al. 2008"
-        title: "Cortical control of a prosthetic arm for self-feeding"
-        journal: "Nature"
-        url: "https://doi.org/10.1038/nature06996"
-        read: []
-      # low-confidence match for Doug's "Scott - motor control review": check; alternative: Scott 2012 Trends Cogn Sci
-      - type: ""
-        name: "Scott 2004"
-        title: "Optimal feedback control and the neural basis of volitional motor control"
-        journal: "Nature Reviews Neuroscience"
-        url: "https://doi.org/10.1038/nrn1427"
-        read: []
-      # low-confidence match for Doug's "Scott - motor cortex and 'pathlets'": check
-      - type: ""
-        name: "Scott 2008"
-        title: "Inconvenient Truths about neural processing in primary motor cortex"
-        journal: "The Journal of Physiology"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2375659/pdf/tjp0586-1217.pdf"
-        read: []
-      - type: ""
-        name: "Kakei et al. 2001"
-        title: "Direction of action is represented in the ventral premotor cortex"
-        journal: "Nature Neuroscience"
-        url: "https://doi.org/10.1038/nn726"
-        read: []
-      - type: ""
-        name: "Kakei et al. 1999"
-        title: "Muscle and Movement Representations in the Primary Motor Cortex"
-        journal: "Science"
-        url: "https://doi.org/10.1126/science.285.5436.2136"
-        read: []
-      - type: ""
-        name: "Reina et al. 2001"
-        title: "On the Relationship Between Joint Angular Velocity and Motor Cortical Discharge During Reaching"
-        journal: "Journal of Neurophysiology"
-        url: "https://doi.org/10.1152/jn.2001.85.6.2576"
-        read: []
-      - type: ""
-        name: "Bhattacharyya et al. 2009"
-        title: "Parietal Reach Region Encodes Reach Depth Using Retinal Disparity and Vergence Angle Signals"
-        journal: "Journal of Neurophysiology"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2724352/"
-        read: []
-      - type: ""
-        name: "Hatsopoulos et al. 2007"
-        title: "Encoding of Movement Fragments in the Motor Cortex"
-        journal: "Journal of Neuroscience"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6672361/pdf/zns5105.pdf"
-        read: []
-      - type: ""
-        name: "Kargo & Nitz 2003"
-        title: "Early Skill Learning Is Expressed through Selection and Tuning of Cortically Represented Muscle Synergies"
-        journal: "Journal of Neuroscience"
-        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6741030/pdf/02311255.pdf"
         read: []
 
   # Week 3: Place cells
