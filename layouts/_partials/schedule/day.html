@@ -1,7 +1,7 @@
 {{- /* One class day, in two columns like the cogs9 schedule. The date is on the left. On the right is a chip
        (LEC 1, REVIEW or EXAM), the title, the day's links and then its papers, from schedule/readings.html.
        The slides and podcast links come from day-links.html, and the demo link shows once its page exists.
-       A link that isn't posted yet is gray with no href, and so is Readings until the day has papers.
+       A link is a button, like a paper's PDF button. One that isn't posted yet is gray with no href, and so is Readings until the day has papers.
        Exam days show only the links that are posted. Input: a day from calendar.yaml. */ -}}
 {{- $d := . -}}
 {{- $date := time.AsTime $d.date -}}
@@ -31,10 +31,10 @@
       <div class="min-w-0 basis-full sm:basis-auto">
         <h4 class="leading-snug font-semibold text-slate-900">{{ $d.title }}</h4>
         {{- if or $show $demo }}
-        <p class="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        <p class="mt-1.5 flex flex-wrap gap-1.5">
           {{- range $show }}
             {{- if ne .url "#" }}
-          <a data-link="{{ .key }}" href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
+          <a data-link="{{ .key }}" href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}{{ partial "icon.html" (dict "name" "external" "class" "size-3") }}</a>
             {{- else }}
           <a data-link="{{ .key }}" aria-disabled="true" title="{{ .later }}">{{ .name }}</a>
             {{- end }}

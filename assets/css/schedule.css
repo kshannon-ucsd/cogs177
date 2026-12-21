@@ -7,23 +7,23 @@
   [data-schedule] .chip {
     @apply mt-px inline-block w-auto shrink-0 rounded-md px-2 py-0.5 text-center sm:w-20 sm:px-0 text-[0.6875rem] font-semibold tracking-wide uppercase;
   }
-  /* Day and notebook links are blue and underlined once posted, and gray with no href while links.yaml still has "". */
-  [data-schedule] a[data-link] {
-    @apply font-medium text-brand-700 underline decoration-brand-200 underline-offset-2 hover:text-brand-900 hover:decoration-brand-500;
+  /* A class day's Slides, Podcast and Demo buttons and a paper's PDF button are blue once posted, and gray
+     with no href while links.yaml still has "". */
+  [data-schedule] a[data-pdf],
+  [data-schedule] a[data-link]:not([data-link="notebook"]) {
+    @apply inline-flex shrink-0 items-center gap-1 rounded-md bg-white px-2 py-1 text-xs font-semibold text-brand-700 ring-1 ring-brand-200 ring-inset hover:bg-brand-50;
   }
+  [data-schedule] a[data-pdf]:not([href]),
   [data-schedule] a[data-link]:not([href]) {
-    @apply cursor-default text-slate-400 no-underline;
-  }
-  [data-schedule] a[data-link="demo"],
-  [data-schedule] a[data-link="notebook"] {
-    @apply font-semibold;
-  }
-  /* A paper's PDF button is blue once its URL is posted, and gray with no href until then. */
-  [data-schedule] a[data-pdf] {
-    @apply ml-auto inline-flex shrink-0 items-center gap-1 rounded-md bg-white px-2 py-1 text-xs sm:ml-0 font-semibold text-brand-700 ring-1 ring-brand-200 ring-inset hover:bg-brand-50;
-  }
-  [data-schedule] a[data-pdf]:not([href]) {
     @apply cursor-default text-slate-400 ring-slate-200 hover:bg-transparent;
+  }
+  /* On a phone, the PDF button sits at the right of the paper's chip. */
+  [data-schedule] a[data-pdf] {
+    @apply ml-auto sm:ml-0;
+  }
+  /* The notebook link in a week's LAB row is part of a sentence, so it's a plain link. */
+  [data-schedule] a[data-link="notebook"] {
+    @apply font-semibold text-brand-700 underline decoration-brand-200 underline-offset-2 hover:text-brand-900 hover:decoration-brand-500;
   }
 
   /* assets/ts/jump.ts marks the current week with data-current="true". */
