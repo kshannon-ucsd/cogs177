@@ -1,4 +1,4 @@
-# Checks and system tests on every push and pull request. Deploying is pages.yml's job.
+# Runs the build checks and system tests on every push and pull request. pages.yml deploys the site.
 name: CI
 
 on:
@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 
-# A newer push to the same branch replaces a run that is still going.
+# A new push to the same branch cancels the run that is still going.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -24,7 +24,7 @@ jobs:
 
       - uses: prefix-dev/setup-pixi@v0.11.3
         with:
-          pixi-version: v0.87.0   # the pixi that wrote pixi.lock
+          pixi-version: v0.87.0   # Use the pixi version that wrote pixi.lock.
           environments: default test
           locked: true
           cache: true

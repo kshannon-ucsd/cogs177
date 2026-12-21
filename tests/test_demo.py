@@ -1,5 +1,8 @@
-"""The demos run, reset, take keys, and have a presenter mode. Console errors fail the test (see conftest).
-DEMO gets every check; every demo gets one test that runs through its own canvases and presets."""
+"""The demos run, reset, respond to keys and have a presenter mode.
+
+DEMO gets every check, and every demo gets one test that runs through its own canvases and presets.
+The page fixture in conftest.py fails a test on any console error.
+"""
 
 import pytest
 import yaml
@@ -7,7 +10,7 @@ from playwright.sync_api import expect
 
 from conftest import DEMO, ROOT
 
-# Everything about the demo except its per-frame counters, as one string, to see that a key did something.
+# The demo's state as one string, without its per-frame counters, so a test can tell that a key did something.
 STATE_JS = """() => {
     const demo = document.querySelector('[data-demo]');
     const attrs = [...demo.attributes].map(a => `${a.name}=${a.value}`)
@@ -65,7 +68,7 @@ def test_space_pauses_and_plays(demo):
 def test_key_2_changes_state(demo):
     before, t = demo.evaluate(STATE_JS), sim_time(demo)
     demo.keyboard.press("2")
-    # Either the demo restarted (sim time dropped) or its attributes or preset buttons changed.
+    # Pass if the sim time dropped because the demo restarted, or if its attributes or preset buttons changed.
     demo.wait_for_function(
         f"([before, t]) => Number(document.querySelector('[data-demo]').dataset.simTime) < t"
         f" || ({STATE_JS})() !== before",
@@ -83,7 +86,7 @@ def test_present_mode_hides_sidebar(page, site):
 
 
 def _demos():
-    """Every demo folder, with its front matter (canvases, presets)."""
+    """Return every demo folder with its front matter, which lists its canvases and presets."""
     return [pytest.param(index.parent.name, yaml.safe_load(index.read_text().split("---")[1]), id=index.parent.name)
             for index in sorted((ROOT / "content/demos").glob("*/index.md"))]
 

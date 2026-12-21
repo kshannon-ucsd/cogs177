@@ -1,7 +1,7 @@
-"""Every internal link and asset on our pages points at a file that was built.
+"""Every internal link and asset on the site's pages points at a file that was built.
 
-"#", same-page "#fragment", mailto: and external links are allowed. A link to another page
-with a #fragment must point at an id on that page. JupyterLite's own pages (lab/) are skipped.
+Links to "#", same-page "#fragment" links, mailto: links and external links are allowed. A link to
+another page with a #fragment must point at an id on that page. JupyterLite's own pages in lab/ are skipped.
 """
 
 from urllib.parse import urljoin, urlsplit

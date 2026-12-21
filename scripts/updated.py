@@ -1,15 +1,15 @@
-"""pixi run updated: when each week's material last changed, from git. Writes _build/updated.json,
-e.g. {"2": "2027-01-11", "3": "2026-12-01"} (dates in the site's time zone).
+"""Find when each week's material last changed in git, for pixi run updated.
 
-A week's material is:
-  - its class days in links.yaml (slides, podcast and papers)
-  - its entry in calendar.yaml, except `week` and `release` (moving its dates is not new material)
-  - its demo folders (content/demos/<demo>/) and its notebook (notebooks/<name>.ipynb)
-The date is the newest commit that changed any of these lines or files. Edits not yet committed count as today.
+Writes _build/updated.json, for example {"2": "2027-01-11", "3": "2026-12-01"}, with dates in the
+site's time zone. A week's material is:
+  - its class days in links.yaml: slides, podcast and papers
+  - its entry in calendar.yaml, except `week` and `release`, because moving a week's dates isn't new material
+  - its demo folders in content/demos/ and its notebook in notebooks/
+A week's date is the newest commit that changed any of these lines or files. Uncommitted edits count as today.
 
-The home page shows "Last updated" only on weeks that have something in them
-(layouts/_partials/schedule/updated.html), so a week nobody has filled in shows no date.
-Needs the full git history: CI checks out with fetch-depth: 0.
+The home page shows "Last updated" only on weeks that have something in them, so a week nobody has
+filled in shows no date. That rule is in layouts/_partials/schedule/updated.html.
+This needs the full git history, so CI checks out with fetch-depth: 0.
 """
 
 import datetime
@@ -31,9 +31,12 @@ def git(*args):
 
 
 def line_times(path):
-    """Commit time of every line of a file, 1-based: {line: unix time}. Uncommitted lines get the current time."""
+    """Return the commit time of each line of a file as {line number: unix time}, counting from 1.
+
+    Uncommitted lines get the current time.
+    """
     result = git("blame", "--line-porcelain", "--", str(path.relative_to(ROOT)))
-    if result.returncode != 0:   # not in git yet: every line is new
+    if result.returncode != 0:   # The file isn't in git yet, so every line is new.
         now = int(datetime.datetime.now().timestamp())
         return {n: now for n in range(1, len(path.read_text().splitlines()) + 1)}
     times, line = {}, None
@@ -47,10 +50,13 @@ def line_times(path):
 
 
 def lines(first, last, text):
-    """1-based numbers of the lines from YAML node first (e.g. a key) to the end of node last (e.g. its
-    value), leaving out blank and comment-only lines. text: the file's lines."""
-    # A block value ends where the next key starts: that line belongs to the next key, unless the
-    # value ended partway along it (a one-line { ... } entry).
+    """Return the line numbers, counting from 1, from YAML node first to the end of node last.
+
+    first is usually a key and last its value. Blank and comment-only lines are left out.
+    text is the file's lines.
+    """
+    # A block value ends at the start of the next key's line, so that line isn't part of it. A value
+    # that ends partway along a line, like a one-line { ... } entry, keeps that line.
     end = last.end_mark.line
     if end >= len(text) or not text[end][:last.end_mark.column].strip():
         end -= 1
@@ -59,7 +65,10 @@ def lines(first, last, text):
 
 
 def path_time(path):
-    """Newest commit time of a file or folder; the current time if it has uncommitted changes. None if not in git."""
+    """Return the newest commit time of a file or folder.
+
+    Returns the current time if it has uncommitted changes, or None if it isn't in git.
+    """
     rel = str(path.relative_to(ROOT))
     if git("status", "--porcelain", "--", rel).stdout.strip():
         return int(datetime.datetime.now().timestamp())

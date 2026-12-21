@@ -1,16 +1,19 @@
-# Winter 2027 schedule. Set once per term. No URLs here: every link lives in links.yaml.
+# The Winter 2027 schedule, set once per term. All links go in links.yaml, not here.
+# Every week is on the site all quarter and shows whatever it has. To hide a demo or a notebook until
+# it's ready, leave it out or comment out its line with #.
 #
-# Every week shows on the site all quarter, with whatever it has. To hold back a demo or a notebook, leave it
-# out (or comment the line out with #) until it's ready.
+# Each week has:
+#   release        the Sunday before the week starts. The site uses it for the week's dates and for
+#                  "Jump to this week".
+#   days           the class days. Each has a date, a type (lecture, review or exam), a title and, if
+#                  there is one, a demo, which is a folder name in content/demos/.
+#   notebook       optional. One Student Lab notebook, given as its file name in notebooks/ without .ipynb.
+#   notebook_wip   optional. Set it to true while the notebook is being written. The site then marks it
+#                  WIP and turns off Open and Download.
+# Write dates as quoted strings, "YYYY-MM-DD", and keep the class days in date order.
 #
-# `release` is the Sunday before the week starts: it sets the week's dates and "Jump to this week".
-# Each class day has a date, a type (lecture | review | exam), a title, and optionally a demo
-# (a folder name in content/demos/). A week can have one Student Lab notebook (a file name in
-# notebooks/, without .ipynb); `notebook_wip: true` shows it as WIP, with Open and Download turned
-# off, while it's being written. Dates are quoted strings, YYYY-MM-DD, in order.
-#
-# Podcast links number the class days 1, 2, 3... in this order (see links.yaml). If a class is not
-# recorded, add `recorded: false` to that day so the days after it keep the right numbers.
+# The podcast links number the class days 1, 2, 3 and so on in this order. If a class isn't recorded,
+# add `recorded: false` to that day so the days after it keep the right numbers.
 
 - week: 1
   release: "2027-01-03"

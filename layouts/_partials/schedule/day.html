@@ -1,8 +1,8 @@
 {{- /* One class day. Input: a day from calendar.yaml.
-       The date above the title, the day's links on the right (slides and podcast from day-links.html, a demo
-       when its page exists) and the day's papers below (schedule/readings.html). A link not posted yet is a
-       grey chip that goes nowhere (no href), and so is "Readings" until the day has papers. Exam days show
-       only what is posted. */ -}}
+       The date goes above the title, the links on the right and the papers below, from schedule/readings.html.
+       The slides and podcast links come from day-links.html, and the demo link shows once its page exists.
+       A link that isn't posted yet is a gray chip with no href, and so is Readings until the day has papers.
+       Exam days show only the links that are posted. */ -}}
 {{- $d := . -}}
 {{- $date := time.AsTime $d.date -}}
 {{- $iso := $date.Format "2006-01-02" -}}

@@ -1,4 +1,4 @@
-"""Student Lab: a week's notebook card links to JupyterLite and to the .ipynb download."""
+"""On the Student Lab page, a week's notebook card links to JupyterLite and to the .ipynb download."""
 
 from urllib.parse import parse_qs, urljoin, urlsplit
 from urllib.request import urlopen
@@ -19,7 +19,7 @@ def test_open_notebook_card(static_page, site):
     assert open_url.path.startswith(f"{BASE_PATH}lab/"), f"Open goes to {open_url.geturl()}, not JupyterLite"
     assert f"{NOTEBOOK}.ipynb" in open_url.geturl()
 
-    # The notebook the Open link names is in the JupyterLite build (JupyterLite serves contents from files/).
+    # The notebook that the Open link names is in the JupyterLite build, which serves notebooks from files/.
     path = parse_qs(open_url.query).get("path", [f"{NOTEBOOK}.ipynb"])[0]
     assert (site.root / "lab" / "files" / path).is_file(), f"lab/files/{path} is not in the JupyterLite build"
 

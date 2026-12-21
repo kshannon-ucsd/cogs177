@@ -1,7 +1,7 @@
-"""Start a Student Lab notebook from the template: pixi run new-notebook <name>
+"""Start a new Student Lab notebook from the template with pixi run new-notebook <name>.
 
-Copies notebooks/_template.ipynb to notebooks/<name>.ipynb and never overwrites.
-To put it on the Student Lab page, add `notebook: <name>` to its week in data/<term>/calendar.yaml.
+Copies notebooks/_template.ipynb to notebooks/<name>.ipynb. It won't overwrite a notebook that already exists.
+To show the notebook on the Student Lab page, add `notebook: <name>` to its week in data/<term>/calendar.yaml.
 """
 
 import re

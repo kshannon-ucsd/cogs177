@@ -1,4 +1,4 @@
-"""The "jump to this week" button finds the right week (?today= pretends another day)."""
+"""The "Jump to this week" button finds the right week. The ?today= parameter pretends it's another day."""
 
 import pytest
 from playwright.sync_api import expect

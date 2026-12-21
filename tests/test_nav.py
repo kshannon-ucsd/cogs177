@@ -1,5 +1,7 @@
-"""Every page has the main nav and the four course links. A course link has no href until links.yaml has its URL,
-and no page links to "#"."""
+"""Every page has the main nav and the four course links.
+
+A course link has no href until links.yaml has its URL, and no page links to "#".
+"""
 
 from urllib.parse import urljoin
 

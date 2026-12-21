@@ -1,6 +1,5 @@
-{{- /* Top of the home page: title, the waving welcome line, term/time/room pills with icons, staff
-       by role (no photos: those are on the Staff page) and the "Jump to this week" link.
-       The link points at week 1 until assets/ts/jump.ts finds the current week. */ -}}
+{{- /* The top of the home page. It shows the title and welcome line, pills with the term, time and room, the staff
+       by role, and the "Jump to this week" link. The link points at week 1 until assets/ts/jump.ts finds the current week. */ -}}
 {{- $t := partial "term.html" . -}}
 {{- $c := $t.course -}}
 <header data-course-header>
@@ -19,9 +18,8 @@
       {{- partial "icon.html" (dict "name" .icon "class" "size-4 shrink-0 text-brand-500") }}<span class="sr-only">{{ .label }}: </span>{{ .text }}</li>
     {{- end }}
   </ul>
-  {{- /* Staff by role, in staff.yaml order: "Professor: Dr. Doug Nitz   Teaching Assistant: Kyle Shannon".
-         A role with more than one person is pluralized ("Teaching Assistants: A & B"). On phones each
-         role wraps onto its own line. */}}
+  {{- /* Staff by role, in staff.yaml order. A role with more than one person is made plural, as in
+         "Teaching Assistants: A & B". On phones, each role wraps onto its own line. */}}
   {{- with $t.staff }}
   {{- $roles := slice }}
   {{- range . }}{{ if not (in $roles .role) }}{{ $roles = $roles | append .role }}{{ end }}{{ end }}

@@ -1,7 +1,7 @@
-"""Slow: open each notebook from the Student Lab in JupyterLite, run every cell, and print it to PDF.
+"""Open each notebook from the Student Lab in JupyterLite, run every cell and print it to PDF.
 
-Needs the network (Pyodide and RatInABox download in the browser) and takes up to a few minutes.
-Skip it with: pixi run -e test test -m "not slow"
+This test is slow. It takes up to a few minutes and needs the network, because Pyodide and RatInABox
+download in the browser. Skip it with: pixi run -e test test -m "not slow"
 """
 
 import json
@@ -14,7 +14,7 @@ from pypdf import PdfReader
 
 from conftest import ARTIFACTS, NOTEBOOKS, elements
 
-RUN_TIMEOUT = 240_000  # ms for every cell to finish, including installing RatInABox
+RUN_TIMEOUT = 240_000  # Milliseconds for every cell to finish, including the RatInABox install.
 
 # True once every non-empty code cell has run, or as soon as any output shows a traceback.
 DONE_JS = """() => {
@@ -32,17 +32,17 @@ def _open_url(site, notebook):
         if attrs.get("data-action") == "open" and attrs.get("data-notebook") == notebook:
             if tag == "a":
                 return urljoin(site.url + "student-lab/", attrs["href"])
-            if attrs.get("aria-disabled") == "true":   # a WIP notebook: test it anyway, from the lab directly
+            if attrs.get("aria-disabled") == "true":   # A WIP notebook has no Open link, so go straight to the lab.
                 return f"{site.url}lab/notebooks/index.html?path={notebook}.ipynb"
     pytest.fail(f"no Open link for {notebook} on the Student Lab page")
 
 
 def _last_markdown_words(notebook_file, count=8):
-    """The last few words of the notebook's last markdown cell, letters and digits only."""
+    """Return the last few words of the notebook's last markdown cell, keeping only letters and digits."""
     cells = json.loads(notebook_file.read_text())["cells"]
     source = "".join(next(c for c in reversed(cells) if c["cell_type"] == "markdown")["source"])
-    source = re.sub(r"\$[^$]*\$", " ", source)                 # math renders differently
-    source = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", source)   # [text](url) -> text
+    source = re.sub(r"\$[^$]*\$", " ", source)                 # Drop math, since it renders differently.
+    source = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", source)   # Keep only the text of [text](url) links.
     return "".join(re.findall(r"[A-Za-z0-9]+", source)[-count:]).lower()
 
 

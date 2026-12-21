@@ -1,7 +1,7 @@
-"""A week with something in it shows when its material last changed, from git.
+"""A week with something in it shows when its material last changed in git.
 
-Copies the site into a new git repository, commits on set dates, runs scripts/updated.py and builds
-the site as of TODAY. Then checks each week's "Last updated" date (rules: scripts/updated.py).
+Copies the site into a new git repository, makes commits on set dates, runs scripts/updated.py and
+builds the site as of TODAY. Then checks each week's "Last updated" date against the rules in scripts/updated.py.
 """
 
 import datetime
@@ -16,10 +16,10 @@ import yaml
 
 from conftest import DEMO, build_copy, copy_site, day_papers
 
-TODAY = "2027-03-20"                  # after the quarter
-FIRST = "2026-12-01T12:00:00-08:00"   # everything as it is now
-LINK = "2027-01-11T20:00:00-08:00"    # a slides link (already Jan 12 in UTC: dates must be Pacific)
-MOVED = "2027-01-20T09:00:00-08:00"   # the demo week's release date moved: not new material
+TODAY = "2027-03-20"                  # After the quarter ends.
+FIRST = "2026-12-01T12:00:00-08:00"   # The first commit, with everything as it is now.
+LINK = "2027-01-11T20:00:00-08:00"    # Adds a slides link. That's Jan 12 in UTC, so this checks that dates are Pacific.
+MOVED = "2027-01-20T09:00:00-08:00"   # Moves the demo week's release date, which doesn't count as new material.
 
 
 def _commit(src, when, message):
@@ -37,8 +37,10 @@ def _edit(path, old, new):
 
 def _papers_in_one_week(path, calendar):
     """Rewrite the copy's links.yaml so only the first week with papers keeps its class days as they are.
-    Every other day becomes one line with nothing posted (the form _edit changes), so there are plenty of
-    empty weeks however full the real links.yaml gets."""
+
+    Every other day becomes a single line with nothing posted, in the form that _edit looks for. That
+    leaves plenty of empty weeks no matter how full the real links.yaml gets.
+    """
     links = yaml.safe_load(path.read_text())
     days = links.get("days") or {}
     keep = next(([str(d["date"]) for d in w["days"]] for w in calendar
@@ -63,7 +65,7 @@ def _only_one_demo(path):
 
 @pytest.fixture(scope="module")
 def built(tmp_path_factory):
-    """Returns (weeks by role, {week number: data-updated or None})."""
+    """Returns (weeks by role, {week number: (data-updated, date shown) or None})."""
     tmp = tmp_path_factory.mktemp("updated")
     src = copy_site(tmp / "src")
     folder = src / "data" / yaml.safe_load((src / "hugo.yaml").read_text())["params"]["term"]

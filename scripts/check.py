@@ -1,7 +1,7 @@
-"""Build guards for pixi run check (scripts/check.sh runs this).
+"""Build checks for pixi run check, which runs this file through scripts/check.sh.
 
-Each check returns a list of problems (empty means it passed) or a note string when it had
-nothing to check. Every check runs, then the script exits 1 if any of them found a problem.
+Each check returns a list of problems, which is empty if it passed, or a string saying why it had
+nothing to check. Every check runs, and then the script exits with 1 if any of them found a problem.
 """
 
 import csv
@@ -15,8 +15,8 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 CELL_TIMEOUT = 600  # seconds per notebook cell
 
-# Files that must never be in this public repo: LaTeX sources (exams live in cogs177-instructor),
-# and anything named like a solution, answer key or roster. Matched against the whole path.
+# Files that must never be in this public repo: LaTeX sources, since the exams are kept in cogs177-instructor,
+# and anything named like a solution, answer key or roster. The pattern is matched against the whole path.
 FORBIDDEN = re.compile(r"\.tex$|solution|answer[-_ ]?key|roster", re.IGNORECASE)
 
 OPEN_LICENCE = re.compile(r"^(cc|public-domain$)", re.IGNORECASE)
@@ -31,7 +31,7 @@ def term():
 
 
 def forbidden_files():
-    """Tracked files plus untracked files that git does not ignore."""
+    """Flag tracked files, and untracked files that git doesn't ignore, whose path matches FORBIDDEN."""
     out = subprocess.run(
         ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
         cwd=ROOT, check=True, capture_output=True, text=True,
@@ -99,9 +99,12 @@ PAPER_TYPES = ("review", "experimental")
 
 
 def _readings(links, lnk):
-    """links.yaml's class days and their papers use only the known keys and types, every paper filled in has a
-    title (the site leaves out one without), and read is a list of lines. Catches typos the site would
-    silently skip, like `- Pages: 2-6` (a colon makes the bullet a mapping)."""
+    """Check that links.yaml's class days and papers use only the known keys and types.
+
+    Every paper with anything filled in needs a title, because the site leaves out papers without one,
+    and read must be a list of lines. This catches typos the site would skip without a warning, like
+    `- Pages: 2-6`, where the colon turns the bullet into a mapping.
+    """
     problems = []
     for date, entry in (links.get("days") or {}).items():
         where = f"{lnk}: {date}"
@@ -128,7 +131,7 @@ def _readings(links, lnk):
                     problems.append(f"{what} has type {paper['type']!r} (expected {' or '.join(PAPER_TYPES)})")
                 read = paper.get("read")
                 if any(isinstance(line, (dict, list)) for line in (read if isinstance(read, list) else [read])):
-                    problems.append(f"{what}: read should be a list of lines, one per bullet "
+                    problems.append(f"{what}: read should be one line or a list of parts "
                                     "(put a line with a colon in quotes)")
     return problems
 
@@ -142,7 +145,7 @@ def notebooks():
     from nbclient.exceptions import CellExecutionError
 
     problems = []
-    setups = {}   # the shared 🔒 Setup cell must be the same in every notebook that has one
+    setups = {}   # Every notebook that has the 🔒 Setup cell must have the same one.
     for path in paths:
         nb = nbformat.read(path, as_version=4)
         setup = next((c.source for c in nb.cells if c.source.startswith("# 🔒 Setup")), None)
@@ -157,10 +160,10 @@ def notebooks():
         client = NotebookClient(nb, kernel_name="python3", timeout=CELL_TIMEOUT,
                                 resources={"metadata": {"path": str(path.parent)}})
         try:
-            client.execute()  # runs a copy in memory; nothing is written back
+            client.execute()  # Runs a copy in memory and writes nothing back to the file.
         except CellExecutionError as e:
             problems.append(f"{path.relative_to(ROOT)}: a cell failed: {e.ename}: {e.evalue}")
-        except Exception as e:  # kernel died, cell timed out, ...
+        except Exception as e:  # For example, the kernel died or a cell timed out.
             problems.append(f"{path.relative_to(ROOT)}: {type(e).__name__}: {e}")
     return problems
 

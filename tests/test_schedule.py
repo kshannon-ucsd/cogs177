@@ -1,8 +1,8 @@
-"""The home schedule as Hugo built it (JavaScript off), checked against calendar.yaml and links.yaml.
+"""Check the home page schedule, as Hugo built it with JavaScript off, against calendar.yaml and links.yaml.
 
-Every week shows all quarter. Each day has slides and podcast links, plus either the day's papers (one list,
-required then recommended, each with a PDF button) or a "Readings" placeholder. A link not posted yet is a
-grey chip with no href; exam days show only what is posted.
+Every week shows all quarter. Each day has slides and podcast links. It also has either the day's papers,
+in one list with required before recommended and a PDF button on each, or a "Readings" placeholder.
+A link that isn't posted yet is a grey chip with no href. Exam days show only what is posted.
 """
 
 from urllib.parse import unquote, urljoin
@@ -62,7 +62,7 @@ def test_every_day_has_its_links_and_papers(home, site, term):
                 for n, paper in enumerate(papers[key]):
                     url = (paper.get("url") or "").strip()
                     pdf = cards.nth(n).locator("a[data-pdf]")
-                    if url:   # Hugo escapes some characters, e.g. ( ) as %28 %29
+                    if url:   # Hugo escapes some characters, for example ( and ) as %28 and %29.
                         assert unquote(pdf.get_attribute("href")) == unquote(url)
                     else:
                         assert pdf.get_attribute("href") is None, f"{d['date']}: {paper['title']} is not posted"

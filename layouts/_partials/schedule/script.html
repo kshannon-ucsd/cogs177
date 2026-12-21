@@ -1,4 +1,4 @@
-{{- /* The home page's "Jump to this week" script: assets/ts/jump.ts, compiled by Hugo (esbuild). */ -}}
+{{- /* Compiles assets/ts/jump.ts, the home page's "Jump to this week" script, with esbuild. */ -}}
 {{- with resources.Get "ts/jump.ts" }}
   {{- $opts := dict "targetPath" "js/jump.js" "minify" (not hugo.IsDevelopment) "target" "es2018" }}
   {{- with . | js.Build $opts }}

@@ -1,6 +1,6 @@
-/* Styles for the demo pages. Owned by that part of the site; keep other parts out. */
+/* Styles for the demo pages only. */
 
-/* present: variant for templates, e.g. class="text-sm present:text-xl" applies only with ?present=1. */
+/* The present: variant applies a class only when the page has ?present=1, for example class="text-sm present:text-xl". */
 @custom-variant present (&:where([data-present="true"], [data-present="true"] *));
 
 /* Demo pages get a wider main column than text pages. */
@@ -8,7 +8,7 @@ main:has(script[data-demo-config]) {
   max-width: 80rem;
 }
 
-/* Presenter mode (?present=1): hide the site chrome and the student notes, use the whole width. */
+/* In presenter mode, hide the sidebar, top bar, footer, announcement and student notes, and use the full width. */
 [data-present="true"] aside,
 [data-present="true"] header,
 [data-present="true"] footer,

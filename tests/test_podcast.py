@@ -1,7 +1,7 @@
-"""Podcast links fill themselves in once links.yaml has the course podcast URL.
+"""Podcast links fill in automatically once links.yaml has the course podcast URL.
 
-Builds a copy of the site with that URL set, one day's own podcast URL, and one class marked
-`recorded: false`, then checks every podcast link on the home page (rules: conftest.day_links).
+Builds a copy of the site with that URL set, one day with its own podcast URL and one class marked
+`recorded: false`. Then checks every podcast link on the home page against the rules in conftest.day_links.
 """
 
 from html.parser import HTMLParser
@@ -11,13 +11,17 @@ import yaml
 
 from conftest import build_copy, copy_site, day_links
 
-TODAY = "2027-02-05"   # weeks 1-5 at least are open (so the midterm is checked); week 6 is forced open below
-BASE = "https://podcast.example.test/watch/wi27/cogs177_a00/"   # trailing slash on purpose
+TODAY = "2027-02-05"   # The day after the midterm, so there are past days, a past exam and later days to check.
+BASE = "https://podcast.example.test/watch/wi27/cogs177_a00/"   # The trailing slash checks that the site removes it.
 OWN = "https://podcast.example.test/own-link"
 
 
 class _DayLinks(HTMLParser):
-    """a[data-link] hrefs per article[data-date], a[data-course-link] hrefs, and each week's data-updated."""
+    """Collect the links and dates on the home page.
+
+    days holds the a[data-link] hrefs of each article[data-date], course holds the a[data-course-link] hrefs,
+    and updated holds each week's data-updated.
+    """
 
     def __init__(self):
         super().__init__()
@@ -34,7 +38,7 @@ class _DayLinks(HTMLParser):
             self.day = a["data-date"]
             self.days[self.day] = {}
         elif tag == "a" and "data-link" in a and self.day:
-            self.days[self.day][a["data-link"]] = a.get("href", "#")   # no href: not posted yet
+            self.days[self.day][a["data-link"]] = a.get("href", "#")   # A link with no href isn't posted yet.
         elif tag == "a" and "data-course-link" in a:
             self.course[a["data-course-link"]] = a.get("href")
 
@@ -45,7 +49,7 @@ class _DayLinks(HTMLParser):
 
 @pytest.fixture(scope="module")
 def built(tmp_path_factory):
-    """Copy the site, fill in podcast data, build it as of TODAY. Returns (term data, parsed home page)."""
+    """Copy the site, fill in podcast data and build it as of TODAY. Returns (term data, parsed home page)."""
     tmp = tmp_path_factory.mktemp("podcast")
     src = copy_site(tmp / "src")
 
@@ -53,8 +57,8 @@ def built(tmp_path_factory):
     term = {n: yaml.safe_load((folder / f"{n}.yaml").read_text()) for n in ("calendar", "links", "course")}
     days = [d for w in term["calendar"] for d in w["days"]]
     term["links"]["course"]["podcast"] = BASE
-    term["links"]["days"][days[3]["date"]]["podcast"] = OWN   # 4th class: its own link
-    days[1]["recorded"] = False                                 # 2nd class: not recorded
+    term["links"]["days"][days[3]["date"]]["podcast"] = OWN   # The 4th class gets its own link.
+    days[1]["recorded"] = False                                 # The 2nd class isn't recorded.
     for n in ("calendar", "links"):
         (folder / f"{n}.yaml").write_text(yaml.safe_dump(term[n], allow_unicode=True, sort_keys=False))
 
@@ -91,7 +95,7 @@ def test_podcast_numbers(built):
 
 
 def test_a_podcast_link_dates_its_week(built):
-    """No git dates in this copy, so a week's "Last updated" is its latest class with a podcast link."""
+    """This copy has no git history, so a week's "Last updated" is its latest class day with a podcast link."""
     term, page = built
     for w in term["calendar"]:
         podcasts = [d["date"] for d in w["days"] if page.days[d["date"]].get("podcast", "#") != "#"]

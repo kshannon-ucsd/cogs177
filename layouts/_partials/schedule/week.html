@@ -1,7 +1,7 @@
-{{- /* One week of the schedule. Input: one week from calendar.yaml. Every week shows everything it has;
-       anything not ready yet is left out (or commented out) in data/<term>/.
-       data-start/data-end (Sunday to next Sunday) let assets/ts/jump.ts find the current week.
-       The header shows when the week's material last changed (schedule/updated.html). */ -}}
+{{- /* One week of the schedule. Input: one week from calendar.yaml.
+       Every week shows everything it has. To hide something until it's ready, leave it out or comment it out in data/<term>/.
+       assets/ts/jump.ts uses data-start and data-end, Sunday to the next Sunday, to find the current week.
+       The header shows when the week's material last changed, from schedule/updated.html. */ -}}
 {{- $w := . -}}
 {{- $release := time.AsTime $w.release -}}
 {{- $mon := $release.AddDate 0 0 1 -}}

@@ -1,6 +1,6 @@
-// Rat in a box: place cells. A rat random-walks a 1 m box past n place cells. The chosen
-// cell's spikes are drawn on the path (left) and its rate map builds up (right).
-// The numbers live in index.md (defaults, sliders, presets); this file is the simulation.
+// The place cells demo. A rat random-walks a 1 m box past n place cells. The left canvas draws the
+// chosen cell's spikes on the rat's path, and the right canvas builds up its rate map.
+// Defaults, sliders and presets are set in index.md.
 
 import {
   RateMap, defaultMotion, drawBox, drawCircle, drawDots, drawHeatmap, drawPath, drawRat,
@@ -8,17 +8,17 @@ import {
   stepRat, viewFor, type Canvases, type Params, type Sim,
 } from "ts/ratlib";
 
-const CM = 0.01; // params are in cm; ratlib works in metres
+const CM = 0.01; // params are in cm, and ratlib works in meters
 const SAMPLE = 0.1; // seconds between stored path points
-const MAX_POINTS = 6000; // path points kept: the last 10 minutes
+const MAX_POINTS = 6000; // path points to keep, which covers the last 10 minutes
 
 function makeSim(p: Params, canvases: Canvases): Sim {
   const { field_width = 12, speed = 20, cell: chosen = 1, n_cells = 20, room = 1, max_rate = 15, seed = 177 } = p;
   const arena = squareBox(1);
   const motion = { ...defaultMotion, speedMean: speed * CM, speedStd: 0.4 * speed * CM };
 
-  // Separate seeded streams: the path doesn't depend on the room or the fields, so after
-  // "New room" the rat runs exactly the same path past fields in new places.
+  // The path, spikes and fields each use their own seeded stream. The path doesn't depend on the
+  // room or the fields, so after "New room" the rat runs the same path past fields in new places.
   const pathRng = makeRng(seedFrom(seed, 1));
   const spikeRng = makeRng(seedFrom(seed, 2));
   const cells = makePlaceCells(n_cells, arena, makeRng(seedFrom(seed, 3, room)), {
@@ -78,7 +78,7 @@ function makeSim(p: Params, canvases: Canvases): Sim {
       drawBox(right, arena);
     },
 
-    // Which cell and speed change live; anything else (field width, room) starts over.
+    // Changing the cell or speed updates the running sim. Anything else, like field width or room, starts it over.
     setParam(name, value) {
       if (name === "cell") cell = pick(value);
       else if (name === "speed") Object.assign(motion, { speedMean: value * CM, speedStd: 0.4 * value * CM });

@@ -1,5 +1,6 @@
-{{- /* Student Lab page (content/student-lab.md): how it works, then one card per notebook in calendar.yaml, in week order.
-       To add a notebook: put the file in notebooks/ and give its week `notebook: <name>` in calendar.yaml. */ -}}
+{{- /* The Student Lab page, content/student-lab.md. It explains how the lab works, then shows one card per notebook
+       in calendar.yaml, in week order. To add a notebook, put the file in notebooks/ and give its week
+       `notebook: <name>` in calendar.yaml. */ -}}
 {{ define "main" }}
 {{- $gradescope := partial "course-link.html" "gradescope" }}
 <article>

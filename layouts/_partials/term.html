@@ -1,4 +1,4 @@
-{{- /* The active term's data: data/<params.term>/ (course, calendar, links, staff). Use this, never hugo.Data directly. */ -}}
+{{- /* Returns the current term's course, calendar, links and staff from data/<params.term>/. Templates should use this instead of hugo.Data. */ -}}
 {{- $term := site.Params.term -}}
 {{- $data := index hugo.Data $term -}}
 {{- if not $data }}{{ errorf "hugo.yaml sets params.term to %q but there is no data/%s/ folder" $term $term }}{{ end -}}

@@ -1,6 +1,7 @@
-{{- /* One Student Lab notebook. Input: the calendar week whose `notebook:` names it.
-       "Open" (JupyterLite Notebook UI) and "Download .ipynb", or "Coming soon" until the file exists.
-       With `notebook_wip: true` in calendar.yaml, the title says WIP and both buttons are turned off. */ -}}
+{{- /* One notebook card on the Student Lab page. Input: the calendar week whose `notebook:` names it.
+       The card has an Open button, which opens the notebook in JupyterLite, and a Download .ipynb button.
+       It says "Coming soon" until the file is in notebooks/. If the week has `notebook_wip: true` in
+       calendar.yaml, the title says WIP and both buttons are turned off. */ -}}
 {{- $w := . -}}
 {{- $slug := string $w.notebook -}}
 {{- $file := printf "%s.ipynb" $slug -}}

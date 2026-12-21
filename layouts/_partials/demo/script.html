@@ -1,4 +1,4 @@
-{{- /* Compiles the page bundle's demo.ts (and the ratlib it imports) with esbuild. Input: the page. */ -}}
+{{- /* Compiles the demo.ts in the page bundle, and the ratlib code it imports, with esbuild. Input: the page. */ -}}
 {{- with .Resources.Get "demo.ts" }}
   {{- $js := . | js.Build (dict "minify" (not hugo.IsDevelopment) "target" "es2020") }}
   {{- if hugo.IsDevelopment }}

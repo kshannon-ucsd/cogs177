@@ -1,10 +1,10 @@
-"""System tests: build the real site with Hugo, serve it on localhost, and check it.
+"""Shared setup for the system tests, which build the real site with Hugo, serve it on localhost and check it.
 
-Run with:  pixi run -e test test                  (everything; the JupyterLite run needs the network)
-           pixi run -e test test -m "not slow"   (skips the JupyterLite run)
+Run every test with `pixi run -e test test`. The JupyterLite test needs the network. To skip it, run
+`pixi run -e test test -m "not slow"`.
 
-Term-specific values are in the block below. Everything else is read from data/<term>/,
-so a new term only needs new dates here.
+The values that change each term are in the block below. Everything else is read from data/<term>/,
+so a new term only needs new dates and names here.
 """
 
 import functools
@@ -23,16 +23,16 @@ import pytest
 import yaml
 from playwright.sync_api import sync_playwright
 
-# --- Winter 2027. Update when hugo.yaml params.term changes. ------------------------------------
-NOW = "2027-01-20"          # "today" for the test build: week 3 (podcast links exist up to here, not after)
-JUMP_CASES = [("2027-02-17", 7), ("2026-12-01", 1), ("2027-04-01", 10)]  # ?today= -> current week
+# --- Winter 2027. Update these when params.term in hugo.yaml changes. ----------------------------
+NOW = "2027-01-20"          # "Today" for the test build, in week 3. Podcast links exist up to this day.
+JUMP_CASES = [("2027-02-17", 7), ("2026-12-01", 1), ("2027-04-01", 10)]  # A ?today= date and the week it should jump to.
 DEMO = "rat-in-a-box"       # the demo the browser tests drive
-NOTEBOOKS = ["extra-credit-notebook-1", "extra-credit-notebook-2"]   # the JupyterLite test runs each
+NOTEBOOKS = ["extra-credit-notebook-1", "extra-credit-notebook-2"]   # The JupyterLite test runs each one.
 NOTEBOOK = NOTEBOOKS[0]     # the notebook the Student Lab tests use
 # -------------------------------------------------------------------------------------------------
 
 ROOT = Path(__file__).resolve().parent.parent
-ARTIFACTS = ROOT / "_test"  # screenshots and PDFs; CI uploads this folder when a test fails
+ARTIFACTS = ROOT / "_test"  # Screenshots and PDFs go here. CI uploads this folder when a test fails.
 BASE_PATH = "/cogs177/"
 _PARAMS = yaml.safe_load((ROOT / "hugo.yaml").read_text())["params"]
 
@@ -45,16 +45,18 @@ def pytest_configure(config):
 
 @pytest.fixture(scope="session")
 def term():
-    """data/<params.term>/ as {"calendar": ..., "links": ..., "course": ..., "staff": ...}."""
+    """The term's data from data/<term>/, as {"calendar": ..., "links": ..., "course": ..., "staff": ...}."""
     folder = ROOT / "data" / _PARAMS["term"]
     return {name: yaml.safe_load((folder / f"{name}.yaml").read_text()) for name in ("calendar", "links", "course", "staff")}
 
 
 def day_links(term, today):
-    """Expected slides and podcast href of every class day, by date ("#": not posted). Same rules as
-    layouts/_partials/day-links.html: links.yaml wins; otherwise, once the day has come and the
-    course podcast URL is set, podcast is <course podcast>/<n>, n counting recorded class days.
-    Exam days get no automatic podcast link."""
+    """Return the expected slides and podcast href of every class day, by date. "#" means not posted.
+
+    This follows the same rules as layouts/_partials/day-links.html. A URL in links.yaml comes first.
+    If there isn't one, the day has come and the course podcast URL is set, the podcast link is
+    <course podcast>/<n>, where n counts the recorded class days. Exam days get no automatic podcast link.
+    """
     links = term["links"]
     base = (links["course"].get("podcast") or "").strip().rstrip("/")
     expected, n = {}, 0
@@ -72,7 +74,10 @@ def day_links(term, today):
 
 
 def day_papers(term, date):
-    """A class day's papers that the site shows ({"required": [...], "recommended": [...]}): the ones with a title."""
+    """Return the papers the site shows for a class day, as {"required": [...], "recommended": [...]}.
+
+    The site shows only papers that have a title.
+    """
     own = term["links"]["days"].get(str(date)) or {}
     return {key: [p for p in own.get(key) or [] if str(p.get("title") or "").strip()] for key in ("required", "recommended")}
 
@@ -81,12 +86,12 @@ def day_papers(term, date):
 
 @dataclass
 class Site:
-    root: Path    # built files, served at url
+    root: Path    # The built files, served at url.
     url: str      # http://127.0.0.1:<port>/cogs177/
-    today: str    # HUGO_PARAMS_NOW used for this build
+    today: str    # The HUGO_PARAMS_NOW date this build used.
 
     def html_pages(self):
-        """Every built .html page except JupyterLite's."""
+        """Return every built .html page except JupyterLite's."""
         return sorted(p for p in self.root.rglob("*.html") if p.relative_to(self.root).parts[0] != "lab")
 
     def url_of(self, path):
@@ -94,7 +99,7 @@ class Site:
         return self.url + re.sub(r"(^|/)index\.html$", r"\1", rel)
 
     def file_for(self, url_path):
-        """The file a URL path under /cogs177/ is served from, or None."""
+        """Return the file that a URL path under /cogs177/ is served from, or None."""
         target = self.root / unquote(url_path[len(BASE_PATH):])
         if url_path.endswith("/") or target.is_dir():
             target = target / "index.html"
@@ -110,7 +115,7 @@ class _Handler(http.server.SimpleHTTPRequestHandler):
 
 
 class _Server(http.server.ThreadingHTTPServer):
-    request_queue_size = 128  # JupyterLite fetches dozens of files at once; the default 5 drops connections
+    request_queue_size = 128  # JupyterLite fetches dozens of files at once, and the default of 5 drops connections.
 
 
 # --- A copy of the site, for tests that change its data or history -----------------------------
@@ -120,8 +125,11 @@ _COPY_SKIP = (".git", ".pixi", "node_modules", "_build", "public", "_test", "res
 
 
 def copy_site(dest):
-    """Copy the site's source to dest: no git history, build output or tools. node_modules (Tailwind) is
-    linked, not copied; only that one, since Hugo refuses to run Node on files linked from outside."""
+    """Copy the site's source to dest, without git history, build output or tools.
+
+    node_modules, which holds Tailwind, is linked instead of copied. Nothing else is linked, because Hugo
+    refuses to run Node on files linked from outside the site.
+    """
     shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns(*_COPY_SKIP))
     if (ROOT / "node_modules").exists():
         (dest / "node_modules").symlink_to(ROOT / "node_modules")
@@ -129,7 +137,10 @@ def copy_site(dest):
 
 
 def build_copy(src, out, today):
-    """Build a copied site as of today into out, failing on any error or warning. Returns the home page HTML."""
+    """Build a copied site into out as of today, and fail on any error or warning.
+
+    Returns the home page HTML.
+    """
     env = {**os.environ, "HUGO_PARAMS_NOW": today}
     result = subprocess.run(["hugo", "build", "--baseURL", "http://example.test/cogs177/", "--destination", str(out)],
                             cwd=src, env=env, capture_output=True, text=True)
@@ -148,7 +159,7 @@ def lab_build():
 
 
 def _serve_build(tmp, today):
-    """Bind a free port, build Hugo for that URL into <tmp>/site/cogs177/, serve <tmp>/site."""
+    """Bind a free port, build the site for that URL into <tmp>/site/cogs177/ and serve <tmp>/site."""
     served = tmp / "site"
     server = _Server(("127.0.0.1", 0), functools.partial(_Handler, directory=str(served)))
     url = f"http://127.0.0.1:{server.server_address[1]}{BASE_PATH}"
@@ -186,7 +197,7 @@ class _Elements(HTMLParser):
 
 @functools.cache
 def elements(path):
-    """Every start tag in a built HTML file, as (tag, attrs)."""
+    """Return every start tag in a built HTML file as (tag, attrs)."""
     parser = _Elements()
     parser.feed(Path(path).read_text())
     return parser.elements
@@ -210,7 +221,7 @@ def browser():
 
 
 def _open_page(browser, request, javascript):
-    """A fresh page that records console errors from our own pages (JupyterLite's are ignored)."""
+    """Open a new page that records console errors from the site's own pages and ignores JupyterLite's."""
     context = browser.new_context(java_script_enabled=javascript, viewport={"width": 1280, "height": 800})
     page = context.new_page()
     errors = []

@@ -1,4 +1,4 @@
-/* Readable defaults for markdown content (Tailwind resets headings and lists). */
+/* Default styles for markdown pages, because Tailwind resets headings and lists. */
 @layer components {
   .content h2 { @apply mt-8 mb-3 text-xl font-bold text-brand-950; }
   .content h3 { @apply mt-6 mb-2 text-lg font-semibold text-brand-950; }

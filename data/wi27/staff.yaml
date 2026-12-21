@@ -1,7 +1,8 @@
-# Winter 2027 course staff. Set once per term; the first person is the instructor.
-# The Staff page shows everything here; the home page shows names and roles only (no photos).
-# photo: a file in assets/images/staff/ (any size, the site crops it square). "" hides any field.
-# Office hours: day, time and room. Zoom links go on Canvas, never in this public repo.
+# Winter 2027 course staff, set once per term. List the instructor first.
+# The Staff page shows everything here. The home page shows only names and roles, without photos.
+# photo is a file in assets/images/staff/. Any size works, because the site crops it to a square.
+# In office_hours, `when` is the day and time and `where` is the room. Put Zoom links on Canvas,
+# never in this public repo. Leave any field as "" to hide it.
 
 - name: Dr. Doug Nitz               # TODO: confirm email, office hours and bio with Doug
   role: Professor

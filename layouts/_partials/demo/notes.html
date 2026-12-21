@@ -1,5 +1,6 @@
-{{- /* Run sheet (front matter runSheet, for whoever presents), what's going on (the page text, for
-       students; hidden in presenter mode) and a Go further link to the Student Lab notebook. */ -}}
+{{- /* The notes under a demo. The run sheet, from the runSheet front matter, is for whoever presents.
+       "What's going on" is the page text for students, and presenter mode hides it. If the front matter
+       names a notebook, a Go further link points to it in the Student Lab. */ -}}
 {{- with .Params.runsheet }}
 <details data-run-sheet class="rounded-lg border border-slate-200 px-4 py-3">
   <summary class="cursor-pointer font-semibold text-brand-950 present:text-2xl">Run sheet</summary>

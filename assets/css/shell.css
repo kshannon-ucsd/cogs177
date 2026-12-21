@@ -1,6 +1,6 @@
-/* Styles for the page frame (sidebar, top bar, footer) that depend on state, not on a template. */
+/* Styles for the sidebar, top bar and footer that depend on state rather than on a template. */
 @layer components {
-  /* Course links in the top bar: a pill once posted, greyed out with no href while links.yaml still has "". */
+  /* Course links in the top bar are a pill once posted, and grayed out with no href while links.yaml still has "". */
   a[data-course-link] {
     @apply rounded-full px-3 py-1 text-sm font-medium text-brand-700 ring-1 ring-brand-200 ring-inset hover:bg-brand-50;
   }

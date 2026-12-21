@@ -1,5 +1,5 @@
-{{- /* Top bar. Phones: a dark bar with the course code and a Menu that opens the main nav.
-       Everyone: the course-wide links from links.yaml (always shown; greyed out, with no href, until filled in). */ -}}
+{{- /* The top bar. On phones it starts with a dark bar that has the course code and a Menu button for the main nav.
+       Below that, everyone sees the course links from links.yaml. A link that is still empty is grayed out with no href. */ -}}
 {{- $c := (partial "term.html" .).course -}}
 {{- $courseLinks := slice
   (dict "key" "canvas" "name" "Canvas")

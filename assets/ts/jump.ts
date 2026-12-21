@@ -1,9 +1,9 @@
-// "Jump to this week" on the home page.
-// Finds the week that holds today, marks it with data-current="true", points #jump-to-week at it,
-// and scrolls there smoothly on click. It never scrolls by itself on load.
-// Today is the browser's local date, or ?today=YYYY-MM-DD from the URL (for tests and previews).
-// The weeks come from the page: <section data-week data-start="YYYY-MM-DD" data-end="YYYY-MM-DD">,
-// where data-end is the next week's start. ISO dates compare correctly as strings.
+// The "Jump to this week" link on the home page. It finds the week that contains today, marks it
+// with data-current="true", and makes #jump-to-week scroll smoothly to it when clicked. The page
+// doesn't scroll by itself when it loads.
+// Today is the browser's local date, unless the URL has ?today=YYYY-MM-DD for tests and previews.
+// Weeks are read from <section data-week data-start="YYYY-MM-DD" data-end="YYYY-MM-DD">, where
+// data-end is the next week's start. ISO dates compare correctly as strings.
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -18,8 +18,8 @@ function today(): string {
   return param !== null && ISO_DATE.test(param) ? param : localToday();
 }
 
-// The first week that hasn't ended yet: the week holding today, week 1 before the term,
-// or the next week during a break. After the last week, the last week.
+// Returns the first week that hasn't ended yet. That's the week containing today, week 1 before the
+// quarter starts, or the next week during a break. Once the quarter is over, it's the last week.
 function currentWeek(weeks: HTMLElement[], day: string): HTMLElement | undefined {
   return weeks.find((w) => day < (w.dataset.end ?? "")) ?? weeks[weeks.length - 1];
 }
@@ -47,7 +47,7 @@ function init(): void {
     });
   }
 
-  // Links not posted yet point at "#"; don't let them throw the reader back to the top.
+  // Links that aren't posted yet have href="#". Clicking one shouldn't jump the page back to the top.
   document.addEventListener("click", (event) => {
     if (event.target instanceof Element && event.target.closest('a[data-link][href="#"]') !== null) {
       event.preventDefault();

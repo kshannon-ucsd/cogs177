@@ -1,5 +1,5 @@
-{{- /* Last-updated date of each week from git, {"<week>": "YYYY-MM-DD"}, written by pixi run updated.
-       Empty when that has not run (the weeks then show no date). */ -}}
+{{- /* Returns the last-updated date of each week as {"<week>": "YYYY-MM-DD"}. pixi run updated writes these
+       dates from git. If it hasn't been run, this is empty and the weeks show no date. */ -}}
 {{- $dates := dict -}}
 {{- $file := "_build/updated.json" -}}
 {{- if os.FileExists $file }}{{ $dates = os.ReadFile $file | transform.Unmarshal }}{{ end -}}

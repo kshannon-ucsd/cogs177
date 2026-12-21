@@ -1,20 +1,20 @@
-# Site settings. Set once; the only line that changes each term is params.term.
-baseURL: https://kshannon-ucsd.github.io/cogs177/   # CI overrides this with the real Pages URL
+# Site settings. The only line that changes from term to term is params.term.
+baseURL: https://kshannon-ucsd.github.io/cogs177/   # CI replaces this with the real Pages URL.
 title: "COGS 177 · Space and Time in the Brain"
 locale: en-US
 timeZone: America/Los_Angeles
 disableKinds: [taxonomy, term, rss]
 
 params:
-  term: wi27          # ← THE ONE PLACE to pick the term: uses data/wi27/
-  now: ""             # tests set HUGO_PARAMS_NOW=2027-01-20 to pretend it is another day
+  term: wi27          # The term to show. The site reads its data from data/<term>/.
+  now: ""             # Tests set HUGO_PARAMS_NOW=2027-01-20 to build the site as if it were that day.
 
 markup:
   goldmark:
     renderer:
-      unsafe: true    # allow plain HTML inside markdown pages
+      unsafe: true    # Allows plain HTML in markdown pages.
 
-# Tailwind: Hugo records every class it renders in hugo_stats.json, and Tailwind reads it.
+# Hugo writes every CSS class it renders to hugo_stats.json, and Tailwind reads that file to build the CSS.
 security:
   exec:
     allow: ['^((dart-)?sass|git|go|node|postcss|tailwindcss)$']
