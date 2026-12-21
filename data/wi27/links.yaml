@@ -46,31 +46,37 @@ days:
         journal: "Current Opinion in Neurobiology"
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2866156/pdf/nihms-73539.pdf"
         read: []
-      - type: ""
-        name: "Pouget & Driver 2000"
-        title: "Relating unilateral neglect to the neural coding of space"
-        journal: "Current Opinion in Neurobiology"
-        url: "https://doi.org/10.1016/s0959-4388(00)00077-5"
-        read: []
 
   # Week 1: Parietal cortex: hemineglect
   "2027-01-07":
     slides: ""
     podcast: ""
     required:
-      - type: experimental
-        name: "Karnath et al. 1993"
-        title: "Decrease of contralateral neglect by neck muscle vibration and spatial orientation of trunk midline"
-        journal: "Brain"
-        url: "https://doi.org/10.1093/brain/116.2.383"
-        read: []
       - type: review
         name: "Driver & Mattingley 1998"
         title: "Parietal neglect and visual awareness"
         journal: "Nature Neuroscience"
         url: "https://doi.org/10.1038/217"
+        read:
+          - Whole paper (6 pages)
+          - "Focus on *Parietal neglect is not purely retinotopic*: its trunk-turning study is Karnath et al. 1993"
+      - type: experimental
+        name: "Karnath et al. 1993"
+        title: "Decrease of contralateral neglect by neck muscle vibration and spatial orientation of trunk midline"
+        journal: "Brain"
+        url: "https://doi.org/10.1093/brain/116.2.383"
+        read:
+          - Summary
+          - "Methods: *Procedure*, the five test conditions, and Figure 1"
+          - "Results: *Patients with neglect*, and Figure 2 (Figures 3 and 4 show the other two patients)"
+          - "Discussion: the first page"
+    recommended:
+      - type: ""
+        name: "Pouget & Driver 2000"
+        title: "Relating unilateral neglect to the neural coding of space"
+        journal: "Current Opinion in Neurobiology"
+        url: "https://doi.org/10.1016/s0959-4388(00)00077-5"
         read: []
-    recommended: []
 
   # Week 2: Parietal gain fields
   "2027-01-12":
