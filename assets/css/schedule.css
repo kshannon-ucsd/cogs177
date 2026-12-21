@@ -2,10 +2,10 @@
    layouts/_partials/schedule/. This file has the styles that depend on state, such as whether a link is
    posted and which week is current, plus the waving hand and the print styles. */
 @layer components {
-  /* The label at the start of each row: LEC 1, REVIEW, EXAM, LAB, REQUIRED or RECOMMENDED. The templates add its colors.
+  /* The label at the start of each row: LEC 1, REVIEW, EXAM, LAB, REQUIRED or OPTIONAL. The templates add its colors.
      On a phone it sits on its own line, above the text. */
   [data-schedule] .chip {
-    @apply mt-px inline-block w-auto shrink-0 rounded-md px-2 py-0.5 text-center sm:w-28 sm:px-0 text-[0.6875rem] font-semibold tracking-wide uppercase;
+    @apply mt-px inline-block w-auto shrink-0 rounded-md px-2 py-0.5 text-center sm:w-20 sm:px-0 text-[0.6875rem] font-semibold tracking-wide uppercase;
   }
   /* Day and notebook links are blue and underlined once posted, and gray with no href while links.yaml still has "". */
   [data-schedule] a[data-link] {

@@ -24,7 +24,8 @@ course:
 #                                     - Summary
 #                                     - Figures 1 and 2
 #                                 Leave it [] until it's decided. **Bold**, *italics* and links work.
-#   recommended       extra papers for students who want to go further, set up the same way
+#   recommended       extra papers for students who want to go further, set up the same way. The site marks
+#                     them Optional.
 # A paper only shows up once it has a title.
 #
 # The papers come from Doug's wi18 and su20 syllabi. The full list is in planning/readings/.

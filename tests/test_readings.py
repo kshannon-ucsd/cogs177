@@ -56,7 +56,7 @@ def test_one_list_required_first_without_the_untitled_one(week):
     expect(papers).to_have_count(4)
     for n, (paper, reading, tag) in enumerate(((POSTED, "required", "Required"), (UNPOSTED, "required", "Required"),
                                                (NOTHING_YET, "required", "Required"),
-                                               (RECOMMENDED, "recommended", "Recommended"))):
+                                               (RECOMMENDED, "recommended", "Optional"))):
         expect(papers.nth(n)).to_have_attribute("data-reading", reading)
         expect(papers.nth(n).locator("[data-tag]")).to_have_text(tag)
         expect(papers.nth(n).locator("[data-paper-title]")).to_have_text(paper["title"])

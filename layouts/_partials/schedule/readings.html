@@ -1,4 +1,4 @@
-{{- /* The papers for one class day, required first and then recommended. schedule/paper.html draws each one.
+{{- /* The papers for one class day, required first and then optional. schedule/paper.html draws each one.
        Input: dict "links" from day-links.html. */ -}}
 {{- $items := slice -}}
 {{- range .links.required }}{{ $items = $items | append (dict "paper" . "required" true) }}{{ end -}}

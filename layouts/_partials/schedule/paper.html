@@ -1,4 +1,4 @@
-{{- /* One paper in a day's readings: a Required or Recommended chip, its name and title, what to read in it,
+{{- /* One paper in a day's readings: a Required or Optional chip, its name and title, what to read in it,
        and a PDF button. The button is gray until the paper has a URL. The journal and type in links.yaml
        aren't shown. Input: "paper" (a dict from day-links.html) and "required" (true or false). */ -}}
 {{- $p := .paper -}}
@@ -6,7 +6,7 @@
   {{- if .required }}
   <span data-tag class="chip bg-brand-100 text-brand-800">Required</span>
   {{- else }}
-  <span data-tag class="chip bg-white text-slate-500 ring-1 ring-slate-200 ring-inset">Recommended</span>
+  <span data-tag class="chip bg-white text-slate-500 ring-1 ring-slate-200 ring-inset">Optional</span>
   {{- end }}
   <div class="order-last min-w-0 basis-full sm:order-none sm:basis-auto sm:flex-1">
     <p class="text-sm leading-snug text-slate-900">
